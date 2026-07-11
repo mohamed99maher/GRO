@@ -1,0 +1,24 @@
+@if (loading()) {
+  <div class="flex justify-center py-20">
+    <div class="w-8 h-8 border-2 border-green border-t-transparent rounded-full animate-spin"></div>
+  </div>
+} @else if (courses().length === 0) {
+  <div class="text-center py-20">
+    <p class="text-text-secondary text-lg">No saved courses yet.</p>
+    <p class="text-text-muted text-sm mt-2">Bookmark courses to save them for later!</p>
+  </div>
+} @else {
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    @for (course of courses(); track course.courseId) {
+      <app-course-card
+        [id]="course.courseId"
+        [imageSrc]="course.imageUrl ?? ''"
+        [title]="course.title"
+        [instructor]="course.instructorName ?? ''"
+        [rating]="course.averageRating ?? 0"
+        [originalPrice]="course.originalPrice ?? 0"
+        [discountedPrice]="course.price"
+      />
+    }
+  </div>
+}

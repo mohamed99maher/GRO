@@ -1,0 +1,175 @@
+.preview-course {
+  --sidebar-width: 256px;
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  gap: 40px;
+  transition: grid-template-columns 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: grid-template-columns;
+}
+
+.preview-course--sidebar-collapsed {
+  --sidebar-width: 88px;
+}
+
+.preview-course__content {
+  display: grid;
+  min-width: 0;
+  grid-template-rows: 117px 64px auto auto auto 56px;
+  gap: 40px;
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.preview-course__stepper ::ng-deep nav {
+  width: 100%;
+  padding: 0;
+}
+
+.preview-course__stepper ::ng-deep span.rounded-full {
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  color: #ffffff;
+  font: 700 32px/1 Inter, sans-serif;
+}
+
+.preview-course__stepper ::ng-deep .bg-success {
+  background: #48b753;
+}
+
+.preview-course__stepper ::ng-deep .bg-border {
+  background: #cfcfcf;
+}
+
+.preview-course__stepper ::ng-deep .h-0\.75 {
+  height: 3px;
+}
+
+.preview-course__media ::ng-deep app-upload-dropzone > div {
+  margin: 0;
+}
+
+.preview-course__media ::ng-deep app-upload-dropzone h2 {
+  display: none;
+}
+
+.preview-course__media ::ng-deep app-upload-dropzone label,
+.preview-course__media ::ng-deep app-upload-dropzone .relative.flex.flex-col {
+  height: 234px;
+  min-height: 234px;
+  border-radius: 12px;
+}
+
+.preview-course__requirement svg {
+  width: 24px;
+  height: 24px;
+  color: #8a94a3;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: 0 0 auto;
+}
+
+.preview-course__toggle-row input {
+  position: absolute;
+  opacity: 0;
+}
+
+.preview-course__toggle-row i {
+  position: relative;
+  width: 48px;
+  height: 28px;
+  border: 2px solid #d4d4d4;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.preview-course__toggle-row i::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #8a94a3;
+  transition: transform 220ms ease, background 220ms ease;
+}
+
+.preview-course__toggle-row input:checked + i::after {
+  transform: translateX(18px);
+  background: #0abf53;
+}
+
+.preview-course__revenue-line strong {
+  color: #8a94a3;
+  font: inherit;
+}
+
+.preview-course__revenue-line--danger strong {
+  color: #ff3b30;
+}
+
+.preview-course__revenue-line--success strong {
+  color: #0abf53;
+}
+
+.preview-course__add-coupon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.preview-course__draft svg,
+.preview-course__next svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+@media (max-width: 1000px) {
+  .preview-course__pricing-layout,
+  .preview-course__requirement-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .preview-course {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 16px;
+  }
+
+  .preview-course__content {
+    grid-template-rows: auto;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .preview-course__coupon-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-course__actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .preview-course__back,
+  .preview-course__action-group,
+  .preview-course__next {
+    width: 100%;
+  }
+
+  .preview-course__action-group {
+    justify-content: space-between;
+  }
+}

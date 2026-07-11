@@ -1,0 +1,235 @@
+<div class="flex flex-col items-start w-full">
+  <h2 class="text-[#071c0f] font-bold text-3xl md:text-[32px] tracking-tight">
+    Users Management
+  </h2>
+</div>
+
+<!-- Stats Grid -->
+<div class="bg-[#f8f9fa] flex gap-4 items-start p-4 rounded-xl w-full flex-col lg:flex-row">
+  <div class="bg-white flex flex-1 gap-6 items-center justify-between p-6 relative rounded-lg shadow-sm w-full">
+    <div class="flex flex-col gap-4 items-start justify-center">
+      <p class="font-medium text-[#737d8c] text-[14px] uppercase tracking-wider">TOTAL USERS</p>
+      <p class="font-semibold text-[#071c0f] text-[24px]">{{ usersList().length.toLocaleString() }}</p>
+    </div>
+  </div>
+  <div class="bg-white flex flex-1 gap-6 items-center justify-between p-6 relative rounded-lg shadow-sm w-full">
+    <div class="flex flex-col gap-4 items-start justify-center">
+      <p class="font-medium text-[#737d8c] text-[14px] uppercase tracking-wider">STUDENTS</p>
+      <p class="font-semibold text-[#071c0f] text-[24px]">{{ usersList().filter(u => u.role === 'Student').length.toLocaleString() }}</p>
+    </div>
+  </div>
+  <div class="bg-white flex flex-1 gap-6 items-center justify-between p-6 relative rounded-lg shadow-sm w-full">
+    <div class="flex flex-col gap-4 items-start justify-center">
+      <p class="font-medium text-[#737d8c] text-[14px] uppercase tracking-wider">INSTRUCTORS</p>
+      <p class="font-semibold text-[#4caf50] text-[24px]">{{ usersList().filter(u => u.role === 'Instructor').length.toLocaleString() }}</p>
+    </div>
+  </div>
+  <div class="bg-white flex flex-1 gap-6 items-center justify-between p-6 relative rounded-lg shadow-sm w-full">
+    <div class="flex flex-col gap-4 items-start justify-center">
+      <p class="font-medium text-[#737d8c] text-[14px] uppercase tracking-wider">ACTIVE USERS</p>
+      <p class="font-semibold text-[#071c0f] text-[24px]">{{ usersList().filter(u => u.isActive).length.toLocaleString() }}</p>
+    </div>
+  </div>
+</div>
+
+<!-- Table Container -->
+<div class="bg-white border border-gray-100 flex flex-col gap-6 items-start p-4 relative rounded-lg shadow-md w-full overflow-hidden">
+  <!-- Filters -->
+  <div class="flex gap-2 items-center justify-between relative w-full flex-col sm:flex-row">
+    <div class="bg-white border border-[#b7d2c0] border-solid flex flex-1 gap-2 h-12 items-center px-4 py-2 relative rounded-xl w-full">
+      <img [src]="imgVuesaxLinearSearchNormal" alt="search" class="w-6 h-6 object-contain" />
+      <input type="text" 
+             [value]="searchFilter()" 
+             (input)="searchFilter.set($any($event.target).value)" 
+             placeholder="Search..." 
+             class="w-full text-[14px] bg-transparent outline-none placeholder-[#d1d1d1] text-[#071c0f]" />
+    </div>
+    <div class="flex gap-2 w-full sm:w-auto">
+      <app-dropdown 
+        title="Status" 
+        [options]="statusOptions" 
+        [value]="statusFilter()" 
+        (valueChange)="statusFilter.set($event)">
+      </app-dropdown>
+      <app-dropdown 
+        title="Role" 
+        [options]="roleOptions" 
+        [value]="roleFilter()" 
+        (valueChange)="roleFilter.set($event)">
+      </app-dropdown>
+    </div>
+  </div>
+
+  <!-- Table Header -->
+  <div class="bg-[#f8f9fa] flex gap-6 h-14 items-center px-6 relative w-full rounded-md border-b border-gray-100 overflow-x-auto min-w-[768px]">
+    <div class="flex items-center relative shrink-0 w-6 h-6">
+      <input type="checkbox" [checked]="isAllSelected()" (change)="toggleSelectAll()" class="w-5 h-5 accent-[#0bac47] cursor-pointer" />
+    </div>
+    <div class="flex gap-1 items-center px-2 relative shrink-0 w-[180px]">
+      <p class="capitalize font-semibold text-[#737d8c] text-[16px]">USER</p>
+    </div>
+    <div class="flex flex-1 gap-1 items-center justify-center min-w-0">
+      <p class="capitalize font-semibold text-[#737d8c] text-[16px]">Role</p>
+    </div>
+    <div class="flex flex-1 gap-1 items-center justify-center min-w-0">
+      <p class="capitalize font-semibold text-[#737d8c] text-[16px]">Courses</p>
+      <img [src]="imgVuesaxLinearArrow3" alt="sort" class="w-4 h-4" />
+    </div>
+    <div class="flex flex-1 gap-1 items-center justify-center min-w-0">
+      <p class="capitalize font-semibold text-[#737d8c] text-[16px]">Join Date</p>
+      <img [src]="imgVuesaxLinearArrow3" alt="sort" class="w-4 h-4" />
+    </div>
+    <div class="flex flex-1 gap-1 items-center justify-center min-w-0">
+      <p class="capitalize font-semibold text-[#737d8c] text-[16px]">Last Seen</p>
+      <img [src]="imgVuesaxLinearArrow3" alt="sort" class="w-4 h-4" />
+    </div>
+    <div class="flex flex-1 gap-1 items-center justify-center min-w-0">
+      <p class="capitalize font-semibold text-[#737d8c] text-[16px]">Actions</p>
+    </div>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="loading()" class="flex items-center justify-center w-full">
+    <app-spinner message="Loading users..." minHeight="400px"></app-spinner>
+  </div>
+
+  <!-- Table Body -->
+  <div *ngIf="!loading()" class="w-full flex flex-col overflow-x-auto min-w-[768px]">
+    <div *ngFor="let user of filteredUsers()" class="border-b border-gray-100 flex gap-6 items-center px-6 py-3.5 relative w-full hover:bg-gray-50 transition-colors last:border-b-0">
+      <div class="flex items-center relative shrink-0 w-6 h-6">
+        <input type="checkbox" [checked]="isUserSelected(user.id)" (change)="toggleSelectUser(user.id)" class="w-5 h-5 accent-[#0bac47] cursor-pointer" />
+      </div>
+      <div class="flex gap-3 items-center relative shrink-0 w-[180px]">
+        <div class="relative rounded-full overflow-hidden shrink-0 w-14 h-14 bg-[#f0fdf4] border border-[#bbf7d0] flex items-center justify-center">
+          <img *ngIf="user.avatarUrl" [src]="user.avatarUrl" alt="user avatar" class="absolute w-full h-full object-cover" />
+          <span *ngIf="!user.avatarUrl" class="font-bold text-[#0bac47] text-[15px] uppercase select-none">{{ user.name.slice(0, 2) }}</span>
+        </div>
+        <div class="flex flex-col gap-1 items-start justify-center py-1">
+          <p class="capitalize font-medium text-[#071c0f] text-[14px] leading-tight">{{ user.name }}</p>
+          <p class="font-medium text-[#737d8c] text-[12px] leading-tight select-all">{{ user.email }}</p>
+        </div>
+      </div>
+      <div class="flex flex-1 items-center justify-center min-w-0">
+        <div [ngClass]="user.role === 'Instructor' ? 'bg-[#f0fdf4] border-2 border-[#bbf7d0] text-[#0bac47]' : 'bg-gray-50 border border-gray-200 text-gray-500'" 
+             class="flex items-center justify-center px-4 py-2 rounded-full font-medium text-[14px]">
+          {{ user.role }}
+        </div>
+      </div>
+      <div class="flex flex-1 items-center justify-center min-w-0">
+        <p class="font-medium text-gray-700 text-[14px]">{{ user.coursesCount }}</p>
+      </div>
+      <div class="flex flex-1 items-center justify-center min-w-0">
+        <p class="font-medium text-[#737d8c] text-[14px]">{{ user.joinDate }}</p>
+      </div>
+      <div class="flex flex-1 flex-col items-center justify-center min-w-0 text-center">
+        <p [ngClass]="user.isActive ? 'text-[#4caf50]' : 'text-[#737d8c]'" class="font-medium text-[14px]">
+          {{ user.lastSeen }}
+        </p>
+        <p *ngIf="user.lastSeenSubtitle" class="text-gray-400 text-[12px]">{{ user.lastSeenSubtitle }}</p>
+      </div>
+      <div class="flex flex-1 items-center justify-center min-w-0">
+        <div (click)="onViewDetails(user)" class="flex gap-2 h-12 items-center justify-center px-2 py-1 cursor-pointer hover:bg-gray-100 rounded-md transition-all">
+          <p class="capitalize font-medium text-[14px] text-black">view</p>
+          <img [src]="imgVuesaxLinearArrowRight1" alt="arrow right" class="w-6 h-6" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="border-t border-gray-100 flex items-center justify-between pt-4 relative w-full flex-col sm:flex-row gap-4">
+    <p class="text-[14px] text-gray-500 font-medium">
+      {{ selectedUserIds().length === 0 ? 'No Users Selected' : (selectedUserIds().length + ' User(s) Selected') }}
+    </p>
+    <div class="flex gap-3 items-center">
+      <span class="font-bold text-[14px] text-[#071c0f] cursor-pointer">1</span>
+      <span class="text-[14px] text-gray-400 cursor-pointer hover:text-gray-600">2</span>
+      <span class="text-[14px] text-gray-400 cursor-pointer hover:text-gray-600">3</span>
+      <span class="text-[14px] text-gray-400 cursor-pointer hover:text-gray-600">4</span>
+      <img [src]="imgVuesaxLinearArrowRight1" alt="next" class="w-5 h-5 cursor-pointer opacity-50 hover:opacity-100 transition-opacity" />
+    </div>
+    <button [disabled]="selectedUserIds().length === 0"
+            (click)="openBulkEmailModal()"
+            [ngClass]="selectedUserIds().length > 0 ? 'bg-[#0bac47] hover:bg-[#09963c] text-white cursor-pointer' : 'bg-[#e2e8f0] text-gray-400 cursor-not-allowed'"
+            class="font-semibold text-[16px] px-6 py-2.5 rounded-lg transition-all active:scale-[0.98] shadow-sm">
+      Send Email
+    </button>
+  </div>
+</div>
+
+<!-- MODAL: Bulk Email Portal / Selected Users list -->
+<div *ngIf="isBulkEmailModalOpen()"
+     class="fixed inset-0 z-50 flex items-center justify-center p-4"
+     style="background: rgba(0,0,0,0.45); backdrop-filter: blur(4px);"
+     (click)="closeBulkEmailModal()">
+  
+  <div class="bg-white flex flex-col gap-6 items-start overflow-hidden p-8 relative rounded-xl shadow-lg w-full max-w-[800px] max-h-[85vh]"
+       (click)="$event.stopPropagation()">
+    
+    <!-- Modal Header -->
+    <div class="flex items-center justify-between w-full border-b border-gray-100 pb-4">
+      <div class="flex flex-col gap-1">
+        <h3 class="font-bold text-[#071c0f] text-[24px]">Selected Users</h3>
+        <p class="text-[#737d8c] text-[14px]">Send email or manage status for the selected {{ selectedUsers().length }} users.</p>
+      </div>
+      <button (click)="closeBulkEmailModal()"
+              class="w-10 h-10 flex items-center justify-center hover:bg-gray-100 rounded-full transition-colors cursor-pointer">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M18 6L6 18M6 6L18 18" stroke="#737D8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Modal Body: Scrollable list of cards -->
+    <div class="flex flex-col gap-4 w-full overflow-y-auto pr-1" style="max-height: 50vh;">
+      <div *ngFor="let user of selectedUsers()"
+           class="border border-[#d1d1d1] border-solid flex items-center justify-between p-6 rounded-lg w-full bg-white flex-col sm:flex-row gap-4">
+        
+        <!-- User Details (Left) -->
+        <div class="flex gap-3 items-center w-full sm:w-auto text-left">
+          <div class="relative rounded-full overflow-hidden shrink-0 w-14 h-14 bg-[#f0fdf4] border border-[#bbf7d0] flex items-center justify-center">
+            <img *ngIf="user.avatarUrl" [src]="user.avatarUrl" alt="avatar" class="absolute w-full h-full object-cover" />
+            <span *ngIf="!user.avatarUrl" class="font-bold text-[#0bac47] text-[15px] uppercase select-none">{{ user.name.slice(0, 2) }}</span>
+          </div>
+          <div class="flex flex-col gap-1 items-start justify-center">
+            <div class="flex items-center gap-3">
+              <span class="font-semibold text-[#071c0f] text-[16px]">{{ user.name }}</span>
+              <span [ngClass]="user.role === 'Instructor' ? 'text-[#0bac47] bg-[#f0fdf4] border-[#bbf7d0]' : 'text-[#149dff] bg-blue-50 border-blue-100'"
+                    class="border text-[12px] font-semibold px-2 py-0.5 rounded-full capitalize">
+                {{ user.role }}
+              </span>
+            </div>
+            <div class="flex flex-wrap gap-x-3 gap-y-1 items-center text-[#737d8c] text-[14px]">
+              <span class="underline select-all">{{ user.email }}</span>
+              <span class="text-gray-300 hidden sm:inline">•</span>
+              <span>Joined {{ user.joinDate }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons (Right) -->
+        <div class="flex gap-4 items-center shrink-0 w-full sm:w-auto justify-end sm:justify-start">
+          <button class="bg-[#0bac47] hover:bg-[#09963c] text-[#fcfef9] font-semibold text-[16px] px-6 py-2.5 rounded-xl transition-all active:scale-[0.98] shadow-sm cursor-pointer">
+            Send Email
+          </button>
+          <div class="bg-[#fcfef9] border-2 border-[#0bac47] text-[#0bac47] font-semibold text-[16px] px-6 py-2 rounded-xl flex items-center gap-2 cursor-pointer hover:bg-[#f0fdf4] transition-all">
+            <span>Active</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M6 9L12 15L18 9" stroke="#0bac47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="flex items-center justify-end w-full border-t border-gray-100 pt-4 mt-2">
+      <button (click)="closeBulkEmailModal()"
+              class="bg-gray-100 hover:bg-gray-200 text-[#071c0f] font-semibold text-[16px] px-6 py-2.5 rounded-lg transition-all cursor-pointer">
+        Close
+      </button>
+    </div>
+
+  </div>
+</div>

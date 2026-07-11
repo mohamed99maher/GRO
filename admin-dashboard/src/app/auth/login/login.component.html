@@ -1,0 +1,149 @@
+<div
+  class="relative w-screen min-h-screen bg-white overflow-hidden flex items-center justify-center font-sans p-6 md:p-12">
+  <!-- Background Textures -->
+  <div class="absolute inset-0 bg-gradient-to-b from-[#fefffd] via-[#eaebf9] to-[#fafaff] z-0">
+    <img [src]="imgVector14" alt=""
+      class="absolute bottom-[-10%] right-[-10%] w-[80%] max-w-[1000px] opacity-40 mix-blend-multiply" />
+    <img [src]="imgVector15" alt=""
+      class="absolute top-[-10%] left-[-10%] w-[60%] max-w-[800px] opacity-40 mix-blend-multiply" />
+    <img [src]="imgVector13" alt=""
+      class="absolute top-[-5%] right-[5%] w-[45%] max-w-[600px] opacity-30 mix-blend-multiply" />
+  </div>
+
+  <!-- Main Container -->
+  <div class="relative z-10 w-full max-w-7xl flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
+    <!-- Left Column: Logo Container -->
+    <div class="flex flex-col gap-6 items-center justify-center w-full lg:w-[500px] shrink-0 text-center">
+      <div class="flex items-center justify-center gap-4 w-[350px] md:w-[435px]">
+        <div class="relative flex items-center justify-center w-full">
+          <svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 134 56" fill="none"
+            class="w-full h-auto">
+            <path
+              d="M61.3679 2.67196C64.0167 0.568934 69.6967 1.408 72.5242 1.98999C72.5886 4.59288 72.6529 7.1922 72.7173 9.7951C76.9174 4.02874 84.3169 0.761741 91.4124 1.5294C91.9772 1.5901 92.5992 1.70792 92.9388 2.16495C93.2248 2.54699 93.2319 3.06828 93.2212 3.54673C93.1676 6.87086 93.114 10.195 93.0568 13.5227C89.8754 13.3406 86.6511 13.1656 83.534 13.8119C80.417 14.4617 77.3607 16.0435 75.6198 18.7071C73.7789 21.5206 73.6359 25.0768 73.5537 28.4367C73.3392 37.038 73.1248 45.6393 72.9103 54.2406C68.8245 54.4263 64.7316 54.4299 60.6458 54.2406C60.3384 54.2264 60.4242 23.0595 60.4135 20.2102C60.3992 16.4398 60.5171 3.62171 60.5171 3.62171C60.5171 3.62171 61.0319 2.93617 61.3715 2.66839L61.3679 2.67196Z"
+              fill="#98D631" />
+            <path
+              d="M98.29 14.2046C98.1863 10.1985 98.0862 6.19243 97.9826 2.18633C97.9719 1.78644 97.9754 1.35083 98.2364 1.04734C98.4616 0.783126 98.8226 0.693863 99.1586 0.618882C108.806 -1.45201 119.448 1.76501 126.243 8.90958C133.039 16.0541 135.705 26.9013 132.892 36.3488C130.075 45.7964 121.843 53.4444 112.184 55.4617C102.526 57.479 91.8593 53.7157 85.6931 46.0249C81.4179 40.6906 79.434 33.8709 79.1516 27.1155C79.0586 24.9018 78.3044 19.5568 80.7959 18.7713C81.879 18.4285 93.0067 18.3571 93.0032 18.3892C92.3883 22.174 91.8378 26.0158 92.2239 29.8327C92.6099 33.646 94.0255 37.4843 96.8137 40.1157C100.303 43.4077 105.661 44.3789 110.258 42.9971C115.806 41.3297 120.199 36.3238 121.132 30.6146C122.065 24.9054 119.491 18.7641 114.762 15.4222C110.033 12.0802 103.38 11.6981 98.3007 14.4796C98.3007 14.3903 98.2971 14.301 98.2936 14.2153L98.29 14.2046Z"
+              fill="url(#paint0_linear_2992_60179)" />
+            <path
+              d="M43.035 16.8731C45.7865 14.0939 48.5349 11.3147 51.2864 8.53855C45.3634 4.38056 38.6004 1.23738 31.4206 0.29042C24.4075 -0.631866 15.6712 0.531016 10.1898 5.39229C4.84115 10.1364 1.30525 17.0211 0.298529 24.0663C-0.0874858 26.7591 -0.106014 29.5074 0.283088 32.2034C1.73141 42.2498 8.96687 51.3585 18.5802 54.6559C28.1935 57.9533 39.7338 55.0569 46.3393 47.3424C46.7345 50.137 47.1329 52.9316 47.5282 55.7293C50.3754 56.3401 53.2443 54.2302 54.4888 51.6022C55.7333 48.9711 55.7426 45.9482 55.7302 43.0394C55.6993 37.1016 55.6715 31.1669 55.6407 25.2291C49.9184 25.1829 44.1961 25.1366 38.4738 25.0934C37.2478 25.0842 35.9663 25.0873 34.8854 25.661C34.0547 26.1021 33.4248 26.8424 32.8751 27.6043C31.4298 29.6092 30.3922 31.9072 29.8394 34.3163C34.0702 34.4921 38.304 34.671 42.5347 34.8468C41.7133 39.7359 37.7574 43.8599 32.9893 45.2326C28.2213 46.6083 22.8603 45.3374 18.9724 42.256C15.0844 39.1776 12.6633 34.4273 12.0612 29.5074C11.6072 25.7905 12.1631 21.9194 13.8955 18.5973C16.576 13.4492 22.1222 9.92969 27.9248 9.63357C33.7274 9.34054 39.5794 12.2555 42.8775 17.0335C42.93 16.9779 42.9856 16.9255 43.0381 16.87L43.035 16.8731Z"
+              fill="#071C0F" />
+            <defs>
+              <linearGradient id="paint0_linear_2992_60179" x1="78.9727" y1="0" x2="134.964" y2="55.0182"
+                gradientUnits="userSpaceOnUse">
+                <stop stop-color="#22C55E" />
+                <stop offset="1" stop-color="#A3E635" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+      <div class="flex gap-4 items-center justify-center mt-4">
+        <span class="capitalize font-semibold text-[#737d8c] text-[20px] md:text-[24px]">Guided</span>
+        <img [src]="imgEllipse1" alt="" class="w-4 h-4 shrink-0" />
+        <span class="capitalize font-semibold text-[#737d8c] text-[20px] md:text-[24px]">Roadmap</span>
+        <img [src]="imgEllipse1" alt="" class="w-4 h-4 shrink-0" />
+        <span class="capitalize font-semibold text-[#737d8c] text-[20px] md:text-[24px]">Outcomes</span>
+      </div>
+    </div>
+
+    <!-- Right Column: Form Container (Translucent Card) -->
+    <div
+      class="w-full max-w-[620px] bg-white/20 backdrop-blur-lg border border-white/30 rounded-[24px] shadow-[0px_4px_25px_rgba(0,0,0,0.05)] p-6 md:p-12 flex flex-col gap-10">
+      <div class="flex flex-col gap-8 w-full">
+        <h1 class="font-bold text-[#071c0f] text-[36px] md:text-[40px] leading-tight">Welcome back</h1>
+
+        <!-- Login Form -->
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-8 w-full">
+          <!-- Error alert -->
+          <div *ngIf="errorMessage()"
+            class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-[14px]">
+            {{ errorMessage() }}
+          </div>
+
+          <!-- Input Fields Container -->
+          <div class="flex flex-col gap-6 w-full">
+            <!-- Email Input -->
+            <div [ngClass]="{
+                'border-red-400': loginForm.controls.email.touched && loginForm.controls.email.invalid,
+                'border-[#4caf50]': loginForm.controls.email.touched && loginForm.controls.email.valid,
+                'border-gray-200 focus-within:border-[#0bac47]': !loginForm.controls.email.touched
+              }"
+              class="border border-solid flex h-14 items-center justify-between px-6 bg-white/40 rounded-xl transition-all duration-200">
+              <div class="flex flex-1 gap-2 items-center h-full">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M17 20.5H7C4 20.5 2 19 2 15.5V8.5C2 5 4 3.5 7 3.5H17C20 3.5 22 5 22 8.5V15.5C22 19 20 20.5 17 20.5Z"
+                    stroke="#737D8C" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <path d="M17 9L13.87 11.5C12.84 12.32 11.15 12.32 10.12 11.5L7 9" stroke="#737D8C" stroke-width="1.5"
+                    stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <input type="email" formControlName="email" placeholder="Email Address"
+                  class="w-full bg-transparent border-0 outline-none text-[#071c0f] font-medium placeholder-[#737d8c]/60 text-[14px]" />
+              </div>
+              @if(loginForm.controls.email.touched && loginForm.controls.email.valid){
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke="#4CAF50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M7.75 12L10.58 14.83L16.25 9.17004" stroke="#4CAF50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+              }
+
+            </div>
+
+            <!-- Password Input -->
+            <div [ngClass]="{
+                'border-red-400': loginForm.controls.password.touched && loginForm.controls.password.invalid,
+                'border-[#0bac47] focus-within:border-[#0bac47]': loginForm.controls.password.valid,
+                'border-gray-200 focus-within:border-[#0bac47]': !loginForm.controls.password.touched || loginForm.controls.password.invalid
+              }"
+              class="border border-solid flex h-14 items-center justify-between px-6 bg-white/40 rounded-xl transition-all duration-200">
+              <div class="flex flex-1 gap-2 items-center h-full">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M19.7897 14.9301C17.7297 16.9801 14.7797 17.6101 12.1897 16.8001L7.47966 21.5001C7.13966 21.8501 6.46966 22.0601 5.98966 21.9901L3.80966 21.6901C3.08966 21.5901 2.41966 20.9101 2.30966 20.1901L2.00966 18.0101C1.93966 17.5301 2.16966 16.8601 2.49966 16.5201L7.19966 11.8201C6.39966 9.22007 7.01966 6.27007 9.07966 4.22007C12.0297 1.27007 16.8197 1.27007 19.7797 4.22007C22.7397 7.17007 22.7397 11.9801 19.7897 14.9301Z"
+                    stroke="#737D8C" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <path d="M6.88965 17.49L9.18965 19.79" stroke="#737D8C" stroke-width="1.5" stroke-miterlimit="10"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                  <path
+                    d="M14.5 11C15.3284 11 16 10.3284 16 9.5C16 8.67157 15.3284 8 14.5 8C13.6716 8 13 8.67157 13 9.5C13 10.3284 13.6716 11 14.5 11Z"
+                    stroke="#737D8C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg> <input [type]="showPassword() ? 'text' : 'password'" formControlName="password"
+                  placeholder="Password"
+                  class="w-full bg-transparent border-0 outline-none text-[#071c0f] font-medium placeholder-[#737d8c]/60 text-[14px]" />
+              </div>
+              <!-- Eye Toggler -->
+              <button type="button" (click)="togglePasswordVisibility()" class="cursor-pointer shrink-0 outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M14.53 9.47004L9.46998 14.53C8.81998 13.88 8.41998 12.99 8.41998 12C8.41998 10.02 10.02 8.42004 12 8.42004C12.99 8.42004 13.88 8.82004 14.53 9.47004Z"
+                    stroke="#737D8C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path
+                    d="M17.82 5.76998C16.07 4.44998 14.07 3.72998 12 3.72998C8.47003 3.72998 5.18003 5.80998 2.89003 9.40998C1.99003 10.82 1.99003 13.19 2.89003 14.6C3.68003 15.84 4.60003 16.91 5.60003 17.77"
+                    stroke="#737D8C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path
+                    d="M8.41998 19.5301C9.55998 20.0101 10.77 20.2701 12 20.2701C15.53 20.2701 18.82 18.1901 21.11 14.5901C22.01 13.1801 22.01 10.8101 21.11 9.40005C20.78 8.88005 20.42 8.39005 20.05 7.93005"
+                    stroke="#737D8C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M15.51 12.7C15.25 14.11 14.1 15.26 12.69 15.52" stroke="#737D8C" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M9.47 14.53L2 22" stroke="#737D8C" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <path d="M22 2L14.53 9.47" stroke="#737D8C" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg> </button>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" [disabled]="isLoading()"
+            class="bg-[#0bac47] hover:bg-[#09963c] disabled:opacity-50 transition-colors flex gap-2 h-14 items-center justify-center p-4 rounded-xl w-full text-white font-medium text-[18px] md:text-[20px] cursor-pointer">
+            <span>{{ isLoading() ? 'Logging in...' : 'continue' }}</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <path d="M14.43 5.93005L20.5 12.0001L14.43 18.0701" stroke="#FCFEF9" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M3.5 12H20.33" stroke="#FCFEF9" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

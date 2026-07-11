@@ -1,0 +1,152 @@
+<main class="auth-layout min-h-screen w-full flex items-center justify-center p-4 md:p-8 relative overflow-hidden font-sans">
+  
+  <!-- Texture / Background Blobs -->
+  <div class="auth-texture absolute inset-0 pointer-events-none">
+    <img src="assets/auth/register/bg-blob-1.svg" class="absolute blob blob-1" alt="" />
+    <img src="assets/auth/register/bg-blob-2.svg" class="absolute blob blob-2" alt="" />
+    <img src="assets/auth/register/bg-blob-3.svg" class="absolute blob blob-3" alt="" />
+  </div>
+
+  <div class="auth-container relative z-10 w-full max-w-[1280px] grid grid-cols-1 lg:grid-cols-[537px_1fr] gap-8 lg:gap-16 items-center">
+    
+    <!-- Left Logo Panel -->
+    <div class="logo-panel flex flex-col items-center justify-center text-center">
+      <div class="logo-wrapper relative w-[280px] h-[117px] sm:w-[435px] sm:h-[182px]">
+        <img src="assets/auth/register/gro-logo-g.svg" class="absolute left-0 top-0 h-full w-[41.59%]" alt="G" />
+        <img src="assets/auth/register/gro-logo-ro.svg" class="absolute right-0 top-0 h-full w-[54.92%]" alt="RO" />
+      </div>
+      <div class="tags-container flex items-center gap-3 sm:gap-4 mt-6">
+        <span class="tag-text text-lg sm:text-2xl font-semibold text-[#737d8c]">Guided</span>
+        <img src="assets/auth/register/ellipse.svg" class="h-3 w-3 sm:h-4 sm:w-4" alt="separator" />
+        <span class="tag-text text-lg sm:text-2xl font-semibold text-[#737d8c]">Roadmap</span>
+        <img src="assets/auth/register/ellipse.svg" class="h-3 w-3 sm:h-4 sm:w-4" alt="separator" />
+        <span class="tag-text text-lg sm:text-2xl font-semibold text-[#737d8c]">Outcomes</span>
+      </div>
+    </div>
+
+    <!-- Right Form Panel -->
+    <div class="form-card bg-white/10 backdrop-blur-md rounded-[24px] border border-white/20 p-6 sm:p-10 lg:p-12 shadow-[0_8px_32px_0_rgba(15,23,42,0.08)]">
+      
+      @if (!isVerified()) {
+        <!-- OTP Form State -->
+        <div class="flex flex-col gap-8">
+          <h1 class="text-3xl sm:text-4xl lg:text-[40px] font-bold text-[#071c0f] tracking-tight">Verify Email</h1>
+
+          <div>
+            <p class="text-lg sm:text-2xl font-semibold leading-relaxed text-[#737d8c]">
+              Check your mail at <span class="text-[#0bac47]">{{ email() }}</span> for the verification code, and enter it here.
+            </p>
+          </div>
+
+          <form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-col gap-8">
+            
+            <!-- Hidden real input for mobile keyboard / copy paste compatibility -->
+            <input
+              type="text"
+              formControlName="code"
+              maxlength="6"
+              pattern="\d*"
+              class="absolute opacity-0 pointer-events-none"
+              #otpInput
+            />
+
+            <!-- 6 Visual Box Indicators -->
+            <div class="flex gap-2 sm:gap-4 justify-center items-center" (click)="otpInput.focus()">
+              @for (box of [0, 1, 2, 3, 4, 5]; track box) {
+                <div 
+                  class="otp-box flex items-center justify-center cursor-pointer border transition-all"
+                  [class.border-[#0bac47]]="form.value.code?.length === box"
+                  [class.ring-2]="form.value.code?.length === box"
+                  [class.ring-[#0bac47]/20]="form.value.code?.length === box"
+                >
+                  {{ form.value.code?.[box] || '-' }}
+                </div>
+              }
+            </div>
+
+            <!-- OTP Countdown / Resend -->
+            <div class="flex flex-col items-center gap-3 text-lg font-medium text-[#737d8c]">
+              <span>Didn’t receive the OTP?</span>
+              @if (timerSeconds() > 0) {
+                <span class="text-[#0bac47] font-semibold">{{ getFormattedTime() }}</span>
+              } @else {
+                <button 
+                  type="button" 
+                  (click)="resendOtp()" 
+                  class="text-[#0bac47] font-semibold underline underline-offset-2 hover:text-[#0bac47]/80 transition bg-transparent border-none cursor-pointer"
+                >
+                  Resend Code
+                </button>
+              }
+            </div>
+
+            <!-- Submit -->
+            <div class="flex flex-col gap-6">
+              <button
+                type="submit"
+                class="flex h-14 w-full items-center justify-center gap-2 rounded-lg bg-[#8abe9d] text-xl font-medium text-[#fcfef9] transition hover:bg-[#0bac47] focus:ring-4 focus:ring-[#0bac47]/20 disabled:bg-[#8abe9d] disabled:cursor-not-allowed"
+                [disabled]="form.invalid || loading()"
+              >
+                <span>{{ loading() ? 'Verifying...' : 'Verify & Register' }}</span>
+                @if (!loading()) {
+                  <img src="assets/auth/register/arrow-right.svg" alt="" class="h-6 w-6" />
+                }
+              </button>
+
+              <!-- Back to Sign In Link -->
+              <div class="flex justify-center">
+                <a routerLink="/auth/sign-in" class="flex items-center gap-2 group">
+                  <img src="assets/auth/register/arrow-right-green.svg" class="h-6 w-6 transform rotate-180" alt="" />
+                  <span class="text-lg font-semibold text-[#0bac47] underline underline-offset-2 transition-colors">Go Back To Signed</span>
+                </a>
+              </div>
+            </div>
+
+          </form>
+        </div>
+      } @else {
+        <!-- Verified Success State -->
+        <div class="flex flex-col gap-10 items-center justify-center py-6 text-center">
+          
+          <!-- Green Success Avatar Icon -->
+          <div class="bg-[#f8f9fa] rounded-full p-6 h-32 w-32 flex items-center justify-center shadow-inner">
+            <img src="assets/auth/register/verified-user.svg" class="h-20 w-20" alt="Verified Icon" />
+          </div>
+
+          <!-- Success Texts -->
+          <div class="flex flex-col gap-4">
+            <h2 class="text-3xl sm:text-4xl lg:text-[40px] font-bold text-[#071c0f]">Email Verified Successfully!</h2>
+            <p class="text-lg sm:text-2xl font-semibold text-[#737d8c] max-w-[600px] leading-relaxed">
+              Your email address has been successfully verified.
+            </p>
+          </div>
+
+          <!-- Actions -->
+          <div class="w-full flex flex-col gap-6">
+            <div class="flex items-center justify-center gap-2 text-base font-medium text-[#737d8c]">
+              <div class="animate-spin rounded-full h-5 w-5 border-2 border-t-transparent border-[#167e3c]"></div>
+              <span>Redirecting to login in {{ redirectSeconds() }} seconds...</span>
+            </div>
+
+            <button
+              type="button"
+              (click)="navigateToLogin()"
+              class="flex h-14 w-full items-center justify-center gap-2 rounded-lg bg-[#0bac47] text-xl font-medium text-[#fcfef9] transition hover:bg-[#0bac47]/90"
+            >
+              <span>Login Now</span>
+              <img src="assets/auth/register/arrow-right.svg" alt="" class="h-6 w-6" />
+            </button>
+
+            <!-- Footer Help -->
+            <p class="text-lg font-semibold text-[#737d8c] mt-2">
+              Need help? <a href="#" class="text-[#0bac47] hover:underline">Contact Security Support.</a>
+            </p>
+          </div>
+
+        </div>
+      }
+
+    </div>
+
+  </div>
+</main>

@@ -1,0 +1,10 @@
+<div class="min-h-screen flex flex-col">
+  <app-navbar />
+  @if (showCategoryBar()) {
+    <app-category-bar />
+  }
+  <main [class]="'flex-1 ' + contentPadding()">
+    <router-outlet />
+  </main>
+  <app-footer />
+</div>

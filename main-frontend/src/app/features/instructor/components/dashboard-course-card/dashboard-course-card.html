@@ -1,0 +1,19 @@
+<article class="course-card grid grid-cols-[112px_minmax(0,1fr)] gap-[18px] border border-[#e5eee3] rounded-[22px] bg-bg shadow-[0_18px_44px_rgba(31,54,38,0.08)] p-[18px]">
+  <div class="course-card__cover grid place-items-center min-h-[112px] rounded-[18px] text-bg" [style.background]="course().accent" aria-hidden="true">
+    <svg viewBox="0 0 24 24">
+      <path d="M4 6.5 12 3l8 3.5-8 3.5z" />
+      <path d="M6 9v5.5c0 1.4 2.7 3.5 6 3.5s6-2.1 6-3.5V9" />
+    </svg>
+  </div>
+  <div class="course-card__body min-w-0">
+    <span class="text-green-600 font-bold text-[13px] leading-[1.4]">{{ course().category }}</span>
+    <h3 class="mt-[6px] mb-[18px] text-[#14201a] font-extrabold text-[18px] leading-[1.35]">{{ course().title }}</h3>
+    <div class="course-card__meta flex flex-wrap justify-between gap-2 text-[#536158] font-bold text-[13px] leading-[1.4]">
+      <strong>{{ course().students }} students</strong>
+      <strong>{{ course().revenue }}</strong>
+    </div>
+    <div class="course-card__progress h-2 mt-[14px] overflow-hidden rounded-full bg-[#edf3ea]" aria-label="Course completion progress">
+      <span class="block h-full rounded-full bg-green-500" [style.width.%]="course().progress"></span>
+    </div>
+  </div>
+</article>

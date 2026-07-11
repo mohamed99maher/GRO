@@ -1,0 +1,73 @@
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #B7D2C0;
+  border-radius: 12px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+  font-family: inherit;
+}
+
+.quiz-option:not(:disabled):hover {
+  border-color: #0BAC47;
+  background: #F0FDF4;
+}
+
+.quiz-option:disabled {
+  cursor: default;
+}
+
+.quiz-option--correct {
+  border-color: #0BAC47;
+  background: #F0FDF4;
+}
+
+.quiz-option--wrong {
+  border-color: #EF4444;
+  background: #FEF2F2;
+}
+
+.quiz-option-letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: #F0FDF4;
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #0BAC47;
+  flex-shrink: 0;
+}
+
+.quiz-option-letter--correct {
+  background: #0BAC47;
+  color: white;
+}
+
+.quiz-option-letter--wrong {
+  background: #EF4444;
+  color: white;
+}
+
+.quiz-option-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #071C0F;
+}
+
+.quiz-option-text--correct {
+  color: #0BAC47;
+}
+
+.quiz-option-text--wrong {
+  color: #EF4444;
+}

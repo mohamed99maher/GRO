@@ -1,0 +1,39 @@
+<div class="py-10">
+  <div class="flex items-center gap-4 mb-14">
+    <div class="w-12 h-1 bg-green rounded-full"></div>
+    <h2 class="text-[32px] font-bold text-dark">What Is GRO</h2>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-2">
+    @for (card of aboutCards(); track card.title) {
+      <div
+        class="card relative h-[201px] rounded-2xl p-6 overflow-hidden transition-all duration-300 border border-border-input bg-gradient-to-b from-[#F9FEFB] to-white"
+        [class.featured]="card.isFeatured"
+      >
+        <div
+          class="card-icon absolute top-0 right-0 w-[220px] h-[240px] flex items-start justify-end transition-all duration-300"
+          [style.opacity]="card.isFeatured ? 0 : 0.04"
+          [innerHTML]="card.icon"
+        ></div>
+
+        <div class="relative z-10 flex flex-col justify-between h-full">
+          <h3
+            class="card-title text-xl font-semibold leading-tight transition-colors duration-300 text-green"
+          >
+            {{ card.title }}
+          </h3>
+          <p class="card-desc text-sm leading-snug mt-1 transition-colors duration-300 text-dark">
+            {{ card.description }}
+          </p>
+          <a
+            [routerLink]="card.route"
+            class="card-btn inline-flex justify-end items-center gap-2 mt-3 text-base font-semibold transition-colors duration-300 text-green"
+          >
+            <span>{{ card.buttonText }}</span>
+            <span [innerHTML]="arrows2Icon" class="card-arrow w-4 h-4 shrink-0"></span>
+          </a>
+        </div>
+      </div>
+    }
+  </div>
+</div>

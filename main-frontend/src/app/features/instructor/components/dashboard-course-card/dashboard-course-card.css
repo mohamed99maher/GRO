@@ -1,0 +1,15 @@
+.course-card__cover svg {
+  width: 48px;
+  height: 48px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 560px) {
+  .course-card {
+    grid-template-columns: 1fr;
+  }
+}

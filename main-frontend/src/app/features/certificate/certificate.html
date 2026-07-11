@@ -1,0 +1,110 @@
+@if (showloader() ){
+<section class="min-h-screen bg-white text-[#071c0f] animate-pulse">
+  <main class="mx-auto flex max-w-[1280px] flex-col gap-6 px-6 py-8 md:px-20">
+    <header class="flex items-center gap-3">
+      <span class="h-1 w-12 rounded-full bg-gray-200"></span>
+      <div class="h-8 w-32 rounded bg-gray-200"></div>
+    </header>
+
+    <article class="mx-auto w-full max-w-[807px] bg-[#fcfef9] p-4 shadow-[0_0_3px_rgba(0,0,0,0.15)] sm:p-[18px]">
+      <div class="relative flex min-h-[386px] flex-col items-center justify-center border-2 border-dashed border-gray-300 bg-gray-50 px-6 py-7 text-center sm:px-10">
+        <div class="mb-5 flex flex-col items-center gap-2">
+          <div class="h-16 w-16 rounded-full bg-gray-200"></div>
+          <div class="h-4 w-24 rounded bg-gray-200"></div>
+        </div>
+
+        <div class="h-8 w-64 rounded bg-gray-200 mb-6"></div>
+
+        <div class="mt-6 flex w-full max-w-[432px] flex-col items-center gap-2">
+          <div class="h-3 w-32 rounded bg-gray-200"></div>
+          <span class="h-px w-full bg-gray-200"></span>
+          <div class="h-12 w-3/4 rounded bg-gray-200 my-2"></div>
+        </div>
+
+        <div class="mt-6 flex flex-col items-center gap-3">
+          <div class="h-4 w-48 rounded bg-gray-200"></div>
+          <div class="h-6 w-56 rounded bg-gray-200"></div>
+        </div>
+
+        <div class="mt-6 h-3 w-20 rounded bg-gray-200"></div>
+      </div>
+    </article>
+  </main>
+</section>
+}
+@else if (certificateData()) {
+<section  class="min-h-screen bg-white text-[#071c0f]">
+ 
+
+  <main class="mx-auto flex max-w-[1280px] flex-col gap-6 px-6 py-8 md:px-20">
+    <header class="flex items-center gap-3">
+      <span class="h-1 w-12 rounded-full bg-gradient-to-r from-[#0bac47] to-[#98d631]"></span>
+      <h1 class="text-2xl font-bold capitalize md:text-[32px]">Certificate</h1>
+    </header>
+
+    <article #certificateZone class="mx-auto w-full max-w-[807px] bg-[#fcfef9] p-4 shadow-[0_0_3px_rgba(0,0,0,0.15)] sm:p-[18px]">
+      <div class="relative flex min-h-[386px] flex-col items-center justify-center border-2 border-[#071c0f] bg-[radial-gradient(circle_at_center,rgba(152,214,49,0.08),transparent_58%)] px-6 py-7 text-center sm:px-10">
+        <span class="absolute left-1 top-1 h-[30px] w-[30px] border-l-[3px] border-t-[3px] border-solid border-[#071c0f]"></span>
+        <span class="absolute right-1 top-1 h-[30px] w-[30px] border-r-[3px] border-t-[3px] border-solid border-[#071c0f]"></span>
+        <span class="absolute bottom-1 left-1 h-[30px] w-[30px] border-b-[3px] border-l-[3px] border-solid border-[#071c0f]"></span>
+        <span class="absolute bottom-1 right-1 h-[30px] w-[30px] border-b-[3px] border-r-[3px] border-solid border-[#071c0f]"></span>
+
+        <div class="mb-5 flex flex-col items-center">
+          <div class="text-[72px] font-black leading-[0.85] tracking-normal sm:text-[80px]">
+            <span class="text-[#0bac47]">G</span><span class="text-[#0bac47]">r</span><span class="text-[#62df32]">o</span>
+          </div>
+          <div class="mt-2 flex items-center gap-2 text-[12px] text-[#737d8c] sm:text-[13px]">
+            <span>Guided</span>
+            <span class="h-1.5 w-1.5 rounded-full bg-[#0bac47]"></span>
+            <span>Roadmap</span>
+            <span class="h-1.5 w-1.5 rounded-full bg-[#98d631]"></span>
+            <span>Outcomes</span>
+          </div>
+        </div>
+
+        <h2 class="font-['Kay_Pho_Du',Georgia,serif] text-xl font-bold uppercase tracking-[0.3em] text-[#071c0f] sm:text-[30px]">
+          Certificate of Completion
+        </h2>
+
+        <div class="mt-6 flex w-full max-w-[432px] flex-col items-center gap-2">
+          <p class="text-[12px] uppercase text-[#6c757d]">{{ recipientLabel() }}</p>
+          <span class="h-px w-full bg-gradient-to-r from-transparent via-[#22c55e] to-transparent"></span>
+          <p class="font-['Dancing_Script','Brush_Script_MT',cursive] text-[50px] leading-none text-[#000401] sm:text-[70px]">
+            {{ fullName() }}
+          </p>
+        </div>
+
+        <div class="mt-6 flex flex-col items-center gap-3 capitalize">
+          <p class="text-[15px] text-[#6c757d] sm:text-base">{{ completionLine() }}</p>
+          <p class="text-xl font-medium text-[#0bac47] sm:text-[23px]">{{ certificateData()?.courseName }}</p>
+        </div>
+
+        <p class="mt-6 text-[10px] text-[#475569] sm:text-xs">{{ certificateData()?.date }}</p>
+      </div>
+    </article>
+
+   <div class="grid items-center gap-4 md:grid-cols-3">
+  <span class="hidden md:block"></span>
+  <div class="flex flex-col justify-center gap-2 sm:flex-row">
+    
+    <button (click)="shareCertificate()"
+    class="h-11 rounded-xl border-2 border-[#0bac47] bg-[#fcfef9] px-6 text-sm font-bold text-[#0bac47] transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 active:scale-[0.98]">
+      Share Certificate
+    </button>
+    
+    <button (click)="downloadCertificateAsPDF()"
+     class="h-11 rounded-xl border-2 border-[#0bac47] bg-[#0bac47] px-6 text-sm font-bold text-[#fcfef9] transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 active:scale-[0.98]">
+      Download Certificate
+    </button>
+    
+  </div>
+  <a class="text-center text-sm font-bold text-[#0bac47] underline md:text-right">Next Recommendation?</a>
+</div>
+  </main>
+
+</section>
+} @else if (errorMessage()) {
+  <div class="flex min-h-screen items-center justify-center bg-white text-red-500">
+    <h1 class="text-xl font-bold">{{ errorMessage() }}</h1>
+  </div>
+}

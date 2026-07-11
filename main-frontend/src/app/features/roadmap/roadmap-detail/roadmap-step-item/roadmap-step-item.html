@@ -1,0 +1,244 @@
+@let stepData = step();
+<!-- Roadmap Items -->
+<div
+  class="w-full rounded-xl border-l-8 bg-card p-6"
+  [class.border-l-green]="!isLocked()"
+  [class.border-l-border-light]="isLocked()"
+  [class.opacity-60]="isLocked()"
+>
+  <div class="flex gap-6">
+    <div
+      class="shrink-0 text-[32px] font-bold leading-none"
+      [class.text-green]="!isLocked()"
+      [class.text-text-muted]="isLocked()"
+    >
+      {{ stepData.stepNumber }}
+    </div>
+
+    <div class="min-w-0 flex-1">
+      <div class="flex flex-col gap-6 border-b border-border-light pb-6">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-6">
+            <div class="flex flex-col gap-2">
+              <h3
+                class="whitespace-nowrap text-2xl font-semibold capitalize leading-normal text-dark"
+              >
+                {{ stepData.title }}
+              </h3>
+              <p class="whitespace-nowrap text-lg font-semibold leading-8 text-text-secondary">
+                {{ stepData.subtitle }}
+              </p>
+            </div>
+
+            <!-- @if (!isLocked()) {
+              <svg class="h-12 w-12 -rotate-0" viewBox="0 0 36 36">
+                <circle
+                  cx="18"
+                  cy="18"
+                  r="15.5"
+                  fill="none"
+                  class="stroke-border-light"
+                  stroke-width="3"
+                />
+                <circle
+                  cx="18"
+                  cy="18"
+                  r="15.5"
+                  fill="none"
+                  class="stroke-green"
+                  stroke-width="3"
+                  stroke-dasharray="97.39"
+                  [attr.stroke-dashoffset]="97.39 - (97.39 * progressPercent()) / 100"
+                  stroke-linecap="round"
+                />
+                <text
+                  x="18"
+                  y="18"
+                  text-anchor="middle"
+                  dominant-baseline="central"
+                  class="fill-green text-xs font-bold"
+                >
+                  {{ progressPercent() }}%
+                </text>
+              </svg>
+            } -->
+          </div>
+
+          <button
+            type="button"
+            class="flex h-6 w-6 rotate-180 cursor-pointer items-center justify-center text-text-secondary transition-transform"
+            [class.rotate-0]="collapsed()"
+            (click)="toggleCollapsed()"
+            [attr.aria-label]="collapsed() ? 'Expand' : 'Collapse'"
+          >
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M4.07992 15.0498L10.5999 8.5298C11.3699 7.7598 12.6299 7.7598 13.3999 8.5298L19.9199 15.0498"
+                stroke="#737D8C"
+                stroke-width="1.5"
+                stroke-miterlimit="10"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+
+        @if (
+          !isLocked() &&
+          stepData.requiredCourseProgress != null &&
+          stepData.requiredCourseProgress < 100
+        ) {
+          <p class="whitespace-nowrap text-lg font-semibold leading-8 text-text-muted">
+            Your progress is based on assessments only ، keep going, you're almost there! Push to
+            100%
+          </p>
+        }
+      </div>
+
+      @if (!collapsed()) {
+        <div class="mt-6 flex flex-col gap-6">
+          @for (doc of documentationRows(); track $index) {
+            <div
+              class="flex items-center justify-between rounded-xl border border-border-light p-4"
+            >
+              <div class="flex items-center gap-8">
+                @if (doc.status === 'done') {
+                  <div class="relative h-12 w-12 shrink-0">
+                    <svg
+                      width="48"
+                      height="48"
+                      viewBox="0 0 48 48"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle cx="24" cy="24" r="24" fill="#0BAC47" />
+                      <path
+                        d="M15 24.5L21 30.5L33 18"
+                        stroke="#FCFEF9"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </div>
+                }
+
+                <div class="flex flex-col gap-4">
+                  <p
+                    class="whitespace-nowrap text-xl font-semibold capitalize leading-normal text-dark"
+                  >
+                    {{ doc.title }}
+                  </p>
+                  <p class="whitespace-nowrap text-lg leading-8 text-text-secondary">
+                    {{ doc.status === 'done' ? 'Assessment Passed' : 'Assessment Available' }}
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4">
+                @if (doc.status === 'done') {
+                  @if (doc.link) {
+                    <a
+                      [href]="doc.link"
+                      target="_blank"
+                      rel="noopener"
+                      class="flex items-center gap-1 text-lg font-semibold capitalize text-green"
+                    >
+                      Open Documentation
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M12 15V3M12 15L8 11M12 15L16 11"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M5 15V19C5 20.1046 5.89543 21 7 21H17C18.1046 21 19 20.1046 19 19V15"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </a>
+                  } @else {
+                    <span
+                      class="flex items-center gap-1 text-lg font-semibold capitalize text-green"
+                    >
+                      Open Documentation
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M12 15V3M12 15L8 11M12 15L16 11"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M5 15V19C5 20.1046 5.89543 21 7 21H17C18.1046 21 19 20.1046 19 19V15"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  }
+                } @else {
+                  <button
+                    type="button"
+                    class="flex h-14 items-center justify-center rounded-xl border-2 border-green px-6 py-2 text-lg font-semibold capitalize text-green transition-all hover:bg-green/5 active:scale-95"
+                    (click)="onStartAssessment()"
+                  >
+                    Assessment
+                  </button>
+                  <button
+                    type="button"
+                    class="flex h-14 items-center justify-center gap-2 rounded-xl bg-green px-6 py-2 text-lg font-semibold capitalize text-white transition-all hover:bg-green/90 active:scale-95"
+                  >
+                    Open Documentation
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M5 12H19M19 12L13 6M19 12L13 18"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>

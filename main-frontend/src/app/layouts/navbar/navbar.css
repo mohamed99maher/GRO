@@ -1,0 +1,28 @@
+.nav-link {
+  color: white;
+  position: relative;
+}
+
+.nav-link:hover {
+  color: var(--color-lime);
+}
+
+.nav-link.active-link,
+.nav-link.active-link:hover {
+  color: var(--color-lime);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background-color: var(--color-lime);
+  transition: width 0.3s ease;
+}
+
+.nav-link:not(.active-link):hover::after {
+  width: 100%;
+}

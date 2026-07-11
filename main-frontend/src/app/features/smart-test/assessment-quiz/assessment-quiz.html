@@ -1,0 +1,172 @@
+<!-- Main Content -->
+@if (generating()) {
+<!-- Generating Spinner -->
+<div class="min-h-[calc(100vh-96px)] bg-surface flex flex-col justify-center items-center p-6">
+  <div class="w-full flex flex-col items-center gap-12">
+    <!-- Title & Progress Bar -->
+    <div class="w-full flex flex-col gap-4">
+      <div class="flex items-center gap-4">
+        <div class="h-1.5 w-12 rounded-full overflow-hidden shrink-0">
+          <div class="w-full h-full object-cover transform rotate-180 scale-x-[-1] bg-gradient-to-r from-green to-lime"></div>
+        </div>
+        <h1 class="text-2xl sm:text-[32px] font-bold text-text-primary leading-tight">
+          AI is adapting to your level...
+        </h1>
+      </div>
+      <!-- Progress row -->
+      <div class="flex items-center gap-3 px-16">
+        <div>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M14.0002 3L16.4402 5.34003L8.49023 5.32001C4.92023 5.32001 1.99023 8.25003 1.99023 11.84C1.99023 13.63 2.72022 15.26 3.90022 16.44" stroke-green stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10.0005 21.0001L7.56055 18.66L15.5105 18.6801C19.0805 18.6801 22.0105 15.75 22.0105 12.16C22.0105 10.37 21.2806 8.74006 20.1006 7.56006" stroke-green stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="flex-1 h-2 bg-elevated border border-green rounded-full overflow-hidden p-px">
+          <div class="h-full bg-green rounded-full transition-all duration-500 ease-out" [style.width.%]="pollPercent()"></div>
+        </div>
+        <span class="text-sm font-medium text-green whitespace-nowrap">{{ pollPercent() }}%</span>
+      </div>
+    </div>
+    <!-- Center Graphic & text -->
+    <div class="flex flex-col items-center gap-6 text-center max-w-[708px]">
+      <div class="relative w-[320px] sm:w-[435px] h-[134px] sm:h-[182px] flex items-center justify-center">
+        <img [src]="imgTeal" alt="GRO AI Logo" class="w-full h-full object-contain hover:scale-105 transition-transform duration-500 ease-out" />
+      </div>
+      <p class="text-[20px] font-medium text-text-secondary leading-relaxed font-poppins">
+        Preparing your diagnostic exam using AI based on your selected track...
+      </p>
+    </div>
+  </div>
+</div>
+
+} @else {
+
+<div class="min-h-[calc(100vh-96px)] bg-surface flex flex-col">
+  <!-- Header + Progress -->
+  <div class="w-full  mx-auto px-6 sm:px-12 md:px-20 pt-12 pb-4 flex flex-col gap-4">
+    <!-- Title Row -->
+    <div class="flex items-center gap-4">
+      <div class="h-1.5 w-12 rounded-full bg-gradient-to-r from-green to-lime"></div>
+      <h1 class="text-2xl sm:text-[32px] font-bold text-text-primary leading-tight">
+        AI is adapting to your level...
+      </h1>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="flex items-center gap-3 px-16">
+      <div class="flex-1 h-2 bg-elevated border border-green rounded-full overflow-hidden p-px">
+        <div
+          class="h-full bg-green rounded-full transition-all duration-500 ease-out"
+          [style.width.%]="progressPercent()"
+        ></div>
+      </div>
+      <span class="text-sm font-medium text-green whitespace-nowrap">{{ progressPercent() }}%</span>
+    </div>
+  </div>
+
+  <!-- Two Column Layout -->
+  <div class="flex-1 w-full max-w-[1280px] mx-auto px-6 sm:px-12 md:px-20 py-6 flex gap-10">
+
+    <!-- Left Sidebar: Timer + Question List -->
+    <div class="w-[320px] shrink-0 border border-border/50 rounded-lg overflow-hidden bg-surface shadow-sm">
+      <!-- Question Navigator -->
+      <div class="flex flex-col gap-3 px-3 py-4 overflow-y-auto max-h-[340px]">
+        @if (error()) {
+        <div class="w-full text-center py-8 text-sm font-medium text-error">Failed to load questions.</div>
+        } @else {
+        @for (q of questions(); track q.id; let i = $index) {
+          <div
+            (click)="goToQuestion(i)"
+            [ngClass]="{
+              'bg-success-bg text-text-primary': getQuestionStatus(i) === 'completed',
+              'bg-surface border border-green text-green': getQuestionStatus(i) === 'current',
+              'bg-elevated text-text-secondary': getQuestionStatus(i) === 'upcoming',
+              'bg-elevated text-text-primary': getQuestionStatus(i) === 'skipped'
+            }"
+            class="relative h-10 flex items-center justify-between px-3 py-2 rounded-lg cursor-pointer transition-all duration-200 hover:opacity-80 text-sm font-normal"
+          >
+            <span>Question {{ q.id }}</span>
+            <!-- Status Dot -->
+            @if (getQuestionStatus(i) === 'skipped') {
+              <span class="w-2 h-2 rounded-full bg-warning absolute right-4 top-2"></span>
+            }
+            @if (getQuestionStatus(i) === 'current') {
+              <span class="w-2 h-2 rounded-full bg-green absolute right-4 top-2"></span>
+            }
+          </div>
+        }
+        }
+      </div>
+    </div>
+
+    <!-- Right Content: Question + Answers -->
+    <div class="flex-1 flex flex-col gap-6">
+      <!-- Question Text -->
+      <div class="flex items-end">
+        <p class="text-base font-medium text-text-primary leading-[30px] capitalize">
+          {{ currentQuestion().text }}
+        </p>
+      </div>
+
+      <!-- Answer Options -->
+      <div class="flex flex-col gap-4 w-full">
+        @for (option of currentQuestion().options; track option.label) {
+          <div
+            (click)="selectAnswer(option.label)"
+            [ngClass]="{
+              'border-green text-green bg-success-bg/30': selectedAnswer() === option.label,
+              'border-sage-light text-text-primary hover:border-green/60': selectedAnswer() !== option.label
+            }"
+            class="border-[1.5px] rounded-xl p-2 flex gap-3 items-start cursor-pointer transition-all duration-200 active:scale-[0.995] select-none"
+          >
+            <!-- Letter Badge -->
+            <div
+              [ngClass]="{
+                'text-green': selectedAnswer() === option.label,
+                'text-text-primary': selectedAnswer() !== option.label
+              }"
+              class="bg-elevated w-10 h-10 rounded-lg flex items-center justify-center shrink-0 text-base font-medium tracking-wider"
+            >
+              {{ option.label }}
+            </div>
+            <!-- Answer Text -->
+            <div
+              [ngClass]="{
+                'text-green': selectedAnswer() === option.label,
+                'text-text-primary': selectedAnswer() !== option.label
+              }"
+              class="flex-1 pt-2 text-base font-medium tracking-wide"
+            >
+              {{ option.value }}
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center justify-end gap-2 mt-auto pt-4">
+        <!-- Skip Button -->
+        <button
+          (click)="skipQuestion()"
+          class="h-14 min-w-[200px] flex items-center justify-center px-8 text-lg font-semibold text-text-secondary hover:text-text-primary transition-colors cursor-pointer active:scale-[0.98]"
+        >
+          Skip
+        </button>
+        <!-- Confirm, Next Button -->
+        <button
+          (click)="confirmNext()"
+          class="group h-14 bg-green hover:bg-green-dark text-bg font-semibold text-lg rounded-xl flex items-center justify-center gap-2 px-6 py-2 transition-all duration-300 shadow-md hover:shadow-xl hover:shadow-green/20 active:scale-[0.98] cursor-pointer"
+        >
+          <span>{{ isLastQuestion() ? 'Confirm, View Result' : 'Confirm, Next' }}</span>
+         <div  class="w-6 h-6 transform group-hover:translate-x-1 transition-transform duration-300 filter ">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <path d="M8.91016 19.9201L15.4302 13.4001C16.2002 12.6301 16.2002 11.3701 15.4302 10.6001L8.91016 4.08008" stroke-bg stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+        </div>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+}

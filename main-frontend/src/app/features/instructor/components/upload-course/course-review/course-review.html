@@ -1,0 +1,428 @@
+<main
+  class="course-review font-inter bg-color-bg min-h-screen pt-10 pb-10 pr-[80px] pl-[48px]"
+  [class.course-review--sidebar-collapsed]="sidebarCollapsed()"
+>
+  <app-instructor-sidebar
+    [collapsed]="sidebarCollapsed()"
+    [items]="navItems"
+    (collapseToggle)="toggleSidebar()"
+  />
+
+  <section class="course-review__content flex flex-col gap-10">
+    <!-- Inline Welcome Header matching Figma -->
+    <div class="flex flex-col gap-2 items-start py-4">
+      <h1 class="m-0 text-[#071c0f] font-bold text-[32px] leading-normal">
+        Create New Course
+      </h1>
+      <p class="m-0 text-[#737d8c] font-medium text-base">
+        Start Building Your Course By Filling In The Basics.
+      </p>
+    </div>
+
+    <section
+      class="course-review__stepper flex items-center justify-center w-full"
+      aria-label="Course upload progress"
+    >
+      <app-verification-stepper [currentStep]="3" [totalSteps]="3" connectorMode="centered" />
+    </section>
+
+    <section class="course-review__main flex flex-col gap-6 w-full">
+      <h1 class="m-0 text-color-dark font-semibold text-[32px] leading-none">Course Basics</h1>
+
+      <div
+        class="course-review__grid grid grid-cols-[1fr_367px] gap-8 items-start w-full"
+      >
+        <div class="course-review__left flex flex-col gap-8 w-full">
+          <section
+            class="review-card review-card--basic flex flex-col gap-6 rounded-[12px] bg-white shadow-[0px_4px_6px_rgba(0,0,0,0.15)] p-4 w-full"
+          >
+            <h2 class="m-0 text-color-dark font-semibold text-[24px] leading-none">
+              Basic Info<strong class="text-color-error">*</strong>
+            </h2>
+            <div class="review-card__stack flex flex-col gap-6 w-full">
+              <input
+                type="text"
+                class="w-full h-[56px] border-2 border-[#d1d1d1] rounded-[12px] bg-white text-[#071c0f] px-6 font-medium text-[16px] outline-none placeholder:text-[#d1d1d1] focus:border-[#0bac47] transition-colors"
+                [ngModel]="course().title"
+                (ngModelChange)="course.update((c) => ({ ...c, title: $event }))"
+                placeholder="Course Title"
+              />
+              <input
+                type="text"
+                class="w-full h-[56px] border-2 border-[#d1d1d1] rounded-[12px] bg-white text-[#071c0f] px-6 font-medium text-[16px] outline-none placeholder:text-[#d1d1d1] focus:border-[#0bac47] transition-colors"
+                [ngModel]="course().description"
+                (ngModelChange)="course.update((c) => ({ ...c, description: $event }))"
+                placeholder="About This Course"
+              />
+              <div class="review-card__two-column grid grid-cols-2 gap-6">
+                <label class="review-card__select relative block w-full">
+                  <select
+                    class="w-full h-[56px] border-2 border-[#d1d1d1] rounded-[12px] bg-white text-[#071c0f] px-6 font-medium text-[16px] outline-none appearance-none focus:border-[#0bac47] transition-colors invalid:text-[#d1d1d1]"
+                    [ngModel]="course().categoryId"
+                    (ngModelChange)="course.update((c) => ({ ...c, categoryId: $event }))"
+                  >
+                    <option value="" disabled selected hidden>Select Category</option>
+                    @for (category of categories(); track category.id) {
+                      <option [ngValue]="category.id">
+                        {{ category.name }}
+                      </option>
+                    }
+                  </select>
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="absolute right-4 top-1/2 -translate-y-1/2 w-6 h-6 stroke-[#737d8c] pointer-events-none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="m6 9 6 6 6-6"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </label>
+                <label class="review-card__select relative block w-full">
+                  <select
+                    class="w-full h-[56px] border-2 border-[#d1d1d1] rounded-[12px] bg-white text-[#071c0f] px-6 font-medium text-[16px] outline-none appearance-none focus:border-[#0bac47] transition-colors"
+                    [ngModel]="course().language"
+                    (ngModelChange)="course.update((c) => ({ ...c, language: $event }))"
+                  >
+                    <option value="Arabic">Arabic</option>
+                    <option value="English">English</option>
+                    <option value="French">French</option>
+                    <option value="Spanish">Spanish</option>
+                  </select>
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="absolute right-4 top-1/2 -translate-y-1/2 w-6 h-6 stroke-[#737d8c] pointer-events-none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="m6 9 6 6 6-6"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </label>
+              </div>
+              <h3 class="m-0 text-color-dark font-semibold text-[20px] leading-[32px] mt-2">
+                Level
+              </h3>
+              <div class="review-card__chips grid grid-cols-3 gap-6">
+                @for (level of levels; track level) {
+                  <button
+                    type="button"
+                    class="h-[48px] border-2 border-[#d1d1d1] rounded-full bg-white text-[#737d8c] font-semibold text-[16px] transition-colors hover:border-[#0bac47]"
+                    [class.!border-[#0bac47]]="course().level === level"
+                    [class.!bg-[#f4fdf7]]="course().level === level"
+                    [class.!text-[#0bac47]]="course().level === level"
+                    (click)="selectLevel(level)"
+                  >
+                    {{ level }}
+                  </button>
+                }
+              </div>
+            </div>
+          </section>
+
+          <section
+            class="review-card flex flex-col gap-6 rounded-[12px] bg-white shadow-[0px_4px_6px_rgba(0,0,0,0.15)] p-4 w-full"
+          >
+            <h2 class="m-0 text-[#071c0f] font-semibold text-[24px] leading-none">
+              Learning Objectives<strong class="text-color-error">*</strong>
+            </h2>
+            <div class="review-card__list flex flex-col gap-4 w-full">
+              @for (objective of course().outcomes; track $index) {
+                <div
+                  class="review-card__list-item grid grid-cols-[24px_minmax(0,1fr)_24px] items-center gap-4 w-full group"
+                >
+                  <span
+                    class="text-color-green font-bold text-[24px] leading-none"
+                    aria-hidden="true"
+                    >›</span
+                  >
+                  <input
+                    placeholder="Write At Least One Learning Outcome"
+                    type="text"
+                    class="w-full border-0 bg-[#f8f9fa] text-[#071c0f] font-medium text-[16px] outline-none h-[56px] px-6 rounded-[12px] placeholder:text-[#d1d1d1]"
+                    [ngModel]="objective"
+                    (ngModelChange)="
+                      course.update((c) => ({
+                        ...c,
+                        outcomes: c.outcomes.map((x, i) => (i === $index ? $event : x)),
+                      }))
+                    "
+                  />
+                  <button
+                    type="button"
+                    class="border-0 bg-transparent text-color-error font-bold text-[24px] leading-none cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity hover:opacity-80"
+                    aria-label="Remove outcome"
+                    (click)="removeOutcome($index)"
+                  >
+                    -
+                  </button>
+                </div>
+              }
+              <button
+                type="button"
+                class="review-card__add inline-flex items-center gap-2 justify-self-start border-0 bg-transparent text-color-text-secondary font-semibold text-[18px] leading-[32px] cursor-pointer hover:text-color-green transition-colors mt-2"
+                (click)="addOutcome()"
+              >
+                <svg viewBox="0 0 24 24" class="w-6 h-6 stroke-current">
+                  <path
+                    d="M12 5v14M5 12h14"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                Add outcome
+              </button>
+            </div>
+          </section>
+
+          <section
+            class="review-card review-card--compact flex flex-col gap-6 rounded-[12px] bg-white shadow-[0px_4px_6px_rgba(0,0,0,0.15)] p-4 w-full"
+          >
+            <h2 class="m-0 text-[#071c0f] font-semibold text-[24px] leading-none">
+              Tags<strong class="text-color-error">*</strong>
+            </h2>
+            <input
+              type="text"
+              class="w-full h-[56px] border-2 border-[#d1d1d1] rounded-[12px] bg-white text-[#071c0f] px-6 font-medium text-[16px] outline-none focus:border-[#0bac47] placeholder:text-[#d1d1d1]"
+              [(ngModel)]="tagInput"
+              (keydown.enter)="addTag(); $event.preventDefault()"
+              placeholder="Add skills as tags to help students discover your course"
+            />
+
+            @if (course().tags.length) {
+              <div class="flex flex-wrap gap-3 mt-4">
+                @for (tag of course().tags; track tag) {
+                  <div
+                    class="flex items-center gap-2 px-4 py-2 rounded-[10px] bg-color-success-bg border border-color-green"
+                  >
+                    <span class="text-color-green font-medium">
+                      {{ tag }}
+                    </span>
+
+                    <button
+                      type="button"
+                      class="text-color-green hover:text-color-error"
+                      (click)="removeTag(tag)"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                }
+              </div>
+            }
+          </section>
+
+          <section
+            class="review-card flex flex-col gap-6 rounded-[12px] bg-white shadow-[0px_4px_6px_rgba(0,0,0,0.15)] p-4 w-full"
+          >
+            <h2 class="m-0 text-[#071c0f] font-semibold text-[24px] leading-none">
+              Requirements<strong class="text-color-error">*</strong>
+            </h2>
+            <div class="review-card__list flex flex-col gap-4 w-full">
+              @for (requirement of course().prerequisites; track $index) {
+                <div
+                  class="review-card__list-item grid grid-cols-[24px_minmax(0,1fr)_24px] items-center gap-4 w-full group"
+                >
+                  <span
+                    class="text-color-green font-bold text-[24px] leading-none"
+                    aria-hidden="true"
+                    >›</span
+                  >
+                  <input
+                    type="text"
+                    class="w-full border-0 bg-[#f8f9fa] text-[#071c0f] font-medium text-[16px] outline-none h-[56px] px-6 rounded-[12px] placeholder:text-[#d1d1d1]"
+                    [ngModel]="requirement"
+                    (ngModelChange)="
+                      course.update((c) => ({
+                        ...c,
+                        prerequisites: c.prerequisites.map((x, i) => (i === $index ? $event : x)),
+                      }))
+                    "
+                    placeholder="E.G. Basic Understanding Of HTML"
+                  />
+                  <button
+                    type="button"
+                    class="border-0 bg-transparent text-color-error font-bold text-[24px] leading-none cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity hover:opacity-80"
+                    aria-label="Remove requirement"
+                    (click)="removeRequirement($index)"
+                  >
+                    -
+                  </button>
+                </div>
+              }
+              <button
+                type="button"
+                class="review-card__add inline-flex items-center gap-2 justify-self-start border-0 bg-transparent text-color-text-secondary font-semibold text-[18px] leading-[32px] cursor-pointer hover:text-color-green transition-colors mt-2"
+                (click)="addRequirement()"
+              >
+                <svg viewBox="0 0 24 24" class="w-6 h-6 stroke-current">
+                  <path
+                    d="M12 5v14M5 12h14"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                Add requirement
+              </button>
+            </div>
+          </section>
+
+          <section
+            class="review-card review-card--thumbnail flex flex-col gap-4 rounded-[12px] bg-white shadow-[0px_4px_6px_rgba(0,0,0,0.15)] p-4 w-full"
+          >
+            <h2 class="m-0 text-[#071c0f] font-semibold text-[24px] leading-none">
+              Thumbnail<strong class="text-color-error">*</strong>
+            </h2>
+            <p class="m-0 text-color-text-secondary font-medium text-[14px] leading-[24px] mb-2">
+              Set A Thumbnail That Stands Out And Draws Viewers' Attention.
+              <a href="#" class="text-color-green hover:underline">Learn More</a>
+            </p>
+            <app-upload-dropzone
+              label="Thumbnail"
+              hint="PNG, JPG, Or WebP - Max 2MB"
+              accept="image/png,image/jpeg,image/webp"
+              [icon]="thumbnailIcon"
+              [error]="thumbnailUploadError()"
+              (fileSelected)="onThumbnailSelected($event)"
+              class="w-full"
+            />
+          </section>
+        </div>
+
+        <aside class="course-review__right flex flex-col gap-[16px] w-full">
+          <section class="review-preview flex flex-col gap-[16px] w-full">
+            <h2 class="m-0 text-[#071c0f] font-semibold text-[24px] leading-normal">Preview</h2>
+            <article
+              class="review-preview__card flex flex-col overflow-hidden rounded-[12px] bg-white shadow-[4px_4px_4px_3px_rgba(219,219,219,0.25)] w-full"
+            >
+              <!-- Image area -->
+              <div
+                class="review-preview__image flex items-center justify-center h-[220px] bg-[#d9d9d9] w-full relative overflow-hidden rounded-t-[12px]"
+              >
+                @if (course().imageUrl) {
+                  <img
+                    [src]="course().imageUrl"
+                    class="w-full h-full object-cover"
+                    alt="Course Thumbnail"
+                  />
+                } @else {
+                  <!-- Gallery icon with play button overlay -->
+                  <div class="relative flex items-center justify-center" aria-hidden="true">
+                    <svg width="96" height="96" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect width="96" height="96" rx="4" fill="#bdbdbd"/>
+                      <path d="M20 68l20-24 16 16 12-12 18 20H20z" fill="#9e9e9e"/>
+                      <circle cx="64" cy="32" r="8" fill="#9e9e9e"/>
+                    </svg>
+                    <!-- Play button -->
+                    <div class="absolute bg-[#252424] rounded-full flex items-center justify-center w-8 h-8">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 3l14 9-14 9V3z"/>
+                      </svg>
+                    </div>
+                  </div>
+                }
+              </div>
+              <!-- Course title -->
+              <div class="bg-white px-4 pb-4 pt-4">
+                <p class="m-0 text-[#737d8c] font-semibold text-[18px] leading-[32px]">
+                  {{ course().title || 'Course Title' }}
+                </p>
+              </div>
+            </article>
+          </section>
+
+          <section
+            class="review-ready flex flex-col overflow-hidden rounded-[12px] bg-[#f0fdf4] pb-6 pl-4 pt-4 w-full"
+          >
+            <div class="flex flex-col gap-2 w-full">
+              <!-- Title row -->
+              <div class="flex items-center gap-4 w-full">
+                <p class="m-0 text-[#0bac47] font-semibold text-[18px] leading-[32px]">
+                  Your course is ready for review!
+                </p>
+              </div>
+              <!-- Body row with circle-check icon -->
+              <div class="flex items-start gap-4 w-full">
+                <div class="bg-[#f8f9fa] rounded-full flex items-center justify-center shrink-0 w-6 h-6">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 12l2 2 4-4" stroke="#0bac47" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" stroke="#0bac47" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <p class="m-0 text-[#737d8c] font-semibold text-[18px] leading-[32px]">
+                  Submit your course for review  approval typically takes 2–3 business days.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section
+            class="review-summary flex flex-col overflow-hidden rounded-t-[12px] bg-[#fcfef9] p-4 w-full"
+          >
+            <div class="flex flex-col gap-2 w-full">
+              <!-- Summary header -->
+              <div class="flex items-center pb-2 w-full">
+                <h2 class="m-0 text-[#071c0f] font-semibold text-[18px] leading-[32px] tracking-wide uppercase">
+                  CURRENT SUMMARY
+                </h2>
+              </div>
+              <!-- Summary rows -->
+              @for (item of summary(); track item.label) {
+                <div
+                  class="flex justify-between gap-4 text-[#737d8c] font-medium text-[16px] leading-[30px] w-full"
+                >
+                  <span>{{ item.label }}</span>
+                  <span class="text-[#737d8c]">{{ item.value }}</span>
+                </div>
+              }
+            </div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="course-review__actions flex items-center justify-between w-full mt-10">
+      <!-- Back: outlined green border -->
+      <button
+        type="button"
+        class="inline-flex items-center justify-center h-[56px] px-6 py-2 border-2 border-[#0bac47] rounded-[12px] bg-white text-[#0bac47] font-semibold text-[18px] leading-[32px] cursor-pointer hover:bg-[#f4fdf7] transition-colors"
+        routerLink="/instructor/preview-course"
+      >
+        Back
+      </button>
+      <div class="flex items-center gap-6">
+        <!-- Draft: text-only with clock icon -->
+        <button
+          type="button"
+          class="inline-flex items-center gap-2 border-0 bg-transparent text-[#737d8c] font-semibold text-[18px] leading-[32px] cursor-pointer hover:text-[#071c0f] transition-colors"
+          (click)="saveDraft()"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0 text-[#737d8c]">
+            <path d="M22 12C22 17.52 17.52 22 12 22C6.48 22 2 17.52 2 12C2 6.48 6.48 2 12 2C17.52 2 22 6.48 22 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15.71 15.18L12.61 13.33C12.07 13.01 11.63 12.24 11.63 11.61V7.51" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Draft
+        </button>
+        <!-- Submit For Review: solid green -->
+        <button
+          type="button"
+          class="inline-flex items-center justify-center gap-2 h-[56px] px-6 py-2 border-0 rounded-[12px] bg-[#0bac47] text-white font-semibold text-[18px] leading-[32px] cursor-pointer hover:bg-[#099d40] transition-colors"
+          (click)="submitCourse()"
+        >
+          Submit For Review
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="shrink-0">
+            <path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </footer>
+  </section>
+</main>

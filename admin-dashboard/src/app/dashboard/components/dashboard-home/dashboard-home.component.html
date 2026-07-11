@@ -1,0 +1,216 @@
+<div class="flex flex-col items-start w-full">
+  <h2 class="text-[#071c0f] font-bold text-3xl md:text-[32px] tracking-tight">
+    Users Management
+  </h2>
+</div>
+
+<!-- Stats Grid -->
+<div class="flex flex-col gap-4 w-full">
+  <!-- Row 1: Total Users, Students, Instructors -->
+  <div class="bg-[#f8f9fa] flex gap-4 items-start p-4 rounded-xl w-full flex-col lg:flex-row">
+    <div class="bg-white flex flex-1 gap-6 items-center justify-between p-6 relative rounded-lg shadow-sm w-full">
+      <div class="flex flex-col gap-4 items-start justify-center">
+        <p class="font-medium text-[#737d8c] text-[14px] uppercase tracking-wider">TOTAL USERS</p>
+        <p class="font-semibold text-[#071c0f] text-[24px]">{{ (stats()?.totalUsers ?? 0).toLocaleString() }}</p>
+      </div>
+      <div class="flex items-center gap-1 bg-[#f0fdf4] px-2 py-1 rounded">
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none">
+          <path d="M8 3.5H11V6.5" stroke="#4CAF50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M11 3.5L6.75 7.75L4.25 5.25L1 8.5" stroke="#4CAF50" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+        <p class="font-medium text-[#4caf50] text-[12px]">+14%</p>
+      </div>
+    </div>
+
+    <div class="bg-white flex flex-1 gap-6 items-center justify-between p-6 relative rounded-lg shadow-sm w-full">
+      <div class="flex flex-col gap-4 items-start justify-center text-[#737d8c]">
+        <p class="font-medium text-[14px] uppercase tracking-wider">STUDENTS</p>
+        <p class="font-semibold text-[#071c0f] text-[24px]">{{ (stats()?.totalStudents ?? 0).toLocaleString() }}</p>
+      </div>
+      <div class="flex items-center gap-1 bg-[#f0fdf4] px-2 py-1 rounded">
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none">
+          <path d="M8 3.5H11V6.5" stroke="#4CAF50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M11 3.5L6.75 7.75L4.25 5.25L1 8.5" stroke="#4CAF50" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+        <p class="font-medium text-[#4caf50] text-[12px]">+14%</p>
+      </div>
+    </div>
+
+    <div class="bg-white flex flex-1 gap-6 items-center justify-between p-6 relative rounded-lg shadow-sm w-full">
+      <div class="flex flex-col gap-4 items-start justify-center">
+        <p class="font-medium text-[#737d8c] text-[14px] uppercase tracking-wider">INSTRUCTORS</p>
+        <p class="font-semibold text-[#4caf50] text-[24px]">{{ (stats()?.totalInstructors ?? 0).toLocaleString() }}</p>
+      </div>
+      <div class="flex items-center gap-1 bg-[#f0fdf4] px-2 py-1 rounded">
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none">
+          <path d="M8 3.5H11V6.5" stroke="#4CAF50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M11 3.5L6.75 7.75L4.25 5.25L1 8.5" stroke="#4CAF50" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+        <p class="font-medium text-[#4caf50] text-[12px]">+14%</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 2: Published Courses, Pending Course, Instructor Applications -->
+  <div class="bg-[#f8f9fa] flex gap-4 items-start p-4 rounded-xl w-full flex-col lg:flex-row">
+    <div class="bg-white flex flex-1 gap-6 items-center justify-between p-6 relative rounded-lg shadow-sm w-full">
+      <div class="flex flex-col gap-4 items-start justify-center">
+        <p class="font-medium text-[#737d8c] text-[14px] uppercase tracking-wider">Published Courses</p>
+        <p class="font-semibold text-[#0bac47] text-[24px]">{{ (stats()?.publishedCourses ?? 0).toLocaleString() }}</p>
+      </div>
+    </div>
+
+    <div
+      class="bg-[#fff7e0] border border-[#ffc314] flex flex-1 gap-6 items-center justify-between p-6 relative rounded-lg shadow-sm w-full">
+      <div class="flex flex-col gap-4 items-start justify-center">
+        <p class="font-medium text-[#737d8c] text-[14px] uppercase tracking-wider">Pending Course</p>
+        <p class="font-semibold text-[#071c0f] text-[24px]">{{ (stats()?.pendingCourses ?? 0).toLocaleString() }}</p>
+      </div>
+      <div class="flex items-center gap-1 bg-[#fff1f2] px-2 py-1 rounded">
+        <div class="rotate-90 flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <g clip-path="url(#clip0_3129_28350)">
+              <path d="M8.5 8V11H5.5" stroke="#F44336" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path d="M8.5 11L4.25 6.75L6.75 4.25L3.5 1" stroke="#F44336" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </g>
+            <defs>
+              <clipPath id="clip0_3129_28350">
+                <rect width="12" height="12" fill="white" transform="matrix(0 1 -1 0 12 0)" />
+              </clipPath>
+            </defs>
+          </svg>
+        </div>
+        <p class="font-medium text-[#f44336] text-[12px]">-14%</p>
+      </div>
+    </div>
+
+    <div
+      class="bg-[#fff7e0] border border-[#ffc314] flex flex-1 gap-6 items-center justify-between p-6 relative rounded-lg shadow-sm w-full">
+      <div class="flex flex-col gap-4 items-start justify-center">
+        <p class="font-medium text-[#737d8c] text-[14px] uppercase tracking-wider">Instructor Applications</p>
+        <p class="font-semibold text-[#071c0f] text-[24px]">{{ (stats()?.instructorApplications ?? 0).toLocaleString() }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="flex flex-col gap-6 items-start w-full">
+  <p class="capitalize font-semibold text-[#071c0f] text-[24px]">Quick Actions</p>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 w-full">
+    <div (click)="onQuickAction('instructors')"
+      class="bg-gradient-to-b border-[#b7d2c0] border-[1.5px] border-solid flex flex-col from-[#f9fefb] gap-4 items-start p-6 rounded-2xl to-white hover:shadow-md transition-shadow cursor-pointer">
+      <p class="capitalize font-semibold text-[#071c0f] text-[24px]">Review Instructor Applications</p>
+      <div class="flex gap-2 items-center justify-end w-full mt-auto">
+        <p class="text-[#737d8c] text-[16px]">{{ stats()?.instructorApplications ?? 0 }} New Pending</p>
+        <div class="flex items-center justify-center w-8.5 h-8.5 relative rotate-45">
+          <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34" fill="none">
+            <path d="M18.4319 23.9431L25.4549 16.9213L18.4319 9.89941" stroke="#071C0F" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M11.4554 23.9434L18.4784 16.9215L11.4554 9.89966" stroke="#071C0F" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div (click)="onQuickAction('courses')"
+      class="bg-gradient-to-b border-[#b7d2c0] border-[1.5px] border-solid flex flex-col from-[#f9fefb] gap-4 items-start p-6 rounded-2xl to-white hover:shadow-md transition-shadow cursor-pointer">
+      <p class="capitalize font-semibold text-[#071c0f] text-[24px]">Review Courses</p>
+      <div class="flex gap-2 items-center justify-end w-full mt-auto">
+        <p class="text-[#737d8c] text-[16px]">{{ stats()?.pendingCourses ?? 0 }} In Review</p>
+        <div class="flex items-center justify-center w-8.5 h-8.5 relative rotate-45">
+          <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34" fill="none">
+            <path d="M18.4319 23.9431L25.4549 16.9213L18.4319 9.89941" stroke="#071C0F" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M11.4554 23.9434L18.4784 16.9215L11.4554 9.89966" stroke="#071C0F" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div (click)="onQuickAction('users')"
+      class="bg-gradient-to-b border-[#b7d2c0] border-[1.5px] border-solid flex flex-col from-[#f9fefb] gap-4 items-start p-6 rounded-2xl to-white hover:shadow-md transition-shadow cursor-pointer">
+      <p class="capitalize font-semibold text-[#071c0f] text-[24px]">Manage Users</p>
+      <div class="flex gap-2 items-center justify-end w-full mt-auto">
+        <div class="flex items-center justify-center w-8.5 h-8.5 relative rotate-45">
+          <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34" fill="none">
+            <path d="M18.4319 23.9431L25.4549 16.9213L18.4319 9.89941" stroke="#071C0F" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M11.4554 23.9434L18.4784 16.9215L11.4554 9.89966" stroke="#071C0F" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div (click)="onQuickAction('ai-sources')"
+      class="bg-gradient-to-b border-[#b7d2c0] border-[1.5px] border-solid flex flex-col from-[#f9fefb] gap-4 items-start p-6 rounded-2xl to-white hover:shadow-md transition-shadow cursor-pointer">
+      <p class="capitalize font-semibold text-[#071c0f] text-[24px]">Manage AI Sources</p>
+      <div class="flex gap-2 items-center justify-end w-full mt-auto">
+        <p class="text-[#737d8c] text-[16px]">{{ stats()?.aiSourceTopics ?? 0 }} AI Topics</p>
+        <div class="flex items-center justify-center w-8.5 h-8.5 relative rotate-45">
+          <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34" fill="none">
+            <path d="M18.4319 23.9431L25.4549 16.9213L18.4319 9.89941" stroke="#071C0F" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M11.4554 23.9434L18.4784 16.9215L11.4554 9.89966" stroke="#071C0F" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Activity -->
+<div class="flex flex-col gap-6 items-start w-full">
+  <p class="capitalize font-semibold text-[#071c0f] text-[24px]">Recent Activity</p>
+  <div
+    class="bg-white flex flex-col gap-4 items-start relative w-full border border-gray-100 rounded-xl overflow-hidden shadow-sm">
+    <div class="border-[#d1d1d1] border-b border-solid flex items-start justify-between relative w-full">
+      <div (click)="selectTab('instructor')"
+        [ngClass]="activeTab() === 'instructor' ? 'bg-[#f0fdf4] border-[#0bac47] border-b-2 text-[#0bac47]' : 'text-[#737d8c]'"
+        class="flex flex-1 items-center justify-center pb-4 pt-2 px-6 relative cursor-pointer font-semibold text-[18px] transition-all">
+        Instructor Activities
+      </div>
+      <div (click)="selectTab('student')"
+        [ngClass]="activeTab() === 'student' ? 'bg-[#f0fdf4] border-[#0bac47] border-b-2 text-[#0bac47]' : 'text-[#737d8c]'"
+        class="flex flex-1 items-center justify-center pb-4 pt-2 px-6 relative cursor-pointer font-semibold text-[18px] transition-all">
+        Student Activities
+      </div>
+      <div (click)="selectTab('ai')"
+        [ngClass]="activeTab() === 'ai' ? 'bg-[#f0fdf4] border-[#0bac47] border-b-2 text-[#0bac47]' : 'text-[#737d8c]'"
+        class="flex flex-1 items-center justify-center pb-4 pt-2 px-6 relative cursor-pointer font-semibold text-[18px] transition-all">
+        AI System Activities
+      </div>
+    </div>
+
+    <!-- Activity List -->
+    <div class="w-full flex flex-col">
+      <div *ngFor="let activity of currentActivities()"
+        class="border-[#d1d1d1] border-b border-solid flex gap-4 items-center px-8 py-3.5 relative w-full last:border-b-0 hover:bg-gray-50 transition-colors">
+        <div class="bg-[#0bac47] relative rounded-full shrink-0 w-12 h-12 flex items-center justify-center">
+          <p class="font-medium text-white text-[16px]">{{ activity.initials }}</p>
+        </div>
+        <div class="flex flex-col gap-1 items-start justify-center">
+          <p class="text-[16px] text-[#737d8c]">
+            {{ activity.text }}
+            <span *ngIf="activity.boldText" class="text-[#071c0f] font-semibold">{{ activity.boldText }}</span>
+            <span *ngIf="activity.textSuffix">{{ activity.textSuffix }}</span>
+          </p>
+          <div class="flex items-center gap-1.5 text-[#d1d1d1] text-[14px]">
+            <p *ngIf="activity.role" class="after:content-['•'] after:ml-1.5 font-medium text-[#737d8c]">{{
+              activity.role }}</p>
+            <p>{{ activity.time }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

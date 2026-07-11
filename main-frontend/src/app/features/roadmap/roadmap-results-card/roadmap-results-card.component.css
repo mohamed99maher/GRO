@@ -1,0 +1,26 @@
+/*
+  AI Roadmap Card component styles.
+
+  All visual styling is handled via Tailwind utility classes directly in the
+  template (ai-roadmap-card.component.html). This file is intentionally left
+  for any project-specific overrides or non-Tailwind-expressible tweaks
+  (e.g. the repeating decorative background pattern, if you choose to
+  implement it as a CSS background-image instead of an <img> tag).
+*/
+
+:host {
+  display: block;
+}
+
+/*
+  Optional: if you'd rather render the decorative background as a repeating
+  CSS pattern instead of/in addition to the SVG icon in the template, you
+  can uncomment and point this at your tiled background asset:
+*/
+/*
+:host {
+  background-image: url('/assets/icons/ai-roadmap-tile-pattern.svg');
+  background-repeat: repeat;
+  background-size: 64px 64px;
+}
+*/

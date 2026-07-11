@@ -1,0 +1,183 @@
+﻿<!-- Confetti particles (only on final completion) -->
+@if (!phaseResult()) {
+  <div class="confetti-container" aria-hidden="true">
+    @for (n of confettiItems; track n) {
+      <div class="confetti-piece" [style.--delay]="n * 0.15 + 's'" [style.--x]="(n * 37 % 100) + '%'"></div>
+    }
+  </div>
+}
+
+<div class="min-h-[calc(100vh-96px)] bg-surface flex flex-col items-center justify-start py-12 px-6 relative overflow-hidden">
+
+  <!-- Glow blob backgrounds -->
+  <div class="absolute top-[-80px] left-[-80px] w-[420px] h-[420px] rounded-full bg-green/10 blur-[120px] pointer-events-none"></div>
+  <div class="absolute bottom-[-60px] right-[-60px] w-[320px] h-[320px] rounded-full bg-lime/10 blur-[100px] pointer-events-none"></div>
+
+  <div class="relative z-10 w-full max-w-[740px] flex flex-col items-center gap-10">
+
+    <!-- ===== Hero Banner ===== -->
+    <div class="hero-card w-full flex flex-col items-center gap-6 rounded-3xl p-10 text-center">
+      <!-- Trophy icon -->
+      <div class="trophy-ring">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 4L29.09 14.26L40.5 15.97L32.25 24.02L34.18 35.38L24 30.01L13.82 35.38L15.75 24.02L7.5 15.97L18.91 14.26L24 4Z" fill="url(#trophy-grad)" stroke="url(#trophy-grad)" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M16 42H32M24 38V42" stroke="#0bac47" stroke-width="2.5" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="trophy-grad" x1="7.5" y1="4" x2="40.5" y2="35.38" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#0bac47"/>
+              <stop offset="1" stop-color="#98d631"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        @if (phaseResult()) {
+          <p class="text-sm font-semibold uppercase tracking-widest text-green">Phase {{ phaseNumber() }} Complete!</p>
+          <h1 class="text-3xl sm:text-4xl font-bold text-dark leading-tight">
+            Great work on<br/>
+            <span class="text-green">{{ roadmapTitle() || categoryName() || 'Roadmap' }}</span>
+          </h1>
+          <p class="text-text-secondary text-base mt-1">
+            @if (allPhasesDone()) {
+              All phases are complete! Ready for the final exam?
+            } @else {
+              Keep going — you're making great progress through this learning path.
+            }
+          </p>
+        } @else {
+          <p class="text-sm font-semibold uppercase tracking-widest text-green">Congratulations!</p>
+          <h1 class="text-3xl sm:text-4xl font-bold text-dark leading-tight">
+            You've completed the<br/>
+            <span class="text-green">{{ roadmapTitle() || categoryName() || 'Roadmap' }}</span> path
+          </h1>
+          <p class="text-text-secondary text-base mt-1">
+            You finished the final exam and unlocked your achievement. Here's what's next for you.
+          </p>
+        }
+      </div>
+
+      <!-- Score pill -->
+      <div class="score-pill" [ngClass]="{
+        'score-excellent': scoreGrade === 'excellent',
+        'score-good':      scoreGrade === 'good',
+        'score-pass':      scoreGrade === 'pass',
+        'score-fail':      scoreGrade === 'fail'
+      }">
+        <span class="score-value">{{ scoreLabel }}</span>
+        <span class="score-grade-label">{{ gradeLabel }}</span>
+      </div>
+    </div>
+
+    <!-- ===== Action Cards Grid ===== -->
+    <div class="w-full grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+      @if (phaseResult()) {
+        <!-- Continue / Next Phase Card -->
+        <div class="action-card group cursor-pointer" (click)="allPhasesDone() ? goToDetail() : goToDetail()">
+          <div class="action-icon action-icon--green">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" stroke="#0bac47" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          @if (allPhasesDone()) {
+            <h3 class="action-title">Ready for Final Exam</h3>
+            <p class="action-desc">All phases completed. Take the final exam to earn your certificate.</p>
+            <span class="action-btn action-btn--primary mt-auto">Start Final Exam</span>
+          } @else {
+            <h3 class="action-title">Continue Learning</h3>
+            <p class="action-desc">Great progress! Move to the next phase of your roadmap.</p>
+            <span class="action-btn action-btn--primary mt-auto">Next Phase</span>
+          }
+        </div>
+
+        <!-- Explore Roadmaps Card -->
+        <div class="action-card group cursor-pointer" (click)="goToRoadmaps()" id="explore-roadmaps-btn">
+          <div class="action-icon action-icon--lime">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M9 20L3 17V4L9 7M9 20L15 17M9 20V7M15 17L21 20V7L15 4M15 17V4M9 7L15 4" stroke="#98d631" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="action-title">Explore Roadmaps</h3>
+          <p class="action-desc">Start your next learning journey with a new AI-powered roadmap.</p>
+          <span class="action-btn action-btn--outline mt-auto">Browse</span>
+        </div>
+
+        <!-- My Learning Card -->
+        <div class="action-card group cursor-pointer" (click)="goToMyLearning()" id="my-learning-btn">
+          <div class="action-icon action-icon--sage">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M12 14L8 10H16L12 14Z" fill="#8abe9d"/>
+              <path d="M12 6V4M4.22 6.22L5.64 7.64M19.78 6.22L18.36 7.64M20 14H22M2 14H4M12 20V22" stroke="#8abe9d" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M12 18C15.314 18 18 15.314 18 12C18 8.686 15.314 6 12 6C8.686 6 6 8.686 6 12C6 15.314 8.686 18 12 18Z" stroke="#8abe9d" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3 class="action-title">My Learning</h3>
+          <p class="action-desc">Review your completed courses and track your overall progress.</p>
+          <span class="action-btn action-btn--outline mt-auto">View</span>
+        </div>
+      } @else {
+        <!-- Certificate Card -->
+        <div class="action-card group" [class.action-card--disabled]="loadingCert() || certError()">
+          <div class="action-icon action-icon--green">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M9 12L11 14L15 10M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" stroke="#0bac47" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="action-title">Your Certificate</h3>
+          @if (loadingCert()) {
+            <p class="action-desc">Loading certificate…</p>
+          } @else if (certError() || !certificate()) {
+            <p class="action-desc text-text-muted">Not available yet</p>
+          } @else {
+            <p class="action-desc">{{ certificate()!.roadmapTitle }}</p>
+            <button
+              id="download-certificate-btn"
+              (click)="downloadCertificate()"
+              class="action-btn action-btn--primary mt-auto">
+              Download
+            </button>
+          }
+        </div>
+
+        <!-- Explore Roadmaps Card -->
+        <div class="action-card group cursor-pointer" (click)="goToRoadmaps()" id="explore-roadmaps-btn">
+          <div class="action-icon action-icon--lime">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M9 20L3 17V4L9 7M9 20L15 17M9 20V7M15 17L21 20V7L15 4M15 17V4M9 7L15 4" stroke="#98d631" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="action-title">Explore Roadmaps</h3>
+          <p class="action-desc">Start your next learning journey with a new AI-powered roadmap.</p>
+          <span class="action-btn action-btn--outline mt-auto">Browse</span>
+        </div>
+
+        <!-- My Learning Card -->
+        <div class="action-card group cursor-pointer" (click)="goToMyLearning()" id="my-learning-btn">
+          <div class="action-icon action-icon--sage">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M12 14L8 10H16L12 14Z" fill="#8abe9d"/>
+              <path d="M12 6V4M4.22 6.22L5.64 7.64M19.78 6.22L18.36 7.64M20 14H22M2 14H4M12 20V22" stroke="#8abe9d" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M12 18C15.314 18 18 15.314 18 12C18 8.686 15.314 6 12 6C8.686 6 6 8.686 6 12C6 15.314 8.686 18 12 18Z" stroke="#8abe9d" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3 class="action-title">My Learning</h3>
+          <p class="action-desc">Review your completed courses and track your overall progress.</p>
+          <span class="action-btn action-btn--outline mt-auto">View</span>
+        </div>
+      }
+    </div>
+
+    <!-- ===== Back to Roadmap ===== -->
+    <button
+      id="back-to-roadmap-btn"
+      (click)="goToDetail()"
+      class="flex items-center gap-2 text-text-secondary hover:text-green transition-colors duration-200 text-sm font-medium group">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="group-hover:-translate-x-1 transition-transform duration-200">
+        <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Back to Roadmap
+    </button>
+
+  </div>
+</div>

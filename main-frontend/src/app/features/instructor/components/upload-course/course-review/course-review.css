@@ -1,0 +1,161 @@
+.course-review {
+  --sidebar-width: 256px;
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  gap: 40px;
+  transition: grid-template-columns 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.course-review--sidebar-collapsed {
+  --sidebar-width: 88px;
+}
+
+.course-review__content {
+  display: grid;
+  min-width: 0;
+  grid-template-rows: 117px 64px auto 56px;
+  gap: 40px;
+}
+
+.course-review__stepper ::ng-deep nav {
+  width: 100%;
+  padding: 0;
+}
+
+.course-review__stepper ::ng-deep span.rounded-full {
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  color: #ffffff;
+  font:
+    700 32px/1 Inter,
+    sans-serif;
+}
+
+.course-review__stepper ::ng-deep .bg-success {
+  background: #48b753;
+}
+
+.course-review__stepper ::ng-deep .bg-border {
+  background: #cfcfcf;
+}
+
+.course-review__stepper ::ng-deep .h-0\.75 {
+  height: 3px;
+}
+
+.review-card__select::after {
+  content: '';
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid #8a94a3;
+  border-bottom: 2px solid #8a94a3;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.review-card__chips .review-card__chip--active {
+  border-color: #0abf53;
+  background: #eefff6;
+  color: #0abf53;
+}
+
+.review-card--thumbnail p {
+  margin: -10px 0 0;
+  color: #8a94a3;
+  font:
+    700 14px/1.5 Inter,
+    sans-serif;
+}
+
+.review-card--thumbnail ::ng-deep app-upload-dropzone > div {
+  margin: 0;
+}
+
+.review-card--thumbnail ::ng-deep app-upload-dropzone h2 {
+  display: none;
+}
+
+.review-card--thumbnail ::ng-deep app-upload-dropzone label,
+.review-card--thumbnail ::ng-deep app-upload-dropzone .relative.flex.flex-col {
+  height: 270px;
+  min-height: 270px;
+  border-radius: 0;
+}
+
+.review-preview__gallery > svg {
+  width: 96px;
+  height: 96px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 5;
+}
+
+.review-ready svg {
+  width: 20px;
+  height: 20px;
+  color: #0abf53;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.review-summary strong {
+  font: inherit;
+}
+
+.course-review__back {
+  border: 2px solid #88c49f;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #88c49f;
+}
+
+.course-review__draft svg,
+.course-review__submit svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+@media (max-width: 1100px) {
+  .course-review__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .course-review {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 16px;
+  }
+
+  .course-review__content {
+    grid-template-rows: auto;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .review-card__two-column,
+  .review-card__chips {
+    grid-template-columns: 1fr;
+  }
+
+  .course-review__actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .course-review__back,
+  .course-review__action-group,
+  .course-review__submit {
+    width: 100%;
+  }
+}

@@ -1,0 +1,25 @@
+<button
+  class="quiz-option"
+  [class.quiz-option--correct]="state() === 'correct'"
+  [class.quiz-option--wrong]="state() === 'wrong'"
+  [disabled]="disabled()"
+  (click)="selected.emit(letter())"
+>
+  <span class="quiz-option-letter" [class.quiz-option-letter--correct]="state() === 'correct'" [class.quiz-option-letter--wrong]="state() === 'wrong'">
+    @if (state() === 'correct') {
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="10" fill="#0BAC47"/>
+        <path d="M8 12L11 15L16 9" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    } @else if (state() === 'wrong') {
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="10" fill="#EF4444"/>
+        <path d="M15 9L9 15" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <path d="M9 9L15 15" stroke="white" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    } @else {
+      {{ letter() }}
+    }
+  </span>
+  <span class="quiz-option-text" [class.quiz-option-text--correct]="state() === 'correct'" [class.quiz-option-text--wrong]="state() === 'wrong'">{{ text() }}</span>
+</button>

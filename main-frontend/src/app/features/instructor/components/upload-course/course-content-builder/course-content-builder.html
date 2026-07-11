@@ -1,0 +1,158 @@
+<main
+  class="course-builder font-inter bg-color-bg min-h-screen pt-10 pb-10 pr-[80px] pl-[48px]"
+  [class.course-builder--sidebar-collapsed]="sidebarCollapsed()"
+>
+  <app-instructor-sidebar
+    [collapsed]="sidebarCollapsed()"
+    [items]="navItems"
+    (collapseToggle)="toggleSidebar()"
+  />
+
+  <section class="course-builder__content flex flex-col gap-10">
+    <!-- Inline Welcome Header matching Figma -->
+    <div class="flex flex-col gap-2 items-start py-4">
+      <h1 class="m-0 text-[#071c0f] font-bold text-[32px] leading-normal">
+        Course Content
+      </h1>
+      <p class="m-0 text-[#737d8c] font-medium text-base">
+        Organize and structure your course syllabus.
+      </p>
+    </div>
+
+    <section class="course-builder__stepper flex items-center justify-center w-full" aria-label="Course upload progress">
+      <app-verification-stepper [currentStep]="1" [totalSteps]="3" connectorMode="centered" />
+    </section>
+
+    <section class="course-builder__body flex flex-col gap-10 w-full">
+      <header
+        class="course-builder__course-header flex items-center justify-between min-h-[56px] w-full"
+      >
+        @if (!isEditingCourseName()) {
+          <div class="flex flex-[1_0_0] h-[56px] items-center justify-between min-w-px">
+            <div class="capitalize flex font-semibold gap-[8px] items-center text-[24px] whitespace-nowrap">
+              <p class="text-[#737d8c] m-0">Course Name:</p>
+              <p class="text-[#071c0f] m-0">{{ courseName() }}</p>
+              <button
+                type="button"
+                class="inline-flex items-center justify-center w-8 h-8 border-0 bg-transparent text-[#737d8c] cursor-pointer ml-3 align-middle hover:text-[#0bac47] transition-colors"
+                aria-label="Edit course name"
+                (click)="startEditingCourseName()"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="w-6 h-6 fill-current">
+                  <path d="m4 20 4.8-1 10-10a2.1 2.1 0 0 0-3-3l-10 10z" />
+                  <path d="m14 6 4 4" stroke="currentColor" stroke-width="2" />
+                </svg>
+              </button>
+            </div>
+            <button
+              type="button"
+              class="course-builder__primary-button bg-[#0bac47] flex gap-[8px] h-[56px] items-center justify-center px-[24px] py-[8px] rounded-[12px] text-[#fcfef9] font-semibold text-[18px] leading-[32px] cursor-pointer border-0 shadow-none hover:bg-opacity-90 transition-all"
+              (click)="addSection()"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="w-6 h-6 stroke-current"><path d="M12 5v14M5 12h14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              Add Level
+            </button>
+          </div>
+        } @else {
+          <div class="flex items-end justify-center w-full relative">
+            <div class="flex flex-[1_0_0] flex-col items-center min-w-px">
+              <div class="border-2 border-[#d1d1d1] flex h-[56px] items-center justify-between px-[26px] py-[2px] rounded-[12px] w-full bg-white" (click)="$event.stopPropagation()">
+                <div class="flex-[1_0_0] min-w-px flex gap-[8px] items-center h-full">
+                  <input
+                    #courseNameInput
+                    class="flex-1 bg-transparent text-[#071c0f] font-semibold text-[24px] leading-none outline-none border-0 h-full w-full"
+                    [value]="draftCourseName()"
+                    (input)="draftCourseName.set($any($event.target).value)"
+                    (keyup.enter)="saveCourseName()"
+                    (keyup.escape)="cancelEditCourseName()"
+                    (blur)="onCourseNameBlur()"
+                    placeholder="Enter course name..."
+                  />
+                </div>
+                <button
+                  type="button"
+                  class="flex items-center justify-center w-6 h-6 border-0 bg-transparent cursor-pointer text-[#737d8c] hover:text-[#0bac47] ml-2"
+                  aria-label="Save course name"
+                  (click)="saveCourseName()"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" class="w-6 h-6 fill-current">
+                    <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+      </header>
+
+      @if (levels().length === 0) {
+        <p class="text-color-text-secondary font-medium text-[16px] leading-[30px] w-full text-left mt-8">
+          Enter your course name first, then click "Add Level" to start building your course structure.
+        </p>
+      }
+
+      @if (levels().length > 0) {
+        <div class="course-builder__levels bg-[#f8f9fa] flex flex-col gap-[16px] px-[16px] py-[24px] rounded-[8px] w-full">
+          @for (level of levels(); track level.id; let levelIndex = $index) {
+            <app-course-level-card
+              [level]="level"
+              [levelIndex]="levelIndex"
+              (showLessonEditor)="showLessonEditor($event)"
+              (toggleLevel)="toggleLevel($event)"
+              (deleteLevel)="deleteLevel($event)"
+              (addLesson)="addLesson($event)"
+              (cancelLesson)="cancelLesson($event)"
+              (editLesson)="editLesson($event.levelId, $event.lessonId)"
+              (deleteLesson)="deleteLesson($event.levelId, $event.lessonId)"
+              (toggleLesson)="toggleLesson($event.levelId, $event.lessonId)"
+              (uploadLesson)="
+                uploadLesson(
+                  $event.levelId,
+                  $event.lessonId,
+                  $event.file,
+                  $event.startUpload,
+                  $event.completeUpload,
+                  $event.resetUpload
+                )
+              "
+              (saveLesson)="saveLesson($event.levelId, $event.lessonId)"
+              (cancelEditLesson)="cancelEditLesson($event.levelId, $event.lessonId)"
+            />
+          }
+        </div>
+      }
+    </section>
+
+    <footer class="course-builder__actions flex items-center justify-between w-full mt-10">
+      <button
+        type="button"
+        class="inline-flex items-center justify-center h-[56px] px-[24px] py-[8px] border-2 border-[#8abe9d] rounded-[12px] bg-[#fcfef9] text-[#8abe9d] font-semibold text-[18px] leading-[32px] cursor-pointer hover:bg-gray-50 transition-colors"
+        routerLink="/instructor/dashboard"
+      >
+        Back
+      </button>
+      <div class="flex items-center gap-[24px]">
+        <button
+          type="button"
+          class="inline-flex items-center gap-[8px] border-0 bg-transparent text-[#737d8c] font-semibold text-[18px] leading-[32px] underline decoration-solid cursor-pointer hover:text-[#0bac47] transition-colors"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="w-6 h-6 stroke-current">
+            <circle cx="12" cy="12" r="10" stroke-width="1.5" fill="none"/>
+            <path d="M12 8v4l2.5 2.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Draft
+        </button>
+        <button
+          type="button"
+          class="inline-flex items-center justify-center gap-[8px] h-[56px] px-[24px] py-[8px] border-0 rounded-[12px] bg-[#0bac47] text-[#fcfef9] font-semibold text-[18px] leading-[32px] cursor-pointer hover:bg-opacity-90 transition-colors"
+          routerLink="/instructor/preview-course"
+        >
+          Next
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="w-6 h-6 stroke-current">
+            <path d="m9 18 6-6-6-6" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </footer>
+  </section>
+</main>

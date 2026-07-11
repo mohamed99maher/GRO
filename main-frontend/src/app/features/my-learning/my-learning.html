@@ -1,0 +1,31 @@
+<div class="min-h-[calc(100vh-6rem)] bg-bg text-text-primary font-sans p-6 md:py-10 md:px-20">
+  <div class="mt-8 rounded-xl">
+    <div class="flex bg-[#F8F9FA] justify-between gap-2 overflow-x-auto">
+      @for (tab of tabs; track tab.id) {
+        @let active = selectedTab() === tab.id;
+        <button
+          (click)="selectTab(tab.id)"
+          class="flex grow justify-center items-center gap-2 px-6 py-3 rounded-xl font-semibold text-base whitespace-nowrap transition-all duration-200"
+          [class.bg-[#0BAC47]]="active"
+          [class.text-white]="active"
+          [class.text-[#0BAC47]]="!active"
+          [class.hover:bg-[#e8f5e9]]="!active"
+        >
+          <span>{{ tab.label }}</span>
+        </button>
+      }
+    </div>
+
+    <div class="mt-6">
+      @if (selectedTab() === 'my-courses') {
+        <app-my-courses />
+      } @else if (selectedTab() === 'saved') {
+        <app-saved />
+      } @else if (selectedTab() === 'learning-path') {
+        <app-learning-path />
+      } @else if (selectedTab() === 'archived') {
+        <app-archived />
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,79 @@
+:host {
+  display: contents;
+}
+
+.dashboard-sidebar {
+  width: 256px;
+  min-width: 256px;
+  padding: 16px;
+  transition:
+    width 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    min-width 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    padding 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: width, min-width, padding;
+}
+
+.dashboard-sidebar--collapsed {
+  width: 88px;
+  min-width: 88px;
+}
+
+.dashboard-sidebar--collapsed .dashboard-sidebar__link {
+  justify-content: center;
+  padding-inline: 8px;
+}
+
+.dashboard-sidebar__link {
+  transition:
+    background 220ms ease,
+    color 220ms ease,
+    padding 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dashboard-sidebar__link--active {
+  border-right: 3px solid #0bac47;
+  background: #f0fdf4;
+  color: #0bac47;
+}
+
+.dashboard-sidebar__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.dashboard-sidebar__label {
+  transition:
+    opacity 180ms ease,
+    transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dashboard-sidebar--collapsed .dashboard-sidebar__label {
+  opacity: 0;
+  transform: translateX(-8px);
+  pointer-events: none;
+}
+
+.dashboard-sidebar__brand button svg {
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: center;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.dashboard-sidebar--collapsed .dashboard-sidebar__brand button svg {
+  transform: rotateY(180deg);
+}
+
+@media (max-width: 900px) {
+  .dashboard-sidebar,
+  .dashboard-sidebar--collapsed {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+  }
+
+  .dashboard-sidebar--collapsed .dashboard-sidebar__nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(44px, 1fr));
+  }
+}

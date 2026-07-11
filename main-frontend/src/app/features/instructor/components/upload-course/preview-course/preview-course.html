@@ -1,0 +1,226 @@
+<main
+  class="preview-course font-inter bg-color-bg min-h-screen pt-10 pb-10 pr-[80px] pl-[48px]"
+  [class.preview-course--sidebar-collapsed]="sidebarCollapsed()"
+>
+  <app-instructor-sidebar
+    [collapsed]="sidebarCollapsed()"
+    [items]="navItems"
+    (collapseToggle)="toggleSidebar()"
+  />
+
+  <section class="preview-course__content flex flex-col gap-10">
+    <!-- Inline Welcome Header matching Figma -->
+    <div class="flex flex-col gap-2 items-start py-4">
+      <h1 class="m-0 text-[#071c0f] font-bold text-[32px] leading-normal">
+        Create New Course
+      </h1>
+      <p class="m-0 text-[#737d8c] font-medium text-base">
+        Start building your course by filling in the basics.
+      </p>
+    </div>
+
+    <section
+      class="preview-course__stepper flex items-center justify-center w-full"
+      aria-label="Course upload progress"
+    >
+      <app-verification-stepper [currentStep]="2" [totalSteps]="3" connectorMode="centered" />
+    </section>
+
+    <section class="preview-course__media flex flex-col gap-6 w-full">
+      <label
+        class="preview-course__section-title m-0 text-color-dark font-semibold text-[24px] leading-none"
+        >Preview Video<strong class="text-color-error">*</strong></label
+      >
+      <app-upload-dropzone
+        label="Preview Video"
+        hint="Upload A Preview Video In MP4 Format, At Least 720p, With A Maximum File Size Of 4 GB"
+        accept="video/mp4,video/*"
+        [icon]="uploadIcon"
+        [initialState]="previewUploadState()"
+        [error]="previewUploadError()"
+        (fileSelected)="onPreviewVideoSelected($event)"
+        class="w-full"
+      />
+    </section>
+
+    <section class="preview-course__requirements flex flex-col gap-6 w-full animate-fade-in">
+      <h2 class="m-0 text-[#071c0f] font-semibold text-[18px] leading-[32px]">
+        Preview Video Requirements
+      </h2>
+      <div
+        class="bg-white flex flex-wrap gap-x-8 gap-y-6 p-6 rounded-[12px] w-full"
+      >
+        @for (requirement of requirements; track requirement.label) {
+          <div class="flex items-start gap-2 min-h-6 w-full max-w-[392px]">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0 text-[#0bac47]">
+              <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zM12 8v4M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <p class="m-0 text-[#737d8c] font-medium text-sm leading-[24px]">
+              <strong class="text-[#071c0f] font-semibold">{{ requirement.label }} :</strong>
+              {{ requirement.value }}
+            </p>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section
+      class="preview-course__pricing-layout flex gap-8 items-start w-full"
+    >
+      <div class="flex-1 flex flex-col gap-6">
+        <!-- Pricing Card matching Figma -->
+        <section
+          class="bg-white shadow-[0px_4px_6px_rgba(0,0,0,0.15)] flex flex-col gap-6 rounded-[12px] p-4 w-full"
+        >
+          <h2 class="m-0 text-color-dark font-semibold text-[24px] leading-none mt-2">
+            Course Pricing<strong class="text-color-error">*</strong>
+          </h2>
+          <label
+            class="preview-course__toggle-row flex items-center justify-between h-[56px] rounded-[12px] bg-[#f8f9fa] border border-[#d1d1d1] px-6 text-[#737d8c] font-semibold text-[16px] leading-[30px] cursor-pointer group"
+          >
+            <span class="group-hover:text-color-dark transition-colors">Free Course</span>
+            <div class="relative inline-flex items-center">
+              <input
+                type="checkbox"
+                [ngModel]="course().isFree"
+                (ngModelChange)="onFreeCourseChanged($event)"
+                class="peer sr-only"
+              />
+              <div
+                class="w-[52px] h-[32px] bg-[#f8f9fa] border-2 border-[#d1d1d1] rounded-full peer peer-checked:bg-[#0bac47] peer-checked:border-[#0bac47] transition-colors relative cursor-pointer after:content-[''] after:absolute after:top-[4px] after:left-[4px] after:bg-[#737d8c] peer-checked:after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-[20px]"
+              ></div>
+            </div>
+          </label>
+          <label class="preview-course__field flex flex-col gap-4">
+            <span class="text-color-dark font-semibold text-[18px] leading-[32px]"
+              >Price (USD)<strong class="text-color-error">*</strong></span
+            >
+            <input
+              class="h-14 border-2 border-[#d1d1d1] rounded-[12px] bg-white text-color-dark px-6 font-medium text-[16px] outline-none placeholder:text-color-text-tertiary focus:border-color-green transition-colors disabled:bg-gray-100 disabled:text-gray-400 disabled:cursor-not-allowed"
+              [disabled]="course().isFree"
+              placeholder="100 L.E"
+              type="number"
+              [ngModel]="course().price"
+              (ngModelChange)="
+                course.update((c) => ({
+                  ...c,
+                  price: +$event,
+                }))
+              "
+            />
+          </label>
+        </section>
+
+        <!-- Coupon Card matching Figma -->
+        <section
+          class="bg-white shadow-[0px_4px_6px_rgba(0,0,0,0.15)] flex flex-col gap-6 rounded-[12px] p-4 w-full"
+        >
+          <label class="preview-course__field flex flex-col gap-4">
+            <span class="text-color-dark font-semibold text-[18px] leading-[32px]"
+              >Coupon Code</span
+            >
+            <input
+              type="text"
+              class="h-14 border-2 border-[#d1d1d1] rounded-[12px] bg-white text-color-dark px-6 font-medium text-[16px] outline-none placeholder:text-color-text-tertiary focus:border-color-green transition-colors"
+              [(ngModel)]="course().couponCode"
+              placeholder="E.X. LAUNCH50"
+            />
+          </label>
+
+          <div class="preview-course__coupon-grid grid grid-cols-2 gap-6">
+            <label class="preview-course__field flex flex-col gap-4">
+              <span class="text-color-dark font-semibold text-[18px] leading-[32px]">Discount</span>
+              <input
+                type="number"
+                class="h-14 border-2 border-[#d1d1d1] rounded-[12px] bg-white text-color-dark px-6 font-medium text-[16px] outline-none placeholder:text-color-text-tertiary focus:border-color-green transition-colors"
+                [value]="course().discount ?? ''"
+                (input)="onDiscountInput($event)"
+                placeholder="E.X 50%"
+              />
+            </label>
+            <label class="preview-course__field flex flex-col gap-4">
+              <span class="text-color-dark font-semibold text-[18px] leading-[32px]">Max Uses</span>
+              <input
+                class="h-14 border-2 border-[#d1d1d1] rounded-[12px] bg-white text-color-dark px-6 font-medium text-[16px] outline-none placeholder:text-color-text-tertiary focus:border-color-green transition-colors"
+                type="number"
+                [(ngModel)]="course().maxUses"
+                placeholder="500"
+              />
+            </label>
+          </div>
+
+          <button
+            type="button"
+            class="preview-course__add-coupon inline-flex items-center gap-2 justify-self-end border-0 bg-transparent text-color-text-secondary font-semibold text-[18px] leading-[32px] cursor-pointer hover:text-color-green transition-colors self-end mt-2"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="w-6 h-6 stroke-current">
+              <path
+                d="M12 5v14M5 12h14"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            Add Coupon
+          </button>
+        </section>
+      </div>
+
+      <!-- Revenue Estimate Aside Card matching Figma -->
+      <aside
+        class="bg-[#fcfef9] rounded-[8px] flex flex-col gap-2 p-4 w-[322px] shrink-0"
+      >
+        <h2 class="m-0 text-[#071c0f] font-semibold text-[18px] leading-[32px] mb-2">
+          Revenue Estimate
+        </h2>
+        @for (line of revenueLines(); track line.label) {
+          <div
+            class="preview-course__revenue-line flex items-center justify-between gap-4 text-color-text-secondary font-semibold text-[16px] leading-[30px]"
+            [class.!text-[#f44336]]="line.tone === 'danger'"
+            [class.!text-[#0bac47]]="line.tone === 'success'"
+          >
+            <span>{{ line.label }}</span>
+            <strong
+              class="text-color-dark"
+              [class.!text-[#f44336]]="line.tone === 'danger'"
+              [class.!text-[#0bac47]]="line.tone === 'success'"
+              >{{ line.value }}</strong>
+          </div>
+        }
+      </aside>
+    </section>
+
+    <footer class="preview-course__actions flex items-center justify-between w-full mt-10">
+      <!-- Back: outlined green border -->
+      <button
+        type="button"
+        class="inline-flex items-center justify-center h-[56px] px-6 py-2 border-2 border-[#0bac47] rounded-[12px] bg-white text-[#0bac47] font-semibold text-[18px] leading-[32px] cursor-pointer hover:bg-[#f4fdf7] transition-colors"
+        routerLink="/instructor/course-content"
+      >
+        Back
+      </button>
+      <div class="flex items-center gap-6">
+        <!-- Draft: text-only with clock icon -->
+        <button
+          type="button"
+          class="inline-flex items-center gap-2 border-0 bg-transparent text-[#737d8c] font-semibold text-[18px] leading-[32px] cursor-pointer hover:text-[#071c0f] transition-colors"
+          (click)="saveDraft()"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0 text-[#737d8c]">
+            <path d="M22 12C22 17.52 17.52 22 12 22C6.48 22 2 17.52 2 12C2 6.48 6.48 2 12 2C17.52 2 22 6.48 22 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15.71 15.18L12.61 13.33C12.07 13.01 11.63 12.24 11.63 11.61V7.51" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Draft
+        </button>
+        <!-- Next: solid green -->
+        <button
+          type="button"
+          class="inline-flex items-center justify-center h-[56px] px-6 py-2 border-0 rounded-[12px] bg-[#0bac47] text-white font-semibold text-[18px] leading-[32px] cursor-pointer hover:bg-[#099d40] transition-colors"
+          routerLink="/instructor/course-review"
+        >
+          Next
+        </button>
+      </div>
+    </footer>
+  </section>
+</main>

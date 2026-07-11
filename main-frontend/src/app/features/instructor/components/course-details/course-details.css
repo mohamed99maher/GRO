@@ -1,0 +1,37 @@
+.course-details {
+  --sidebar-width: 256px;
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  gap: 40px;
+  min-height: 100vh;
+  background: #fff;
+  padding: 40px 80px 40px 48px;
+  transition: grid-template-columns 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.course-details--sidebar-collapsed {
+  --sidebar-width: 88px;
+}
+
+.course-details__content {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  min-width: 0;
+}
+
+/* Transitions for tab fade-in effects */
+.animate-fade-in {
+  animation: fadeIn 350ms ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

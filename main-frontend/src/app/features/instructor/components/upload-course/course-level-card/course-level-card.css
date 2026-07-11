@@ -1,0 +1,86 @@
+.level-card__title > svg,
+.level-card__lesson-title > svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: #737d8c;
+  stroke-width: 4;
+  stroke-linecap: round;
+  flex: 0 0 auto;
+}
+
+.level-card__icon-button svg,
+.level-card__chevron svg,
+.level-card__upload-action svg,
+.level-card__add-lesson svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.level-card__chevron svg {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.level-card__header {
+  background: #f8f9fa;
+}
+
+.level-card__lesson-row {
+  min-width: 0;
+}
+
+.level-card ::ng-deep .upload-dropzone-wrapper > div {
+  margin: 0;
+}
+
+.level-card ::ng-deep .upload-dropzone-wrapper h2 {
+  display: none;
+}
+
+.level-card ::ng-deep .upload-dropzone-wrapper label,
+.level-card ::ng-deep .upload-dropzone-wrapper .relative.flex.flex-col {
+  min-height: 112px;
+}
+
+.level-card__chevron[aria-expanded='false'] svg {
+  transform: rotate(180deg);
+}
+
+.level-card__body {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.level-card__body--collapsed {
+  grid-template-rows: 0fr;
+}
+
+.level-card__body--collapsed .level-card__body-inner {
+  padding-block: 0;
+}
+
+.level-card__title:hover .level-card__icon-button--danger,
+.level-card__lesson-title:hover .level-card__icon-button--danger {
+  opacity: 1;
+}
+
+@media (max-width: 720px) {
+  .level-card__header,
+  .level-card__lesson-row {
+    align-items: flex-start;
+    flex-direction: column;
+    padding-block: 16px;
+  }
+
+  .level-card__meta,
+  .level-card__lesson-meta {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

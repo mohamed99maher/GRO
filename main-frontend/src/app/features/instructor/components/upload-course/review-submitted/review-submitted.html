@@ -1,0 +1,39 @@
+<main class="review-submitted font-inter bg-color-bg min-h-screen pt-10 pb-10 pr-[80px] pl-[48px]" [class.review-submitted--sidebar-collapsed]="sidebarCollapsed()">
+  <app-instructor-sidebar
+    [collapsed]="sidebarCollapsed()"
+    [items]="navItems"
+    (collapseToggle)="toggleSidebar()"
+  />
+
+  <section class="review-submitted__content flex flex-col gap-10">
+    <app-dashboard-welcome-card [title]="pageTitle" [subtitle]="pageSubtitle" />
+
+    <section class="review-submitted__panel flex flex-col items-center gap-6 w-full max-w-[854px] mx-auto mt-20">
+      <h1 class="m-0 text-color-green text-center font-semibold text-[24px] leading-[32px]">Review In Progress</h1>
+      
+      <div class="review-submitted__illustration flex justify-center items-center h-[200px] w-[200px] relative" aria-hidden="true">
+        <!-- Assuming the actual illustration is added via CSS or an image, using a placeholder styling -->
+        <div class="review-submitted__timer absolute top-0 right-4 text-4xl">⌛</div>
+        <div class="review-submitted__person"></div>
+        <div class="review-submitted__laptop"></div>
+        <span class="review-submitted__doc absolute bottom-4 left-4 text-color-green font-bold text-xl">✓</span>
+        <span class="review-submitted__shield absolute top-1/2 right-0 text-color-green font-bold text-xl">✓</span>
+      </div>
+      
+      <p class="m-0 text-color-text-secondary text-center font-medium text-[18px] leading-[32px]">Your Course Is Being Reviewed. This Usually Takes 1-3 Business Days.</p>
+      
+      <div class="review-submitted__actions flex items-center justify-center gap-6 mt-8 w-full flex-wrap">
+        <button type="button" class="review-submitted__secondary inline-flex items-center justify-center gap-3 w-[274px] h-[56px] border-2 border-color-green rounded-[12px] bg-color-surface text-color-green font-semibold text-[18px] leading-[32px] cursor-pointer hover:bg-color-green hover:text-color-bg transition-colors" routerLink="/instructor/course-review">
+          Edit
+        </button>
+        <button type="button" class="review-submitted__primary inline-flex items-center justify-center gap-[8px] w-[274px] h-[56px] border-2 border-color-green-500 rounded-[12px] bg-gradient-to-br from-color-gradient-green-start to-color-gradient-green-end text-color-dark font-semibold text-[18px] leading-[32px] cursor-pointer shadow-sm hover:opacity-90 transition-opacity" routerLink="/instructor/course-content">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="w-6 h-6 stroke-current"><path d="M12 5v14M5 12h14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          Upload Another Course
+        </button>
+        <button type="button" class="review-submitted__secondary inline-flex items-center justify-center gap-3 w-[274px] h-[56px] border-2 border-color-green rounded-[12px] bg-color-surface text-color-green font-semibold text-[18px] leading-[32px] cursor-pointer hover:bg-color-green hover:text-color-bg transition-colors" routerLink="/instructor/my-courses">
+          Go To My Courses
+        </button>
+      </div>
+    </section>
+  </section>
+</main>

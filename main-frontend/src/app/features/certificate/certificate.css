@@ -1,0 +1,21 @@
+:host {
+  display: block;
+  font-family: Inter, Poppins, Arial, sans-serif;
+}
+
+@media print {
+  nav,
+  footer,
+  main > div:last-child,
+  main > header {
+    display: none;
+  }
+
+  main {
+    padding: 0;
+  }
+
+  article {
+    box-shadow: none;
+  }
+}

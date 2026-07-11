@@ -1,0 +1,390 @@
+<!-- SUB-VIEW 3A: LIST (shown when no application is selected)          -->
+<ng-container *ngIf="selectedInstructorApp() === null">
+  <div class="flex flex-col items-start w-full">
+    <h2 class="text-[#071c0f] font-bold text-3xl md:text-[32px] tracking-tight">Overview</h2>
+  </div>
+
+  <!-- Stats Row 1: Total / Pending / Approved / Rejected -->
+  <div class="bg-[#f8f9fa] flex gap-4 items-stretch p-4 rounded-xl w-full flex-col lg:flex-row">
+    <div class="bg-white flex flex-1 flex-col gap-2 p-6 rounded-lg shadow-sm">
+      <p class="font-medium text-[#737d8c] text-[14px]">Total Applications</p>
+      <p class="font-semibold text-[#071c0f] text-[32px] leading-none">{{ instructorStats().total.toString().padStart(2,'0') }}</p>
+    </div>
+    <div class="bg-white flex flex-1 flex-col gap-2 p-6 rounded-lg shadow-sm">
+      <p class="font-medium text-[#737d8c] text-[14px]">Pending Review</p>
+      <p class="font-semibold text-[#071c0f] text-[32px] leading-none">{{ instructorStats().pending.toString().padStart(2,'0') }}</p>
+    </div>
+    <div class="bg-white flex flex-1 flex-col gap-2 p-6 rounded-lg shadow-sm">
+      <p class="font-medium text-[#737d8c] text-[14px]">Approved Instructors</p>
+      <p class="font-semibold text-[#071c0f] text-[32px] leading-none">{{ instructorStats().approved.toString().padStart(2,'0') }}</p>
+    </div>
+    <div class="bg-white flex flex-1 flex-col gap-2 p-6 rounded-lg shadow-sm">
+      <p class="font-medium text-[#737d8c] text-[14px]">Rejected Applications</p>
+      <p class="font-semibold text-[#071c0f] text-[32px] leading-none">{{ instructorStats().rejected.toString().padStart(2,'0') }}</p>
+    </div>
+  </div>
+
+  <!-- Stats Row 2: AI Approved / Pending AI Review / Flagged By AI -->
+  <div class="flex gap-4 items-stretch w-full flex-col lg:flex-row">
+    <div class="bg-white flex flex-1 flex-col gap-2 p-6 rounded-lg shadow-sm border border-gray-100">
+      <p class="font-semibold text-[#0bac47] text-[14px]">AI Approved</p>
+      <p class="font-semibold text-[#071c0f] text-[32px] leading-none">{{ instructorStats().aiApproved.toString().padStart(2,'0') }}</p>
+    </div>
+    <div class="bg-white flex flex-1 flex-col gap-2 p-6 rounded-lg shadow-sm border border-gray-100">
+      <p class="font-semibold text-[#ffc314] text-[14px]">Pending AI Review</p>
+      <p class="font-semibold text-[#071c0f] text-[32px] leading-none">{{ instructorStats().aiPending.toString().padStart(2,'0') }}</p>
+    </div>
+    <div class="bg-white flex flex-1 flex-col gap-2 p-6 rounded-lg shadow-sm border border-gray-100">
+      <p class="font-semibold text-[#ef4444] text-[14px]">Flagged By AI</p>
+      <p class="font-semibold text-[#071c0f] text-[32px] leading-none">{{ instructorStats().aiFlagged.toString().padStart(2,'0') }}</p>
+    </div>
+  </div>
+
+  <!-- Table Container -->
+  <div class="bg-white border border-gray-100 flex flex-col gap-4 p-4 relative rounded-xl shadow-md w-full overflow-hidden">
+
+    <!-- Filter Bar -->
+    <div class="flex gap-3 items-center w-full flex-col sm:flex-row">
+      <div class="bg-white border border-[#b7d2c0] flex flex-1 gap-2 h-11 items-center px-4 py-2 rounded-xl w-full">
+        <img [src]="imgVuesaxLinearSearchNormal" alt="search" class="w-5 h-5 object-contain shrink-0" />
+        <input type="text"
+               [value]="instructorSearch()"
+               (input)="instructorSearch.set($any($event.target).value)"
+               placeholder="Search..."
+               class="w-full text-[14px] bg-transparent outline-none placeholder-[#d1d1d1] text-[#071c0f]" />
+      </div>
+      <div class="flex gap-2 shrink-0 flex-wrap">
+        <div class="bg-white border border-gray-200 flex gap-2 h-11 items-center px-3 rounded-lg shadow-sm cursor-pointer hover:bg-gray-50 text-[14px] font-semibold text-[#737d8c]">
+          <span>Date</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </div>
+        <div class="bg-white border border-gray-200 flex gap-2 h-11 items-center px-3 rounded-lg shadow-sm cursor-pointer hover:bg-gray-50 text-[14px] font-semibold text-[#737d8c]">
+          <span>AI Score</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </div>
+        <app-dropdown
+          title="AI Status"
+          [options]="aiStatusOptions"
+          [value]="instructorAiFilter()"
+          (valueChange)="instructorAiFilter.set($event)">
+        </app-dropdown>
+        <div class="bg-white border border-gray-200 flex gap-2 h-11 items-center px-3 rounded-lg shadow-sm cursor-pointer hover:bg-gray-50 text-[14px] font-semibold text-[#737d8c]">
+          <span>Identity</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </div>
+        <app-dropdown
+          title="Review"
+          [options]="adminActionOptions"
+          [value]="instructorAdminFilter()"
+          (valueChange)="instructorAdminFilter.set($event)">
+        </app-dropdown>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <app-spinner *ngIf="loading()" message="Loading applications..." minHeight="400px"></app-spinner>
+    <div *ngIf="!loading()" class="w-full overflow-x-auto">
+      <div class="bg-[#f8f9fa] grid grid-cols-[2fr_1fr_1fr_1fr_1fr_1fr] gap-4 h-14 items-center px-6 rounded-md border-b border-gray-100 min-w-[780px]">
+        <p class="font-semibold text-[#737d8c] text-[14px]">Instructor</p>
+        <p class="font-semibold text-[#737d8c] text-[14px] flex items-center gap-1 cursor-pointer">
+          Date
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>
+        </p>
+        <p class="font-semibold text-[#737d8c] text-[14px] flex items-center gap-1 cursor-pointer">
+          AI Score
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>
+        </p>
+        <p class="font-semibold text-[#737d8c] text-[14px]">AI Status</p>
+        <p class="font-semibold text-[#737d8c] text-[14px]">Identity</p>
+        <p class="font-semibold text-[#737d8c] text-[14px]">Admin</p>
+      </div>
+
+      <div class="flex flex-col min-w-[780px]">
+        <div *ngFor="let app of filteredInstructorApplications()"
+             class="grid grid-cols-[2fr_1fr_1fr_1fr_1fr_1fr] gap-4 items-center px-6 py-4 border-b border-gray-100 last:border-0 hover:bg-gray-50 transition-colors">
+
+          <!-- Instructor column -->
+          <div class="flex gap-3 items-center">
+            <div class="relative w-10 h-10 rounded-full overflow-hidden shrink-0 bg-[#f0fdf4] border border-[#bbf7d0] flex items-center justify-center">
+              <img *ngIf="app.avatarUrl" [src]="app.avatarUrl" alt="avatar" class="absolute w-full h-full object-cover" />
+              <span *ngIf="!app.avatarUrl" class="font-bold text-[#0bac47] text-[11px] uppercase select-none">{{ app.name.slice(0, 2) }}</span>
+            </div>
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <p class="font-semibold text-[#071c0f] text-[14px] leading-tight truncate">{{ app.name }}</p>
+              <p class="text-[#737d8c] text-[12px] truncate">{{ app.email }}</p>
+            </div>
+          </div>
+
+          <!-- Date -->
+          <p class="text-[#737d8c] text-[13px] leading-tight">{{ app.date }}</p>
+
+          <!-- AI Score circle -->
+          <div class="flex items-center">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center shrink-0"
+                 [style.border]="'3px solid ' + getAiScoreColor(app.aiScore)">
+              <span class="font-semibold text-[13px]" [style.color]="getAiScoreColor(app.aiScore)">
+                {{ app.aiScore }}%
+              </span>
+            </div>
+          </div>
+
+          <!-- AI Status badge -->
+          <div>
+            <span [ngClass]="{
+              'bg-[#f0fdf4] border-[#bbf7d0] text-[#0bac47]': app.aiStatus === 'Approved',
+              'bg-[#fff7e0] border-[#ffc314]  text-[#ffc314]': app.aiStatus === 'Pending',
+              'bg-[#fff1f2] border-[#fecaca]  text-[#ef4444]': app.aiStatus === 'Rejected'
+            }" class="border px-3 py-1 rounded-full text-[13px] font-semibold whitespace-nowrap inline-block">
+              {{ app.aiStatus }}
+            </span>
+          </div>
+
+          <!-- Identity check icon -->
+          <div class="flex items-center justify-start">
+            <svg *ngIf="app.identityStatus === 'verified'" class="w-6 h-6 text-[#0bac47]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <svg *ngIf="app.identityStatus === 'failed'" class="w-6 h-6 text-[#ef4444]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <svg *ngIf="app.identityStatus === 'pending'" class="w-6 h-6 text-[#ffc314]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+
+          <!-- Admin action — click "In Review" rows to open detail -->
+          <div (click)="app.adminAction === 'In Review' ? viewInstructorApp(app) : null"
+               [class.cursor-pointer]="app.adminAction === 'In Review'"
+               class="flex items-center gap-1 group">
+            <span [ngClass]="{
+              'text-[#071c0f]': app.adminAction === 'In Review',
+              'text-[#0bac47]': app.adminAction === 'Approved',
+              'text-[#ef4444]': app.adminAction === 'Rejected'
+            }" class="font-semibold text-[14px]">{{ app.adminAction }}</span>
+            <svg *ngIf="app.adminAction === 'In Review'"
+                 class="w-4 h-4 text-[#071c0f] group-hover:translate-x-0.5 transition-transform"
+                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </div>
+
+        </div>
+
+        <!-- Empty state -->
+        <div *ngIf="filteredInstructorApplications().length === 0"
+             class="py-16 text-center text-gray-400 font-medium text-[15px] min-w-[780px]">
+          No instructor applications match your filters.
+        </div>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="border-t border-gray-100 pt-4 flex items-center justify-end gap-2">
+      <span class="font-bold text-[14px] text-[#071c0f] w-7 h-7 flex items-center justify-center rounded bg-[#f0fdf4]">1</span>
+      <span *ngFor="let p of [2,3,4,5,6,7,8]"
+            class="text-[14px] text-gray-400 w-7 h-7 flex items-center justify-center rounded cursor-pointer hover:bg-gray-100 transition-colors">{{ p }}</span>
+      <svg class="w-4 h-4 text-gray-400 cursor-pointer hover:text-gray-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+      </svg>
+    </div>
+
+  </div>
+</ng-container>
+
+<!-- SUB-VIEW 3B: INSTRUCTOR APPLICATION REVIEW DETAIL -->
+<ng-container *ngIf="selectedInstructorApp() !== null">
+
+  <!-- Page Header -->
+  <div class="flex items-center justify-between w-full shrink-0">
+    <div class="flex items-center gap-3">
+      <!-- Back arrow -->
+      <div (click)="closeInstructorApp()"
+           class="flex items-center justify-center w-8 h-8 rounded-full hover:bg-gray-100 cursor-pointer transition-colors shrink-0">
+        <svg class="w-5 h-5 text-[#071c0f]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
+        </svg>
+      </div>
+      <h2 class="text-[#071c0f] font-bold text-[32px] leading-normal">Instructor Application Review</h2>
+    </div>
+    <!-- Status badge -->
+    <div class="flex items-center gap-3 shrink-0">
+      <span class="font-medium text-[#737d8c] text-[14px]">Status:</span>
+      <span [ngClass]="{
+        'bg-[#fff7e0] border-[#ffc314] text-[#ffc314]': selectedInstructorApp()?.adminAction === 'In Review',
+        'bg-[#f0fdf4] border-[#0bac47] text-[#0bac47]': selectedInstructorApp()?.adminAction === 'Approved',
+        'bg-[#fff1f2] border-[#ef4444] text-[#ef4444]': selectedInstructorApp()?.adminAction === 'Rejected'
+      }" class="border px-4 py-1 rounded-full text-[14px] font-medium whitespace-nowrap">
+        {{ selectedInstructorApp()?.adminAction === 'In Review' ? 'Pending' : selectedInstructorApp()?.adminAction }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Stats Cards Row -->
+  <div class="bg-[#f8f9fa] flex gap-4 items-stretch p-4 rounded-xl w-full flex-col lg:flex-row">
+    <!-- AI Recommendation — highlighted green -->
+    <div class="bg-[#f0fdf4] border border-[#4caf50] flex flex-1 flex-col gap-4 p-6 rounded-lg overflow-hidden">
+      <p class="font-medium text-[#737d8c] text-[14px]">AI Recommendation</p>
+      <p class="font-semibold text-[#0bac47] text-[24px] leading-none">Recommended</p>
+    </div>
+    <!-- Identity Verification -->
+    <div class="bg-white flex flex-1 flex-col gap-4 p-6 rounded-lg shadow-sm">
+      <p class="font-medium text-[#737d8c] text-[14px]">Identity Verification</p>
+      <p [ngClass]="{
+          'text-[#4caf50]': selectedInstructorApp()?.identityStatus === 'verified',
+          'text-[#ef4444]': selectedInstructorApp()?.identityStatus === 'failed',
+          'text-[#ffc314]': selectedInstructorApp()?.identityStatus === 'pending'
+        }" class="font-semibold text-[24px] leading-none">
+        {{ selectedInstructorApp()?.identityStatus === 'verified' ? 'Verified' :
+           selectedInstructorApp()?.identityStatus === 'failed' ? 'Not Verified' : 'Pending' }}
+      </p>
+    </div>
+    <!-- Overall AI Score -->
+    <div class="bg-white flex flex-1 flex-col gap-4 p-6 rounded-lg shadow-sm">
+      <p class="font-medium text-[#737d8c] text-[14px]">Overall AI Score</p>
+      <p class="font-semibold leading-none">
+        <span class="text-[#071c0f] text-[24px]">{{ selectedInstructorApp()?.aiScore }}</span>
+        <span class="text-[#737d8c] text-[18px]">/100</span>
+      </p>
+    </div>
+    <!-- Submission Date -->
+    <div class="bg-white flex flex-1 flex-col gap-4 p-6 rounded-lg shadow-sm">
+      <p class="font-medium text-[#737d8c] text-[14px]">Submission Date</p>
+      <p class="font-semibold text-[#071c0f] text-[24px] leading-none">{{ selectedInstructorApp()?.date }}</p>
+    </div>
+  </div>
+
+  <!-- Two-column body -->
+  <div class="flex gap-6 items-start w-full flex-col lg:flex-row">
+
+    <!-- LEFT COLUMN: Profile + AI Report + Action Buttons -->
+    <div class="flex flex-col gap-6 flex-1 min-w-0">
+
+      <!-- Instructor Profile Card -->
+      <div class="bg-[#f8f9fa] flex flex-col gap-3 p-4 rounded-lg w-full">
+        <!-- Avatar + name/email -->
+        <div class="flex gap-3 items-start">
+          <div class="relative w-14 h-14 rounded-full overflow-hidden shrink-0 bg-[#f0fdf4] border border-[#bbf7d0] flex items-center justify-center">
+            <img *ngIf="selectedInstructorApp()?.avatarUrl" [src]="selectedInstructorApp()?.avatarUrl" alt="avatar" class="absolute w-full h-full object-cover" />
+            <span *ngIf="!selectedInstructorApp()?.avatarUrl" class="font-bold text-[#0bac47] text-[15px] uppercase select-none">{{ (selectedInstructorApp()?.name || '').slice(0, 2) }}</span>
+          </div>
+          <div class="flex flex-col gap-1 justify-center">
+            <p class="font-medium text-[#071c0f] text-[14px] capitalize">{{ selectedInstructorApp()?.name }}</p>
+            <a class="text-[#737d8c] text-[14px] underline cursor-pointer">{{ selectedInstructorApp()?.email }}</a>
+          </div>
+        </div>
+          <!-- Bio -->
+          <div class="flex gap-3 items-start w-full">
+            <p class="font-medium text-[#071c0f] text-[16px] shrink-0 leading-[30px]">Bio</p>
+            <p class="font-medium text-[#737d8c] text-[14px] leading-[24px] flex-1">
+              {{ selectedAppDetail()?.briefBio || 'No bio provided.' }}
+            </p>
+          </div>
+      </div>
+
+      <!-- AI Evaluation Report -->
+      <div class="bg-[#fcfef9] flex flex-col gap-5 p-4 rounded-lg w-full">
+        <div class="flex flex-col gap-3">
+          <!-- Title with AI logo -->
+          <div class="flex items-center gap-3">
+            <img [src]="imgAiLogoSmall" alt="AI" class="w-6 h-6 shrink-0" />
+            <p class="font-medium text-[#071c0f] text-[16px] leading-[30px]">AI Evaluation Report</p>
+          </div>
+          <!-- Body -->
+          <p class="font-medium text-[#737d8c] text-[14px] leading-[24px]">
+            {{ selectedAppDetail()?.screeningReason || 'No AI evaluation available for this applicant.' }}
+          </p>
+        </div>
+        <!-- Disclaimer -->
+        <div class="flex gap-3 items-start rounded-lg w-full">
+          <div class="flex items-center py-1.5 px-0.5 shrink-0">
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+  <path d="M9.75 12.75L9.75 9M18.75 9.75C18.75 8.5681 18.5172 7.39778 18.0649 6.30585C17.6126 5.21392 16.9497 4.22177 16.114 3.38604C15.2782 2.55031 14.2861 1.88738 13.1942 1.43508C12.1022 0.982791 10.9319 0.75 9.75 0.75C8.5681 0.75 7.39778 0.982791 6.30585 1.43508C5.21392 1.88738 4.22177 2.55031 3.38604 3.38604C2.55031 4.22177 1.88738 5.21392 1.43508 6.30585C0.982792 7.39778 0.75 8.5681 0.75 9.75C0.75 12.1369 1.69821 14.4261 3.38604 16.114C5.07387 17.8018 7.36305 18.75 9.75 18.75C12.1369 18.75 14.4261 17.8018 16.114 16.114C17.8018 14.4261 18.75 12.1369 18.75 9.75ZM9.75 6H9.758V5.992H9.75V6Z" stroke="#F44336" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>          </div>
+          <p class="font-medium text-[#f44336] text-[12px] leading-[24px]">
+            The AI provides evaluation and recommendations only. Final approval is made by the administrator.
+          </p>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex gap-4 items-center w-full">
+        <button (click)="approveInstructor()"
+                [disabled]="selectedInstructorApp()?.adminAction !== 'In Review'"
+                [ngClass]="selectedInstructorApp()?.adminAction === 'In Review'
+                  ? 'bg-[#0a993f] hover:bg-[#0bac47] cursor-pointer'
+                  : 'bg-[#b7d2c0] cursor-not-allowed'"
+                class="flex flex-1 items-center justify-center h-14 px-6 rounded-xl text-[#fcfef9] font-semibold text-[18px] transition-all active:scale-[0.98]">
+          Approve Instructor
+        </button>
+        <button (click)="rejectInstructor()"
+                [disabled]="selectedInstructorApp()?.adminAction !== 'In Review'"
+                [ngClass]="selectedInstructorApp()?.adminAction === 'In Review'
+                  ? 'border-2 border-[#f44336] text-[#f44336] hover:bg-[#fff1f2] cursor-pointer'
+                  : 'border-2 border-gray-200 text-gray-300 cursor-not-allowed'"
+                class="flex flex-1 items-center justify-center h-14 px-6 rounded-xl bg-[#fcfef9] font-semibold text-[18px] transition-all active:scale-[0.98]">
+          Reject
+        </button>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN: Intro Video / Documents tabs -->
+    <div class="flex flex-col gap-6 flex-1 min-w-0">
+
+      <!-- Tab selector -->
+      <div class="border-b border-[#d1d1d1] flex items-start gap-6 w-full">
+        <div (click)="activeReviewTab.set('video')"
+             [ngClass]="activeReviewTab() === 'video'
+               ? 'bg-[#f0fdf4] border-b border-[#0bac47] text-[#0bac47]'
+               : 'text-[#737d8c] cursor-pointer hover:bg-gray-50'"
+             class="pb-4 pt-2 px-6 font-semibold text-[18px] whitespace-nowrap transition-all">
+          Intro Video
+        </div>
+        <div (click)="activeReviewTab.set('documents')"
+             [ngClass]="activeReviewTab() === 'documents'
+               ? 'bg-[#f0fdf4] border-b border-[#0bac47] text-[#0bac47]'
+               : 'text-[#737d8c] cursor-pointer hover:bg-gray-50'"
+             class="pb-4 pt-2 px-6 font-semibold text-[18px] whitespace-nowrap transition-all">
+          Documents
+        </div>
+      </div>
+
+      <!-- TAB: Intro Video -->
+      <div *ngIf="activeReviewTab() === 'video'" class="w-full rounded-lg overflow-hidden bg-gray-900">
+        <video *ngIf="selectedAppDetail()?.demoVideoUrl; else noVideo"
+               [src]="selectedAppDetail()?.demoVideoUrl"
+               controls
+               class="w-full aspect-video object-contain bg-gray-900"
+               preload="metadata">
+        </video>
+        <ng-template #noVideo>
+          <div class="w-full aspect-video flex items-center justify-center bg-gray-100 text-[#737d8c] font-medium">
+            No intro video uploaded.
+          </div>
+        </ng-template>
+      </div>
+
+      <!-- TAB: Documents -->
+      <div *ngIf="activeReviewTab() === 'documents'"
+           class="flex flex-col gap-2 w-full">
+        <div *ngFor="let doc of detailDocuments()"
+             class="border-b border-[#d1d1d1] flex h-11 items-center justify-between pb-1 w-full last:border-b-0">
+          <div class="flex gap-1.5 items-center">
+            <img [src]="doc.icon" alt="doc" class="w-4 h-4 shrink-0" />
+            <a [href]="doc.url" target="_blank"
+               class="font-medium text-[#071c0f] text-[14px] hover:text-[#0bac47] transition-colors cursor-pointer underline">
+              {{ doc.name }}
+            </a>
+          </div>
+          <p class="font-medium text-[#071c0f] text-[14px]">{{ doc.size }}</p>
+        </div>
+        <div *ngIf="detailDocuments().length === 0"
+             class="py-8 text-center text-[#737d8c] font-medium">
+          No documents uploaded.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</ng-container>

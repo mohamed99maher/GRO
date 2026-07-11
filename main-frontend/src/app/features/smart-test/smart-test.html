@@ -1,0 +1,78 @@
+<main class="min-h-screen w-full bg-bg px-4 py-10 md:px-16">
+  <div class="mx-auto max-w-[1280px]">
+    @if (showIntro()) {
+      <div class="min-h-screen bg-bg flex  justify-center px-4 sm:px-8">
+        <div
+          class="w-full px-6 sm:px-12 md:px-16 flex flex-col gap-6 sm:gap-6 items-center relative overflow-hidden"
+        >
+          <!-- 1. Header Section -->
+          <div class="w-full flex flex-row items-center gap-4 pb-6">
+            <!-- Gradient Line (Lime to Green) -->
+            <div class="h-1.5 w-12 rounded-full bg-gradient-to-r from-green to-lime"></div>
+            <!-- Heading -->
+            <h1 class="text-2xl sm:text-3xl font-bold text-text-primary tracking-tight">
+              Ready to Discover Your Skill Level?
+            </h1>
+          </div>
+
+          <!-- 2. Hero Center Illustration & Subtitle -->
+          <div class="flex flex-col items-center gap-8 max-w-[760px] text-center">
+            <!-- Logo / Illustration -->
+            <div class="relative sm:w-[260px] sm:h-[108.782px] flex items-center justify-center">
+              <img
+                [src]="imgTeal"
+                alt="GRO AI Logo"
+                class="w-full h-full object-contain hover:scale-105 transition-transform duration-500 ease-out"
+              />
+            </div>
+            <!-- Subtitle -->
+          </div>
+
+          <!-- Tips before you start -->
+          <app-assessment-tips class="w-full max-w-[510px]"></app-assessment-tips>
+
+          <!-- 4. Action Buttons -->
+          <div class="flex flex-col items-center gap-6 w-full max-w-[528px]">
+            <!-- Get Started Button -->
+            <button
+              (click)="onGetStarted()"
+              class="group w-full h-14 bg-green hover:bg-green-dark text-bg font-semibold text-lg rounded-xl flex items-center justify-center gap-3 transition-all duration-300 shadow-md hover:shadow-xl hover:shadow-green/20 active:scale-[0.98] cursor-pointer"
+            >
+              <span>Get Started</span>
+              <div
+                class="w-6 h-6 transform group-hover:translate-x-1 transition-transform duration-300 filter"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                >
+                  <path
+                    d="M8.91016 19.9201L15.4302 13.4001C16.2002 12.6301 16.2002 11.3701 15.4302 10.6001L8.91016 4.08008"
+                    stroke-bg
+                    stroke-width="1.5"
+                    stroke-miterlimit="10"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+            </button>
+
+            <!-- Maybe Later Link -->
+            <button
+              (click)="onMaybeLater()"
+              class="text-lg font-semibold text-green hover:text-green-dark underline decoration-2 underline-offset-4 transition-colors cursor-pointer active:scale-[0.98]"
+            >
+              Maybe Later
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+      <router-outlet />
+
+  </div>
+</main>

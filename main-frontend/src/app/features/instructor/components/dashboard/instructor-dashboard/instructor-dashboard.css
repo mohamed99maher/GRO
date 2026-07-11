@@ -1,0 +1,88 @@
+.instructor-dashboard {
+  --sidebar-width: 256px;
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  gap: 40px;
+  transition: grid-template-columns 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: grid-template-columns;
+}
+
+.instructor-dashboard--sidebar-collapsed {
+  --sidebar-width: 88px;
+}
+
+.instructor-dashboard__content {
+  display: grid;
+  min-width: 0;
+  grid-template-rows: 117px 64px 92px minmax(320px, 427px);
+  gap: 40px;
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.instructor-dashboard__stepper ::ng-deep nav {
+  width: 100%;
+  padding: 0;
+}
+
+.instructor-dashboard__stepper ::ng-deep ol {
+  position: relative;
+}
+
+.instructor-dashboard__stepper ::ng-deep span.rounded-full {
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  color: #ffffff;
+  font: 700 32px/1 Inter, sans-serif;
+}
+
+.instructor-dashboard__stepper ::ng-deep .bg-success {
+  background: #4caf50;
+}
+
+.instructor-dashboard__stepper ::ng-deep .bg-border {
+  background: #d1d1d1;
+}
+
+.instructor-dashboard__stepper ::ng-deep .h-0\.75 {
+  height: 3px;
+  background: #d1d1d1;
+}
+
+.instructor-dashboard__empty-state p {
+  text-transform: capitalize;
+}
+
+@media (max-width: 900px) {
+  .instructor-dashboard {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 16px;
+  }
+
+  .instructor-dashboard__content {
+    grid-template-rows: auto;
+    gap: 32px;
+  }
+
+  .instructor-dashboard__input-row {
+    grid-template-columns: 1fr;
+  }
+
+  .instructor-dashboard__input-row button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .instructor-dashboard__stepper ::ng-deep span.rounded-full {
+    width: 48px;
+    height: 48px;
+    font-size: 24px;
+  }
+
+  .instructor-dashboard__empty-state p {
+    font-size: 21px;
+  }
+}

@@ -1,0 +1,11 @@
+.active-link {
+  border-right-width: 2px;
+  border-color: #22c55e;
+  background-color: #f0fdf4;
+  color: #0bac47;
+}
+
+.active-link svg,
+.active-link svg path {
+  stroke: #0bac47;
+}

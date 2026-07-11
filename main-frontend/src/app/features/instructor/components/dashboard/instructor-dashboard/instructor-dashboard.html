@@ -1,0 +1,98 @@
+<main
+  class="instructor-dashboard font-inter bg-white min-h-[900px] pt-10 pb-10 pr-20 pl-12"
+  [class.instructor-dashboard--sidebar-collapsed]="sidebarCollapsed()"
+>
+  <app-instructor-sidebar
+    [collapsed]="sidebarCollapsed()"
+    [items]="navItems"
+    (collapseToggle)="toggleSidebar()"
+  />
+
+  <section class="instructor-dashboard__content">
+    <!-- Inline Welcome Header matching Figma -->
+    <div class="flex flex-col gap-2 items-start py-4">
+      <h1 class="m-0 text-[#071c0f] font-bold text-[32px] leading-normal">Course Content</h1>
+      <p class="m-0 text-[#737d8c] font-medium text-base">
+        Organize and structure your course syllabus.
+      </p>
+    </div>
+
+    <!-- Stepper progress indicator -->
+    <section
+      class="instructor-dashboard__stepper flex items-center"
+      aria-label="Course upload progress"
+    >
+      <app-verification-stepper [currentStep]="1" [totalSteps]="3" connectorMode="centered" />
+    </section>
+
+    <!-- Course Name Input and Add Button -->
+    <form
+      class="instructor-dashboard__input-row flex items-end gap-4 w-full justify-center"
+      [formGroup]="form"
+      (ngSubmit)="createDraftCourse()"
+      novalidate
+    >
+      <label class="instructor-dashboard__field flex-1 grid">
+        <span class="text-[#071c0f] font-semibold text-[18px] leading-[32px] capitalize">
+          Course Name
+          <span class="text-[#f44336]">*</span>
+        </span>
+
+        <input
+          type="text"
+          class="w-full h-[56px] border-2 rounded-[12px] bg-white px-[26px] font-medium text-[16px] outline-none placeholder:text-[#d1d1d1]"
+          [class.border-[#d1d1d1]]="form.controls.title.untouched"
+          [class.text-[#071c0f]]="form.controls.title.untouched || form.controls.title.valid"
+          [class.border-[#f44336]]="form.controls.title.invalid && form.controls.title.touched"
+          [class.text-[#f44336]]="form.controls.title.invalid && form.controls.title.touched"
+          [class.mb-[4px]]="form.controls.title.invalid && form.controls.title.touched"
+          [class.border-[#0bac47]]="form.controls.title.valid && form.controls.title.touched"
+          formControlName="title"
+          placeholder="E.X. LAUNCH50"
+        />
+
+        @if (form.controls.title.touched && form.controls.title.hasError('required')) {
+          <small class="text-[#f44336]"> Course title is required. </small>
+        }
+
+        @if (
+          form.controls.title.dirty &&
+          (form.controls.title.hasError('minlength') || form.controls.title.hasError('maxlength'))
+        ) {
+          <small class="text-[#f44336]"> Title must be between 3 and 100 characters. </small>
+        }
+
+        @if (error()) {
+          <small class="text-[#f44336]">
+            {{ error() }}
+          </small>
+        }
+      </label>
+
+      <button
+        type="submit"
+        [disabled]="loading() || form.invalid"
+        [class]="
+          'w-[134px] h-[56px] border-0 rounded-[12px] text-[#fcfef9] font-semibold text-[18px] leading-[32px] capitalize cursor-pointer transition-all ' +
+          (form.invalid ? 'bg-[#8abe9d] cursor-not-allowed' : 'bg-[#0bac47] hover:bg-green-dark')
+        "
+      >
+        @if (loading()) {
+          Adding...
+        } @else {
+          Add Section
+        }
+      </button>
+    </form>
+
+    <!-- Empty State -->
+    <section class="instructor-dashboard__empty-state grid place-items-center min-h-[427px] p-8">
+      <p
+        class="max-w-[850px] m-0 text-[#737d8c] text-center capitalize font-semibold text-[24px] leading-relaxed"
+      >
+        Enter your course name first, then click "Add Section" to start building your course
+        structure.
+      </p>
+    </section>
+  </section>
+</main>

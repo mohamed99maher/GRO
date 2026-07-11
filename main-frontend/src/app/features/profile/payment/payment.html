@@ -1,0 +1,208 @@
+<div class="flex w-full flex-col items-start gap-8">
+
+  <!-- Stats row -->
+  <div class="flex w-full items-start gap-4 rounded-xl bg-[#F8F9FA] p-4">
+    @for (stat of stats; track stat.label) {
+    <div class="flex flex-1 items-center justify-between overflow-hidden rounded-lg bg-white p-6">
+
+      <div class="flex items-center rounded-lg bg-[#0BAC47] p-2" [innerHTML]="stat.svg">
+      </div>
+
+      <div class="flex flex-col items-end justify-center gap-4 whitespace-nowrap capitalize">
+        <p class="text-sm font-medium leading-6 text-[#737D8C]">{{ stat.label }}</p>
+        <p class="text-2xl font-semibold text-[#071C0F]">{{ stat.value }}</p>
+      </div>
+
+    </div>
+    }
+  </div>
+
+
+  <div class="flex w-full items-start gap-8">
+
+    <!-- Add Payment Method -->
+    <form
+      [formGroup]="paymentForm"
+      (ngSubmit)="onSave()"
+      class="flex flex-1 flex-col items-start gap-8 rounded-xl bg-white p-6 shadow-[0px_4px_2px_rgba(0,0,0,0.15)]"
+    >
+      <p class="whitespace-nowrap text-2xl font-semibold capitalize text-[#071C0F]">
+        {{ editingCardId() ? 'Edit Payment Method' : 'Add Payment Method' }}
+      </p>
+
+      <div class="flex w-full flex-col items-start gap-6">
+        <!-- Card number -->
+        <div class="flex w-full flex-col items-start gap-4">
+          <label for="cardNumber" class="w-full text-lg font-semibold capitalize text-[#071C0F]">
+            Debit/Credit card number *
+          </label>
+          <div
+            class="flex h-14 w-full items-center justify-between rounded-xl border-2 px-6"
+            [class.border-[#D1D1D1]]="!(paymentForm.get('cardNumber')?.invalid && paymentForm.get('cardNumber')?.touched)"
+            [class.border-[#F44336]]="paymentForm.get('cardNumber')?.invalid && paymentForm.get('cardNumber')?.touched"
+          >
+            <input
+              id="cardNumber"
+              type="text"
+              inputmode="numeric"
+              formControlName="cardNumber"
+              (input)="onCardNumberInput($event)"
+              placeholder="0000 0000 0000 0000"
+              maxlength="19"
+              class="w-full flex-1 text-base font-medium text-[#071C0F] outline-none placeholder:text-[#D1D1D1]"
+            />
+            <svg class="size-6 shrink-0 text-[#737D8C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="5" width="20" height="14" rx="2" />
+              <path d="M2 10h20" stroke-linecap="round" />
+            </svg>
+          </div>
+          @if (paymentForm.get('cardNumber')?.invalid && paymentForm.get('cardNumber')?.touched) {
+            <p class="text-sm text-[#F44336]">Enter a valid 16-digit card number.</p>
+          }
+        </div>
+
+        <div class="flex w-full items-start gap-6">
+          <!-- Expiry -->
+          <div class="flex flex-1 flex-col items-start gap-4">
+            <label for="expiryDate" class="w-full text-lg font-semibold capitalize text-[#071C0F]">Expiry Date*</label>
+            <div
+              class="flex h-14 w-full items-center justify-center rounded-xl border-2 px-6"
+              [class.border-[#D1D1D1]]="!(paymentForm.get('expiryDate')?.invalid && paymentForm.get('expiryDate')?.touched)"
+              [class.border-[#F44336]]="paymentForm.get('expiryDate')?.invalid && paymentForm.get('expiryDate')?.touched"
+            >
+              <input
+                id="expiryDate"
+                type="text"
+                inputmode="numeric"
+                formControlName="expiryDate"
+                (input)="onExpiryInput($event)"
+                placeholder="MM / YY"
+                maxlength="5"
+                class="w-full flex-1 text-base font-medium text-[#071C0F] outline-none placeholder:text-[#D1D1D1]"
+              />
+            </div>
+            @if (paymentForm.get('expiryDate')?.touched && paymentForm.get('expiryDate')?.hasError('expiryFormat')) {
+              <p class="text-sm text-[#F44336]">Use MM/YY format.</p>
+            }
+            @if (paymentForm.get('expiryDate')?.touched && paymentForm.get('expiryDate')?.hasError('expiryPast')) {
+              <p class="text-sm text-[#F44336]">This card has expired.</p>
+            }
+          </div>
+
+          <!-- CVV -->
+          <div class="flex flex-1 flex-col items-start gap-4">
+            <label for="cvv" class="w-full text-lg font-semibold capitalize text-[#071C0F]">CVV*</label>
+            <div
+              class="flex h-14 w-full items-center justify-between rounded-xl border-2 px-6"
+              [class.border-[#D1D1D1]]="!(paymentForm.get('cvv')?.invalid && paymentForm.get('cvv')?.touched)"
+              [class.border-[#F44336]]="paymentForm.get('cvv')?.invalid && paymentForm.get('cvv')?.touched"
+            >
+              <input
+                id="cvv"
+                type="password"
+                inputmode="numeric"
+                formControlName="cvv"
+                (input)="onCvvInput($event)"
+                placeholder="•••"
+                maxlength="4"
+                class="w-full flex-1 text-base font-medium text-[#071C0F] outline-none placeholder:text-[#D1D1D1]"
+              />
+              <svg class="size-6 shrink-0 text-[#737D8C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="5" width="20" height="14" rx="2" />
+                <path d="M2 10h20" stroke-linecap="round" />
+              </svg>
+            </div>
+            @if (paymentForm.get('cvv')?.invalid && paymentForm.get('cvv')?.touched) {
+              <p class="text-sm text-[#F44336]">Enter a valid CVV.</p>
+            }
+          </div>
+        </div>
+
+        <!-- Cardholder name -->
+        <div class="flex w-full flex-col items-start gap-4">
+          <label for="cardholderName" class="w-full text-lg font-semibold capitalize text-[#071C0F]">Cardholder Name*</label>
+          <div
+            class="flex h-14 w-full items-center justify-center rounded-xl border-2 px-6"
+            [class.border-[#D1D1D1]]="!(paymentForm.get('cardholderName')?.invalid && paymentForm.get('cardholderName')?.touched)"
+            [class.border-[#F44336]]="paymentForm.get('cardholderName')?.invalid && paymentForm.get('cardholderName')?.touched"
+          >
+            <input
+              id="cardholderName"
+              type="text"
+              formControlName="cardholderName"
+              placeholder="As it appears on card"
+              class="w-full flex-1 text-base font-medium text-[#071C0F] outline-none placeholder:text-[#D1D1D1]"
+            />
+          </div>
+          @if (paymentForm.get('cardholderName')?.invalid && paymentForm.get('cardholderName')?.touched) {
+            <p class="text-sm text-[#F44336]">Cardholder name is required.</p>
+          }
+        </div>
+      </div>
+
+      <div class="flex w-full items-center justify-end">
+        <button
+          type="submit"
+          class="flex h-14 items-center justify-center gap-2 rounded-xl bg-[#0BAC47] px-6 py-2 text-lg font-semibold capitalize text-[#FCFEF9] transition-colors hover:bg-[#0A993F]"
+        >
+          Save
+        </button>
+      </div>
+    </form>
+
+    <!-- Saved Payment Method -->
+    <div class="flex w-[519px] shrink-0 flex-col items-start gap-6 self-stretch rounded-lg bg-white p-4 shadow-[0px_-4px_5px_rgba(0,0,0,0.1)]">
+      <p class="whitespace-nowrap text-2xl font-semibold capitalize text-[#071C0F]">Saved Payment Method</p>
+
+      <div class="flex w-full flex-col items-start gap-4">
+        <div class="flex max-h-[407px] w-full flex-col items-start gap-4 overflow-auto">
+          @for (card of savedCards(); track card.id) {
+            <div class="flex w-full items-center justify-between rounded-lg border-2 border-[#0BAC47] bg-[#F8F9FA] px-4 py-2">
+              <div class="flex items-center gap-6">
+                <svg class="h-4 w-[27px] shrink-0 text-[#1A1F71]" viewBox="0 0 48 16" fill="currentColor">
+                  <text x="0" y="13" font-family="Arial, sans-serif" font-style="italic" font-weight="bold" font-size="14">VISA</text>
+                </svg>
+                <div class="flex flex-col items-start justify-center gap-2 whitespace-nowrap text-center capitalize">
+                  <p class="text-base font-medium leading-[30px] text-[#071C0F]">**** **** **** {{ card.last4 }}</p>
+                  <div class="flex flex-col items-start justify-center gap-2 text-sm text-[#B7D2C0]">
+                    <p class="leading-6">{{ card.holder }}</p>
+                    <p class="leading-6">Expires {{ card.expiry }}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="flex shrink-0 items-center gap-4">
+                <button type="button" (click)="editCard(card)" aria-label="Edit card" class="text-[#737D8C] hover:text-[#0BAC47]">
+                  <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M4 20h4l10.5-10.5a2 2 0 000-2.8l-1.2-1.2a2 2 0 00-2.8 0L4 16v4z" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  (click)="removeCard(card.id)"
+                  aria-label="Remove card"
+                  class="text-[#737D8C] hover:text-[#F44336]"
+                  [class.invisible]="!card.deletable"
+                >
+                  <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M4 7h16M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2m-8 0l1 13a2 2 0 002 2h4a2 2 0 002-2l1-13" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+
+        <button
+          type="button"
+          (click)="editingCardId.set(null); paymentForm.reset()"
+          class="flex h-14 w-full items-center gap-1 rounded-lg border-2 border-dashed border-[#D1D1D1] bg-white px-4 py-2"
+        >
+          <svg class="size-6 shrink-0 text-[#737D8C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+          </svg>
+          <span class="whitespace-nowrap text-base font-medium capitalize text-[#737D8C]">Add New Card</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

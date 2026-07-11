@@ -1,0 +1,11 @@
+<app-user-list 
+  *ngIf="selectedUserForView() === null" 
+  (viewUser)="viewUserDetails($event)"
+></app-user-list>
+
+<app-user-details 
+  *ngIf="selectedUserForView() !== null" 
+  [user]="selectedUserForView()" 
+  [userDetail]="selectedUserDetail()"
+  (back)="closeUserDetails()"
+></app-user-details>

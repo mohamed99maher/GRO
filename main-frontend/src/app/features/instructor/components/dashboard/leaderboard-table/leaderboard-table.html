@@ -1,0 +1,97 @@
+<section
+  class="leaderboard  bg-white rounded-[8px] shadow-[0px_-4px_10px_2px_rgba(0,0,0,0.1)] p-4 flex flex-col gap-6 w-full overflow-hidden">
+
+  <!-- Search Bar -->
+  <div
+    class="flex items-center gap-2 h-12 w-full px-4 py-2 border border-[#b7d2c0] rounded-xl bg-white focus-within:border-green transition-all">
+    <span class="text-[#737d8c] flex items-center justify-center shrink-0">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M11.5 21C16.7467 21 21 16.7467 21 11.5C21 6.25329 16.7467 2 11.5 2C6.25329 2 2 6.25329 2 11.5C2 16.7467 6.25329 21 11.5 21Z"
+          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M22 22L20 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+          stroke-linejoin="round" />
+      </svg>
+    </span>
+    <input type="text" [value]="searchTerm()" (input)="searchTerm.set($any($event.target).value)"
+      placeholder="Search..."
+      class="w-full h-full bg-transparent border-0 outline-none text-[#071c0f] font-medium text-sm placeholder:text-[#d1d1d1]" />
+  </div>
+
+  <table class="w-full border-collapse">
+    <thead>
+      <tr class="bg-[#f8f9fa] h-14">
+        <!-- Rank Header -->
+        <th class="px-6 border-b border-[#edf0f2] text-left text-[#737d8c] font-semibold text-lg whitespace-nowrap">
+          <div class="flex items-center gap-1">
+            <span>Rank</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12.6663 5.66663L7.99967 10.3333L3.33301 5.66663" stroke="currentColor"
+                stroke-dasharray="0.5 0.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </th>
+        <!-- Course Title Header -->
+        <th class="px-6 border-b border-[#edf0f2] text-left text-[#737d8c] font-semibold text-lg whitespace-nowrap">
+          <div class="flex items-center gap-1">
+            <span>Course Name</span>
+          </div>
+        </th>
+        <!-- Students Header -->
+        <th class="px-6 border-b border-[#edf0f2] text-left text-[#737d8c] font-semibold text-lg whitespace-nowrap">
+          <div class="flex items-center gap-1">
+            <span>Students</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12.6663 5.66663L7.99967 10.3333L3.33301 5.66663" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </th>
+        <!-- Rating Header -->
+        <th class="px-6 border-b border-[#edf0f2] text-left text-[#737d8c] font-semibold text-lg whitespace-nowrap">
+          <div class="flex items-center gap-1">
+            <span>Rating</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12.6663 5.66663L7.99967 10.3333L3.33301 5.66663" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </th>
+        <!-- Earnings Header -->
+        <th class="px-6 border-b border-[#edf0f2] text-left text-[#737d8c] font-semibold text-lg whitespace-nowrap">
+          <div class="flex items-center gap-1">
+            <span>Earnings</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12.6663 5.66663L7.99967 10.3333L3.33301 5.66663" stroke="currentColor"
+                stroke-dasharray="0.5 0.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track row.rank) {
+      <tr class="hover:bg-gray-50 transition-colors h-[72px]">
+        <td class="px-6 border-b border-[#edf0f2] text-left whitespace-nowrap text-[#071c0f] font-semibold text-base">
+          <span class="grid place-items-center w-9 h-9 rounded-full bg-[#f0fdf4] text-green">{{ row.rank }}</span>
+        </td>
+        <td class="px-6 border-b border-[#edf0f2] text-left whitespace-nowrap text-[#071c0f] font-semibold text-base">{{
+          row.courseName }}</td>
+        <td class="px-6 border-b border-[#edf0f2] text-left whitespace-nowrap text-[#071c0f] font-semibold text-base">{{
+          row.students }}</td>
+        <td class="px-6 border-b border-[#edf0f2] text-left whitespace-nowrap text-[#071c0f] font-semibold text-base">{{
+          row.rating }} <span class="text-[#ffc107]" aria-hidden="true">★</span></td>
+        <td class="px-6 border-b border-[#edf0f2] text-left whitespace-nowrap text-green font-bold text-base">{{
+          row.earnings }}</td>
+      </tr>
+      } @empty {
+      <tr>
+        <td colspan="5"
+          class="px-8 py-16 text-center text-[#737d8c] font-semibold text-2xl leading-relaxed max-w-lg mx-auto">
+          Start your learning journey, and your progress and ranking in the Course Leaderboard will show up here.
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</section>

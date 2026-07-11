@@ -1,0 +1,110 @@
+<div class="flex items-start px-20 py-10">
+  <div class="flex flex-1 flex-col gap-10">
+
+    <!-- Title -->
+    <h1 class="text-[32px] font-bold text-[#071C0F]">Profile &amp; settings</h1>
+
+    <!-- Tabs -->
+    <div class="flex w-full items-start gap-6 border-b border-[#D1D1D1]">
+      <button
+        type="button"
+        (click)="setActiveTab('personal')"
+        class="flex items-center justify-center px-6 pb-4 text-lg font-semibold capitalize transition-colors"
+        [class.text-[#0BAC47]]="activeTab() === 'personal'"
+        [class.border-b]="activeTab() === 'personal'"
+        [class.border-[#0BAC47]]="activeTab() === 'personal'"
+        [class.text-[#737D8C]]="activeTab() !== 'personal'"
+        routerLink="/profile"
+      >
+        Personal Information
+      </button>
+      <button
+        type="button"
+        (click)="setActiveTab('notifications')"
+        class="flex items-center justify-center px-6 pb-4 text-lg font-semibold capitalize transition-colors"
+        [class.text-[#0BAC47]]="activeTab() === 'notifications'"
+        [class.border-b]="activeTab() === 'notifications'"
+        [class.border-[#0BAC47]]="activeTab() === 'notifications'"
+        [class.text-[#737D8C]]="activeTab() !== 'notifications'"
+        routerLink="/profile/notifications"
+      >
+        Notifications
+      </button>
+      <button
+        type="button"
+        (click)="setActiveTab('payment')"
+        class="flex items-center justify-center px-6 pb-4 text-lg font-semibold capitalize transition-colors"
+        [class.text-[#0BAC47]]="activeTab() === 'payment'"
+        [class.border-b]="activeTab() === 'payment'"
+        [class.border-[#0BAC47]]="activeTab() === 'payment'"
+        [class.text-[#737D8C]]="activeTab() !== 'payment'"
+        routerLink="/profile/payment"
+      >
+        Payment
+      </button>
+      <button
+        type="button"
+        (click)="setActiveTab('plans')"
+        class="flex items-center justify-center px-6 pb-4 text-lg font-semibold capitalize transition-colors"
+        [class.text-[#0BAC47]]="activeTab() === 'plans'"
+        [class.border-b]="activeTab() === 'plans'"
+        [class.border-[#0BAC47]]="activeTab() === 'plans'"
+        [class.text-[#737D8C]]="activeTab() !== 'plans'"
+        routerLink="/profile/plans"
+      >
+        Plans
+      </button>
+    </div>
+
+    <!-- User info bar -->
+    <div class="flex w-full items-center justify-between bg-white px-6">
+      <div class="flex items-center gap-6">
+        <div class="relative size-12 shrink-0 overflow-hidden rounded-full border border-[#98D631]">
+          @if (avatarPreview()) {
+            <img [src]="avatarPreview()" alt="Avatar" class="size-full object-cover" />
+          } @else {
+            <div class="flex size-full items-center justify-center text-2xl font-semibold capitalize text-[#98D631]">
+              {{ initials() }}
+            </div>
+          }
+        </div>
+        <div class="flex flex-col items-start gap-2">
+          <p class="w-full text-lg font-medium capitalize text-[#071C0F]">{{ firstName() }} {{ lastName() }}</p>
+          <div class="flex flex-col items-start gap-2 text-sm">
+            <a href="mailto:{{ userEmail() }}" class="text-[#737D8C] underline decoration-from-font">
+              {{ userEmail() }}
+            </a>
+            <a href="#" class="text-[#071C0F] underline decoration-from-font">Change Password</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-center justify-center gap-2 rounded-lg bg-[#FCFEF9] px-6 py-4">
+        <div class="flex items-center gap-2">
+          <svg class="size-8 shrink-0 text-[#0BAC47]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 8h.01M11 12h1v4h1" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <a href="#" class="text-lg font-semibold capitalize text-[#0BAC47] underline decoration-from-font">
+            Complete Your Profile
+          </a>
+        </div>
+        <p class="flex w-full items-center gap-1 whitespace-nowrap text-sm font-medium capitalize leading-6">
+          <span class="text-[#737D8C]">Profile Completed:</span>
+          <span class="text-[#0BAC47]">{{ completionStats().percentage }}% ({{ completionStats().filled }}/{{ completionStats().total }})</span>
+        </p>
+      </div>
+    </div>
+@if (activeTab() === 'personal') {
+  @if (userRole() === 'student') {
+    <app-student-info />
+  } @else {
+    <app-info />
+  }
+} @else {
+  <router-outlet />
+}
+
+
+  </div>
+</div>

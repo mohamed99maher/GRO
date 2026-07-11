@@ -1,0 +1,30 @@
+.welcome-card {
+  border-radius: 0;
+  /* background:
+    radial-gradient(ellipse at 18px 12px, transparent 0 10px, #b8ec52 10.5px 11.5px, transparent 12px) 0 0 / 62px 42px,
+    radial-gradient(ellipse at 52px 30px, transparent 0 12px, #b8ec52 12.5px 13.5px, transparent 14px) 0 0 / 72px 52px,
+    #ffffff; */
+  background-image: url('/assets/images/instructor-dashboard-bg.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.welcome-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(255 255 255 / 78%);
+  pointer-events: none;
+}
+
+@media (max-width: 700px) {
+  .welcome-card {
+    min-height: 112px;
+    padding: 18px 0;
+  }
+
+  .welcome-card h1 {
+    font-size: 28px;
+  }
+}

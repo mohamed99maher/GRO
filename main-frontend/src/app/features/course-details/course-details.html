@@ -1,0 +1,548 @@
+<div class="min-h-[calc(100vh-6rem)] bg-bg text-text-primary font-sans p-6 md:px-20 md:py-10">
+  <div class="grid grid-cols-12 gap-6">
+    <!-- Left column - 8 cols -->
+    <div class="col-span-8 space-y-6">
+      <app-course-video
+        [lectureId]="selectedLectureId()"
+        [courseId]="course().id"
+        (lessonCompleted)="onLessonCompleted()"
+      />
+
+      <div class="rounded-xl mt-6 bg-[#FCFEF9] overflow-hidden">
+        <div class="">
+          <div class="flex">
+            <button
+              (click)="selectTab('overview')"
+              class="px-4 py-3 grow text-lg font-semibold transition-colors border-b-2 -mb-[1px]"
+              [class.text-[#0BAC47]]="selectedTab() === 'overview'"
+              [class.border-[#0BAC47]]="selectedTab() === 'overview'"
+              [class.bg-[#F0FDF4]]="selectedTab() === 'overview'"
+              [class.text-[#071C0F]]="selectedTab() !== 'overview'"
+              [class.border-transparent]="selectedTab() !== 'overview'"
+            >
+              Overview
+            </button>
+            @if (course().hasAccess) {
+              <button
+                (click)="selectTab('ai')"
+                class="px-4 py-3 grow text-lg font-semibold transition-colors border-b-2 -mb-[1px]"
+                [class.text-[#0BAC47]]="selectedTab() === 'ai'"
+                [class.border-[#0BAC47]]="selectedTab() === 'ai'"
+                [class.bg-[#F0FDF4]]="selectedTab() === 'ai'"
+                [class.text-[#071C0F]]="selectedTab() !== 'ai'"
+                [class.border-transparent]="selectedTab() !== 'ai'"
+              >
+                AI Assistant
+              </button>
+            }
+            <button
+              (click)="selectTab('rating')"
+              class="px-4 py-3 grow text-lg font-semibold transition-colors border-b-2 -mb-[1px]"
+              [class.text-[#0BAC47]]="selectedTab() === 'rating'"
+              [class.border-[#0BAC47]]="selectedTab() === 'rating'"
+              [class.bg-[#F0FDF4]]="selectedTab() === 'rating'"
+              [class.text-[#071C0F]]="selectedTab() !== 'rating'"
+              [class.border-transparent]="selectedTab() !== 'rating'"
+            >
+              Course Rating
+            </button>
+          </div>
+        </div>
+        <div class="">
+          @if (selectedTab() === 'overview') {
+            <app-course-overview [course]="course()" />
+          } @else if (selectedTab() === 'ai') {
+            <app-course-ai [courseId]="course().id" [lectureId]="selectedLectureId()" />
+          } @else {
+            <app-course-rating
+              [courseId]="course().id"
+              [averageRating]="course().averageRating"
+              [ratingCount]="course().ratingCount"
+            />
+          }
+        </div>
+      </div>
+      <app-course-related
+        [categoryId]="course().categoryId || 3"
+        [currentCourseId]="course().id"
+        [categoryName]="course().categoryName"
+      />
+    </div>
+    <!-- Right column - 4 cols -->
+    <div class="col-span-4 sticky top-28 self-start">
+      @if (course().hasAccess) {
+        <div
+          class="rounded-xl border border-[#D1D1D3] bg-[#FCFEF9] max-h-[calc(100vh-8rem)] flex flex-col overflow-hidden"
+        >
+          <!-- Header -->
+          <div class="flex items-center justify-between px-4 pt-4 pb-3">
+            <div class="flex items-center gap-3">
+              <h1 class="text-2xl font-semibold text-[#071C0F]">Course content</h1>
+            </div>
+            @if (courseProgress(); as progress) {
+              <div
+                class="relative w-10 h-10 shrink-0"
+                title="{{ progress.currentPercentage }}% complete"
+              >
+                <svg class="w-10 h-10 -rotate-90" viewBox="0 0 36 36">
+                  <circle cx="18" cy="18" r="16" fill="none" stroke="#D1D1D3" stroke-width="3" />
+                  <circle
+                    cx="18"
+                    cy="18"
+                    r="16"
+                    fill="none"
+                    stroke="#0BAC47"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-dasharray="100.53"
+                    [attr.stroke-dashoffset]="100.53 - (100.53 * progress.currentPercentage) / 100"
+                  />
+                </svg>
+                <span
+                  class="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-[#0BAC47]"
+                >
+                  {{ formatProgress(progress.currentPercentage) }}%
+                </span>
+              </div>
+            }
+          </div>
+
+          <!-- Scrollable Modules List -->
+          <div class="flex-1 overflow-y-auto px-4 pb-4 space-y-3">
+            @for (module of course().modules; track module.id) {
+              <!-- Module Divider -->
+              <div
+                class="flex items-center justify-between cursor-pointer select-none"
+                (click)="toggleModule(module.id)"
+              >
+                <div class="flex items-center gap-2">
+                  <span class="text-lg font-semibold text-[#737D8C]">{{ module.title }}</span>
+                </div>
+                <svg
+                  class="w-6 h-6 text-[#737D8C] transition-transform duration-300"
+                  [class.rotate-180]="expandedModules().has(module.id)"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M19.92 8.9502L13.4 15.4702C12.63 16.2402 11.37 16.2402 10.6 15.4702L4.07999 8.9502"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-miterlimit="10"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+
+              <!-- Collapsible Lecture List -->
+              <div
+                class="overflow-hidden transition-all duration-300 ease-in-out space-y-2"
+                [style.max-height]="expandedModules().has(module.id) ? '1000px' : '0'"
+              >
+                @for (lecture of module.lectures; track lecture.id) {
+                  @let isActive = selectedLectureId() === lecture.id;
+                  @let isDisabled = lecture.isLocked;
+                  @let isWatched = watchedLectures().get(lecture.id);
+                  <button
+                    class="w-full flex items-center gap-3 p-3 rounded-xl text-left transition-colors"
+                    [class.border]="isActive || isDisabled || isWatched"
+                    [class.border-[#0BAC47]]="(isActive || isWatched) && !isDisabled"
+                    [class.border-[#D1D1D3]]="isDisabled"
+                    [class.bg-[#F8F9FA]]="isActive || isDisabled || isWatched"
+                    [class.bg-[#FCFEF9]]="!isActive && !isDisabled && !isWatched"
+                    [class.cursor-not-allowed]="isDisabled"
+                    [class.opacity-50]="isDisabled"
+                    (click)="!isDisabled && onLectureSelect(lecture.id)"
+                  >
+                    <div
+                      class="w-6 h-6 rounded-full flex items-center justify-center shrink-0"
+                      [class.bg-[#0BAC47]]="(isActive || isWatched) && !isDisabled"
+                      [class.bg-[#737D8C]]="isDisabled"
+                      [class.bg-[#F8F9FA]]="!isActive && !isDisabled && !isWatched"
+                    >
+                      @if (isDisabled) {
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="12"
+                          height="12"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="white"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg>
+                      } @else if (isWatched) {
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="12"
+                          height="12"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="white"
+                          stroke-width="2.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                      } @else if (isActive) {
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="12"
+                          height="12"
+                          viewBox="0 0 24 24"
+                          fill="white"
+                        >
+                          <polygon points="8 5 19 12 8 19 8 5" />
+                        </svg>
+                      } @else {
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                        >
+                          <circle cx="12" cy="12" r="10" stroke="#0BAC47" stroke-width="1.5" />
+                          <path d="M10 8l6 4-6 4V8z" fill="#0BAC47" />
+                        </svg>
+                      }
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <p
+                        class="text-base truncate font-medium"
+                        [class.text-[#0BAC47]]="(isActive || isWatched) && !isDisabled"
+                        [class.text-[#737D8C]]="isDisabled"
+                        [class.text-[#071C0F]]="!isActive && !isDisabled && !isWatched"
+                      >
+                        {{ lecture.title }}
+                      </p>
+                      <p class="text-sm font-medium mt-0.5 text-[#D1D1D1]">
+                        @if (isWatched) {
+                          Completed
+                        } @else {
+                          {{
+                            lecture.isFreePreview
+                              ? 'Free preview'
+                              : formatDuration(lecture.durationInMinutes)
+                          }}
+                        }
+                      </p>
+                    </div>
+                  </button>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      } @else {
+        <div
+          class="rounded-xl border border-[#D1D1D3] bg-[#FCFEF9] max-h-[calc(100vh-8rem)] flex flex-col overflow-hidden"
+        >
+          <!-- Header -->
+          <div class="flex items-center justify-between px-4 pt-4 pb-3">
+            <div class="flex items-center gap-3">
+              <h1 class="text-2xl font-semibold text-[#071C0F]">Course content</h1>
+            </div>
+          </div>
+
+          <!-- Scrollable Modules List -->
+          <div class="flex-1 overflow-y-auto px-4 space-y-3">
+            @for (module of course().modules; track module.id) {
+              <div
+                class="flex items-center justify-between cursor-pointer select-none"
+                (click)="toggleModule(module.id)"
+              >
+                <div class="flex items-center gap-2">
+                  <span class="text-lg font-semibold text-[#737D8C]">{{ module.title }}</span>
+                </div>
+                <svg
+                  class="w-6 h-6 text-[#737D8C] transition-transform duration-300"
+                  [class.rotate-180]="expandedModules().has(module.id)"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M19.92 8.9502L13.4 15.4702C12.63 16.2402 11.37 16.2402 10.6 15.4702L4.07999 8.9502"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-miterlimit="10"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+
+              <div
+                class="overflow-hidden transition-all duration-300 ease-in-out space-y-2"
+                [style.max-height]="expandedModules().has(module.id) ? '1000px' : '0'"
+              >
+                @for (lecture of module.lectures; track lecture.id) {
+                  @let isActive = selectedLectureId() === lecture.id;
+                  @let isDisabled = lecture.isLocked;
+                  <button
+                    class="w-full flex items-center gap-3 p-3 rounded-xl text-left transition-colors"
+                    [class.border]="isActive || isDisabled"
+                    [class.border-[#0BAC47]]="isActive && !isDisabled"
+                    [class.border-[#D1D1D3]]="isDisabled"
+                    [class.bg-[#F8F9FA]]="isActive || isDisabled"
+                    [class.bg-[#FCFEF9]]="!isActive && !isDisabled"
+                    [class.cursor-not-allowed]="isDisabled"
+                    [class.opacity-50]="isDisabled"
+                    (click)="!isDisabled && onLectureSelect(lecture.id)"
+                  >
+                    <div
+                      class="w-6 h-6 rounded-full flex items-center justify-center shrink-0"
+                      [class.bg-[#0BAC47]]="isActive && !isDisabled"
+                      [class.bg-[#737D8C]]="isDisabled"
+                      [class.bg-[#F8F9FA]]="!isActive && !isDisabled"
+                    >
+                      @if (isDisabled) {
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="12"
+                          height="12"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="white"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg>
+                      } @else if (isActive) {
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="12"
+                          height="12"
+                          viewBox="0 0 24 24"
+                          fill="white"
+                        >
+                          <polygon points="8 5 19 12 8 19 8 5" />
+                        </svg>
+                      } @else {
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                        >
+                          <circle cx="12" cy="12" r="10" stroke="#0BAC47" stroke-width="1.5" />
+                          <path d="M10 8l6 4-6 4V8z" fill="#0BAC47" />
+                        </svg>
+                      }
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <p
+                        class="text-base truncate font-medium"
+                        [class.text-[#0BAC47]]="isActive && !isDisabled"
+                        [class.text-[#737D8C]]="isDisabled"
+                        [class.text-[#071C0F]]="!isActive && !isDisabled"
+                      >
+                        {{ lecture.title }}
+                      </p>
+                      <p class="text-sm font-medium mt-0.5 text-[#D1D1D1]">
+                        {{
+                          lecture.isFreePreview
+                            ? 'Free preview'
+                            : formatDuration(lecture.durationInMinutes)
+                        }}
+                      </p>
+                    </div>
+                  </button>
+                }
+              </div>
+            }
+          </div>
+
+          <!-- Fixed Bottom Section -->
+          <div class="border-t border-[#D1D1D3] px-4 py-4 space-y-3">
+            <!-- Price -->
+            <div class="flex items-center gap-4">
+              <span class="text-3xl font-bold text-[#071C0F]">{{ course().price }} L.E</span>
+              @if (course().originalPrice) {
+                <span class="text-lg text-[#737D8C] line-through"
+                  >{{ course().originalPrice }} L.E</span
+                >
+              }
+            </div>
+
+            <!-- Rating + Views row -->
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="flex items-center gap-0.5">
+                  @for (pct of starPercentages(); track $index) {
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      class="w-[18px] h-[18px]"
+                    >
+                      <defs>
+                        <clipPath [attr.id]="'star-clip-' + $index">
+                          <rect x="0" y="0" [attr.width]="pct + '%'" height="100%" />
+                        </clipPath>
+                      </defs>
+                      <path
+                        fill="#D1D1D3"
+                        fill-rule="evenodd"
+                        d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"
+                        clip-rule="evenodd"
+                      />
+                      <path
+                        fill="#FFC314"
+                        fill-rule="evenodd"
+                        [attr.clip-path]="'url(#star-clip-' + $index + ')'"
+                        d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                  }
+                </div>
+                <span class="text-sm font-medium text-[#737D8C]"
+                  >{{ course().averageRating }} ({{ course().ratingCount }})</span
+                >
+              </div>
+              <div class="flex items-center gap-1.5">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#737D8C"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <span class="text-sm font-medium text-[#737D8C]">{{
+                  formatViewCount(course().viewCount)
+                }}</span>
+              </div>
+            </div>
+
+            <!-- Notice -->
+            <div class="flex items-start gap-2 p-3 rounded-lg bg-[#F0FDF4]">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#0BAC47"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="shrink-0 mt-0.5"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 16v-4" />
+                <path d="M12 8h.01" />
+              </svg>
+              <p class="text-sm text-[#071C0F]">
+                AI Assistant and Ratings are available to enrolled learners only.
+              </p>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex flex-col gap-3">
+              <div class="flex gap-1">
+                <button
+                  class="w-full grow flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#0BAC47] text-white font-semibold text-base transition-opacity hover:opacity-90"
+                  (click)="onAddToCart()"
+                >
+                  Add to Cart
+                </button>
+                <button
+                  class="flex items-center justify-center w-12 h-12 rounded-full transition-colors"
+                  [class.bg-[#F0FDF4]]="isSaved()"
+                  [class.bg-[#FCFEF9]]="!isSaved()"
+                  [class.text-[#737D8C]]="!isSaved()"
+                  [class.hover:bg-[#F8F9FA]]="!isSaved()"
+                  (click)="onToggleSave()"
+                  [title]="isSaved() ? 'Remove from saved' : 'Save for later'"
+                >
+                  @if (isSaved()) {
+                    <svg
+                      width="56"
+                      height="56"
+                      viewBox="0 0 56 56"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <rect x="0.5" y="0.5" width="55" height="55" rx="27.5" fill="#FCFEF9" />
+                      <rect x="0.5" y="0.5" width="55" height="55" rx="27.5" stroke="#0BAC47" />
+                      <path
+                        d="M32.8203 18H23.1803C21.0503 18 19.3203 19.74 19.3203 21.86V35.95C19.3203 37.75 20.6103 38.51 22.1903 37.64L27.0703 34.93C27.5903 34.64 28.4303 34.64 28.9403 34.93L33.8203 37.64C35.4003 38.52 36.6903 37.76 36.6903 35.95V21.86C36.6803 19.74 34.9503 18 32.8203 18Z"
+                        fill="#0BAC47"
+                      />
+                      <path
+                        d="M25.5898 27L27.0898 28.5L31.0898 24.5"
+                        stroke="#FCFEF9"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  } @else {
+                    <svg
+                      width="56"
+                      height="56"
+                      viewBox="0 0 56 56"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <rect x="0.5" y="0.5" width="55" height="55" rx="27.5" fill="#FCFEF9" />
+                      <rect x="0.5" y="0.5" width="55" height="55" rx="27.5" stroke="#0BAC47" />
+                      <path
+                        d="M30.5 26.65H25.5"
+                        stroke="#0BAC47"
+                        stroke-width="1.5"
+                        stroke-miterlimit="10"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M28 24.21V29.21"
+                        stroke="#0BAC47"
+                        stroke-width="1.5"
+                        stroke-miterlimit="10"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M32.8203 18H23.1803C21.0503 18 19.3203 19.74 19.3203 21.86V35.95C19.3203 37.75 20.6103 38.51 22.1903 37.64L27.0703 34.93C27.5903 34.64 28.4303 34.64 28.9403 34.93L33.8203 37.64C35.4003 38.52 36.6903 37.76 36.6903 35.95V21.86C36.6803 19.74 34.9503 18 32.8203 18Z"
+                        stroke="#0BAC47"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  }
+                </button>
+              </div>
+              <button
+                class="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl border-2 border-[#0BAC47] text-[#0BAC47] font-semibold text-base transition-colors hover:bg-[#F0FDF4]"
+                (click)="onBuyNow()"
+              >
+                Buy Now
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

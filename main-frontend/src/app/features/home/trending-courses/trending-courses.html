@@ -1,0 +1,42 @@
+<div class="py-16">
+  <div class="flex items-center justify-between mb-6">
+    <div class="flex items-center gap-3">
+      <div class="w-12 h-[4px] rounded-full bg-gradient-to-r from-green-500 to-lime"></div>
+      <h2 class="text-dark text-[32px] font-bold leading-tight m-0">Trending Courses</h2>
+    </div>
+    <a
+      routerLink="/my-learning"
+      class="flex items-center gap-1.5 text-green text-lg font-semibold no-underline hover:opacity-80 transition-opacity"
+    >
+      Explore All
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="2"
+        stroke="currentColor"
+        class="w-6 h-6"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+        />
+      </svg>
+    </a>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    @for (course of courses(); track course.title) {
+      <app-course-card
+        [id]="course.id"
+        [imageSrc]="course.imageSrc"
+        [title]="course.title"
+        [instructor]="course.instructor"
+        [rating]="course.rating"
+        [originalPrice]="course.originalPrice"
+        [discountedPrice]="course.discountedPrice"
+      />
+    }
+  </div>
+</div>

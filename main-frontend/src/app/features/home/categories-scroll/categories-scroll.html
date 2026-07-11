@@ -1,0 +1,45 @@
+<section class="pt-5 md:pt-10">
+  <div class="flex items-center justify-between mb-12 md:mb-14">
+    <div class="flex items-center gap-3">
+      <div class="w-12 h-1 rounded-full bg-gradient-to-r from-green-500 to-lime"></div>
+      <h2 class="text-dark text-[32px] font-bold leading-tight">Browse by Category</h2>
+    </div>
+    <a
+      routerLink="/search"
+      class="flex items-center gap-1.5 text-green text-lg font-semibold no-underline hover:opacity-80 transition-opacity"
+    >
+      Explore All
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="2"
+        stroke="currentColor"
+        class="w-6 h-6"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+        />
+      </svg>
+    </a>
+  </div>
+</section>
+<div class="overflow-x-auto no-scrollbar pt-4 pb-9 md:pb-14">
+  <div class="flex gap-4 md:gap-12">
+    @for (cat of categories(); track cat.name) {
+      <div
+        class="shrink-0 w-[280px] h-[280px] md:w-[302px] md:h-[302px] rounded-2xl bg-cover bg-center flex items-center justify-center cursor-pointer hover:opacity-90 transition-opacity"
+        [style.backgroundImage]="'url(/BG.png)'"
+        [style.transform]="'rotate(' + cat.rotation + 'deg)'"
+      >
+        <span
+          class="text-white font-bold text-3xl md:text-4xl leading-tight text-center px-6 select-none"
+        >
+          {{ cat.name }}
+        </span>
+      </div>
+    }
+  </div>
+</div>

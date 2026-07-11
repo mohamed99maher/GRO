@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="SmartAdaptiveLearningPlatform.API/SmartAdaptiveLearningPlatform.API.csproj" />
+  <Project Path="SmartAdaptiveLearningPlatform.BLL/SmartAdaptiveLearningPlatform.BLL.csproj" />
+  <Project Path="SmartAdaptiveLearningPlatform.Common/SmartAdaptiveLearningPlatform.Common.csproj" />
+  <Project Path="SmartAdaptiveLearningPlatform.DAL/SmartAdaptiveLearningPlatform.DAL.csproj" />
+</Solution>

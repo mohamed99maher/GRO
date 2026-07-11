@@ -1,0 +1,31 @@
+<section
+  class="font-semibold leading-8 tracking-normal capitalize rounded-lg bg-elevated px-6 pt-4 pb-6"
+>
+  <h2 class="font-semibold leading-8 tracking-normal capitalize mb-6 text-lg text-dark">
+    Verification Requires {{ steps().length }} Steps:
+  </h2>
+
+  <ul class="w-full p-6 rounded-lg bg-surface flex flex-col gap-6">
+    @for (step of steps(); track $index; let i = $index) {
+      <li class="flex items-start gap-4">
+        <span
+          class="size-6 inline-flex justify-center items-center font-medium text-text-secondary bg-success-bg rounded-full self-center p-0.5 text-sm leading-6"
+          >{{ i + 1 }}</span
+        >
+
+        <div class="flex-1">
+          <h3 class="font-medium text-base leading-7 text-dark tracking-normal capitalize">
+            {{ step.title }}
+          </h3>
+          <p
+            class="mt-0.5 text-text-secondary font-medium text-sm leading-6 tracking-normal capitalize"
+          >
+            {{ step.description }}
+          </p>
+        </div>
+
+        <app-verification-icon [type]="step.icon"></app-verification-icon>
+      </li>
+    }
+  </ul>
+</section>

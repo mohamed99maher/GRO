@@ -1,0 +1,63 @@
+<main class="my-courses font-inter bg-white min-h-[900px] pt-10 pb-10 pr-20 pl-12" [class.my-courses--sidebar-collapsed]="sidebarCollapsed()">
+  <app-instructor-sidebar [collapsed]="sidebarCollapsed()" [items]="navItems" (collapseToggle)="toggleSidebar()" />
+
+  <section class="my-courses__content flex flex-col gap-8">
+    
+    <!-- Header Container matching Figma 924:32598 -->
+    <div class="flex items-center justify-between w-full p-6 relative rounded-[12px] bg-cover bg-center overflow-hidden" [style.background-image]="'url(/Bg.svg)'">
+      <div class="flex flex-col gap-2 items-start relative z-10">
+        <h1 class="m-0 text-[#071c0f] font-bold text-[32px] leading-normal">
+          My Courses
+        </h1>
+        <p class="m-0 text-[#737d8c] font-medium text-base">
+          {{ counts().published }} published · {{ counts().draft }} drafts
+        </p>
+      </div>
+
+      <!-- Add Course Button -->
+      <button
+        type="button"
+        routerLink="/instructor/dashboard"
+        class="bg-[#0bac47] border-2 border-[#0bac47] cursor-pointer flex gap-2 h-[56px] items-center justify-center px-6 py-2 rounded-xl text-[#fcfef9] font-semibold text-lg hover:bg-green-dark active:scale-95 transition-all shadow-md relative z-10"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0 text-[#fcfef9]">
+          <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Add Course
+      </button>
+    </div>
+
+    <!-- Tabs -->
+    <nav class="flex border-b border-[#d1d1d1] gap-8 items-center w-full" aria-label="Course status">
+      @for (tab of tabs(); track tab.status) {
+        <button
+          type="button"
+          [class]="'cursor-pointer pb-4 pt-2 px-6 text-lg font-semibold transition-all border-b-2 ' + (activeStatus() === tab.status ? 'bg-[#f0fdf4] border-[#0bac47] text-[#0bac47]' : 'border-transparent text-[#737d8c] hover:text-[#0bac47]')"
+          (click)="selectStatus(tab.status)"
+        >
+          {{ tab.label }}
+        </button>
+      }
+    </nav>
+
+    <!-- Grid -->
+    @if (visibleCourses().length > 0) {
+      <section class="grid grid-cols-1 xl:grid-cols-2 gap-6 w-full" aria-label="Courses">
+        @for (course of visibleCourses(); track course.id) {
+          <app-instructor-course-card
+            [course]="course"
+            (cancelReview)="cancelReview($event)"
+            (restoreCourse)="restoreCourse($event)"
+            (editCourse)="editCourse($event)"
+            (continueEditing)="continueEditing($event)"
+          />
+        }
+      </section>
+    } @else {
+      <section class="flex flex-col items-center justify-center py-20 text-center text-slate">
+        <h2 class="text-2xl font-bold text-black mb-2">No courses found</h2>
+        <p class="text-base font-medium">Your courses for this status will appear here.</p>
+      </section>
+    }
+  </section>
+</main>

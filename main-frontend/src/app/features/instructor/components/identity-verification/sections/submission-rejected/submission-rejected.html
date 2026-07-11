@@ -1,0 +1,73 @@
+<main class="min-h-screen bg-surface px-4 py-10 sm:px-6 lg:px-20 font-inter">
+  <div class="mx-auto w-full">
+    <!-- Header -->
+    <header class="mb-12">
+      <div class="flex items-center gap-4">
+        <span class="w-12 h-1 rounded-[3px] main-linear shrink-0" aria-hidden="true"></span>
+        <h1
+          class="tracking-normal font-inter leading-none font-bold text-text-primary text-balance text-xl sm:text-2xl lg:text-3xl"
+        >
+          Submission Rejected
+        </h1>
+      </div>
+      <p
+        class="capitalize h-8 mt-4 pl-16 text-base sm:text-lg leading-7 sm:leading-8 font-semibold text-text-secondary sm:pl-16 min-h-14 sm:min-h-8"
+      >
+        Some of the submitted details are invalid or unclear. Please check your profile and try
+        again with correct information.
+      </p>
+    </header>
+
+    <section class="mb-12 flex justify-center">
+      <img
+        src="/assets/images/submission-rejected.png"
+        alt="Submission rejected illustration"
+        class="h-auto w-full max-w-4xl"
+      />
+    </section>
+
+    <div class="mt-6 flex flex-col items-center justify-center gap-1.5 sm:flex-row">
+      <button
+        type="button"
+        (click)="onContactSupport()"
+        class="group relative overflow-hidden inline-flex h-14 w-full sm:w-52.75 items-center justify-center px-6 py-2 gap-2 rounded-xl border-2 border-green bg-card font-semibold leading-8 capitalize text-green duration-300 ease-in-out lg:hover:w-[385.5px] hover:border-0 hover:bg-linear-to-br hover:from-gradient-green-start hover:to-gradient-green-end hover:text-dark hover:rounded-none cursor-pointer text-sm md:text-base lg:text-lg transition-all active:scale-[0.985] active:translate-y-px"
+      >
+        <svg
+          class="w-0 opacity-0 transition-all duration-300 group-hover:w-5 group-hover:opacity-100"
+          width="28"
+          height="28"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M14.4302 5.92969L20.5002 11.9997L14.4302 18.0697"
+            stroke="#071C0F"
+            stroke-width="2"
+            stroke-miterlimit="10"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M3.5 12H20.33"
+            stroke="#071C0F"
+            stroke-width="2"
+            stroke-miterlimit="10"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+
+        Contact Support
+      </button>
+
+      <button
+        type="button"
+        (click)="onBackToHome()"
+        class="inline-flex items-center justify-center w-full sm:w-52.75 h-14 px-6 py-2 gap-2 rounded-xl bg-green text-card font-semibold text-lg leading-8 capitalize text-center duration-300 ease-in-out hover:bg-green-dark cursor-pointer transition-all active:scale-[0.985] active:translate-y-px"
+      >
+        Back To Home
+      </button>
+    </div>
+  </div>
+</main>

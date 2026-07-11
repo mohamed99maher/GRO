@@ -1,0 +1,131 @@
+<form [formGroup]="plansForm" (ngSubmit)="onSave()" class="flex w-full flex-col items-start gap-6">
+
+  <!-- Monthly / Yearly toggle -->
+  <div class="flex w-full items-center gap-4 rounded-xl bg-[#F8F9FA] p-1.5">
+    <button
+      type="button"
+      (click)="setBillingCycle('monthly')"
+      class="flex h-14 flex-1 items-center justify-center gap-2 rounded-xl px-6 py-2 text-lg font-semibold capitalize transition-colors"
+      [class.bg-[#0BAC47]]="!isYearly()"
+      [class.text-[#FCFEF9]]="!isYearly()"
+      [class.text-[#0BAC47]]="isYearly()"
+    >
+      Monthly
+    </button>
+    <button
+      type="button"
+      (click)="setBillingCycle('yearly')"
+      class="flex h-14 flex-1 items-center justify-center gap-2 rounded-xl px-6 py-2 text-lg font-semibold capitalize transition-colors"
+      [class.bg-[#0BAC47]]="isYearly()"
+      [class.text-[#FCFEF9]]="isYearly()"
+      [class.text-[#0BAC47]]="!isYearly()"
+    >
+      Yearly
+    </button>
+  </div>
+
+  <!-- Plan cards -->
+  <div class="flex w-full flex-wrap items-start justify-center gap-6">
+    @for (plan of plans; track plan.id) {
+      <div
+        class="relative flex flex-1 basis-[320px] flex-col items-center gap-8 overflow-hidden rounded-[20px] p-10"
+        [class.bg-white]="!plan.highlighted"
+        [class.border]="!plan.highlighted"
+        [class.border-[#D1D1D1]]="!plan.highlighted"
+        [class.bg-[#F0FDF4]]="plan.highlighted"
+        [style.boxShadow]="plan.highlighted ? '8px 8px 5px 4px rgba(153,183,0,0.25)' : 'none'"
+      >
+        <div class="flex w-full flex-col items-start gap-4 border-b border-[#D1D1D1] pb-6">
+          <p class="whitespace-nowrap text-2xl font-semibold capitalize text-[#0BAC47]">{{ plan.name }}</p>
+
+          <div class="flex flex-col items-start justify-center gap-1 whitespace-nowrap">
+            @if (plan.monthlyOriginalPrice > 0) {
+              <p class="text-lg font-semibold capitalize leading-8 text-[#D1D1D1] line-through">
+                ${{ displayOriginalPrice(plan) }}/{{ isYearly() ? 'yr' : 'mo' }}
+              </p>
+            }
+            <div class="flex items-end justify-center gap-1">
+              <p class="text-[32px] font-bold text-[#071C0F]">${{ displayPrice(plan) }}</p>
+              <p class="text-base font-medium capitalize leading-[30px] text-[#737D8C]">
+                /{{ isYearly() ? 'year' : 'month' }}
+              </p>
+            </div>
+          </div>
+
+          <p class="w-full text-base font-medium capitalize leading-[30px] text-[#737D8C]">
+            {{ plan.description }}
+          </p>
+        </div>
+
+        <div class="flex w-full flex-col items-start gap-6">
+          @for (feature of plan.features; track feature) {
+            <div class="flex w-full items-center gap-4">
+              <div class="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#F8F9FA]">
+                <svg class="size-3.5 text-[#0BAC47]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <p class="flex-1 text-base font-medium capitalize leading-[30px] text-[#737D8C]">{{ feature }}</p>
+            </div>
+          }
+        </div>
+
+        @if (plan.highlighted) {
+          <!-- Filled button: lift + deepen on hover, press down on click -->
+          <button
+            type="button"
+            (click)="selectPlan(plan.id)"
+            class="group relative flex h-14 w-full items-center justify-center gap-2 overflow-hidden rounded-xl border-2 border-[#0BAC47] px-6 py-2 text-lg font-semibold capitalize transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[0_10px_20px_rgba(11,172,71,0.35)] active:translate-y-0 active:scale-95"
+            [class.bg-[#0BAC47]]="!isCurrentPlan(plan.id)"
+            [class.hover:bg-[#0A993F]]="!isCurrentPlan(plan.id)"
+            [class.text-[#FCFEF9]]="!isCurrentPlan(plan.id)"
+            [class.bg-[#FCFEF9]]="isCurrentPlan(plan.id)"
+            [class.text-[#0BAC47]]="isCurrentPlan(plan.id)"
+          >
+            <span class="relative z-10 flex items-center gap-2">
+              @if (justSelectedPlan() === plan.id) {
+                <svg class="size-5 animate-check-pop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Selected!
+              } @else {
+                {{ isCurrentPlan(plan.id) ? 'Your Plan' : 'Get Started' }}
+              }
+            </span>
+          </button>
+        } @else {
+          <!-- Outlined button: green fill sweeps in on hover, text crossfades to white -->
+          <button
+            type="button"
+            (click)="selectPlan(plan.id)"
+            class="group relative flex h-14 w-full items-center justify-center gap-2 overflow-hidden rounded-xl border-2 border-[#0BAC47] bg-[#FCFEF9] px-6 py-2 text-lg font-semibold capitalize transition-transform duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-95"
+          >
+            <span
+              class="pointer-events-none absolute inset-0 origin-left scale-x-0 bg-[#0BAC47] transition-transform duration-300 ease-out group-hover:scale-x-100"
+            ></span>
+            <span class="relative z-10 flex items-center gap-2 text-[#0BAC47] transition-colors duration-300 group-hover:text-[#FCFEF9]">
+              @if (justSelectedPlan() === plan.id) {
+                <svg class="size-5 animate-check-pop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Selected!
+              } @else {
+                {{ isCurrentPlan(plan.id) ? 'Your Plan' : 'Get Started' }}
+              }
+            </span>
+          </button>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- Save -->
+  <div class="flex w-full items-center justify-end">
+    <button
+      type="submit"
+      class="flex h-14 items-center justify-center gap-2 rounded-xl bg-[#0BAC47] px-6 py-2 text-lg font-semibold capitalize text-[#FCFEF9] transition-colors hover:bg-[#0A993F]"
+    >
+      Save
+    </button>
+  </div>
+</form>

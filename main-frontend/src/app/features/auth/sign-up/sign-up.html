@@ -1,0 +1,160 @@
+<main class="auth-layout min-h-screen w-full flex items-center justify-center p-4 md:p-8 relative overflow-hidden font-sans">
+  
+  <!-- Texture / Background Blobs -->
+  <div class="auth-texture absolute inset-0 pointer-events-none">
+    <img src="assets/auth/register/bg-blob-1.svg" class="absolute blob blob-1" alt="" />
+    <img src="assets/auth/register/bg-blob-2.svg" class="absolute blob blob-2" alt="" />
+    <img src="assets/auth/register/bg-blob-3.svg" class="absolute blob blob-3" alt="" />
+  </div>
+
+  <div class="auth-container relative z-10 w-full max-w-[1280px] grid grid-cols-1 lg:grid-cols-[537px_1fr] gap-8 lg:gap-16 items-center">
+    
+    <!-- Left Logo Panel -->
+    <div class="logo-panel flex flex-col items-center justify-center text-center">
+      <div class="logo-wrapper relative w-[280px] h-[117px] sm:w-[435px] sm:h-[182px]">
+        <img src="assets/auth/register/gro-logo-g.svg" class="absolute left-0 top-0 h-full w-[41.59%]" alt="G" />
+        <img src="assets/auth/register/gro-logo-ro.svg" class="absolute right-0 top-0 h-full w-[54.92%]" alt="RO" />
+      </div>
+      <div class="tags-container flex items-center gap-3 sm:gap-4 mt-6">
+        <span class="tag-text text-lg sm:text-2xl font-semibold text-[#737d8c]">Guided</span>
+        <img src="assets/auth/register/ellipse.svg" class="h-3 w-3 sm:h-4 sm:w-4" alt="separator" />
+        <span class="tag-text text-lg sm:text-2xl font-semibold text-[#737d8c]">Roadmap</span>
+        <img src="assets/auth/register/ellipse.svg" class="h-3 w-3 sm:h-4 sm:w-4" alt="separator" />
+        <span class="tag-text text-lg sm:text-2xl font-semibold text-[#737d8c]">Outcomes</span>
+      </div>
+    </div>
+
+    <!-- Right Form Panel -->
+    <div class="form-card bg-white/10 backdrop-blur-md rounded-[24px] border border-white/20 p-6 sm:p-10 lg:p-12 shadow-[0_8px_32px_0_rgba(15,23,42,0.08)]">
+      <div class="flex flex-col gap-8">
+        
+        <!-- Header -->
+        <h1 class="text-3xl sm:text-4xl lg:text-[40px] font-bold text-[#071c0f] tracking-tight">Create an Account</h1>
+
+        <!-- Social Buttons -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <button type="button" class="quick-btn flex items-center justify-center gap-2 h-14 border border-[#0bac47] rounded-xl text-[#0bac47] font-medium transition hover:bg-[#0bac47]/5">
+            <img src="assets/auth/register/apple.svg" class="h-8 w-8" alt="" />
+            <span>Sign Up With Apple</span>
+          </button>
+          <button type="button" (click)="googleAuth()" [disabled]="googleLoading()" class="quick-btn flex items-center justify-center gap-2 h-14 border border-[#0bac47] rounded-xl text-[#0bac47] font-medium transition hover:bg-[#0bac47]/5 disabled:opacity-50 disabled:cursor-not-allowed">
+            <img src="assets/auth/register/google-color.svg" class="h-8 w-8" alt="" />
+            <span>{{ googleLoading() ? 'Opening Google...' : 'Sign Up With Google' }}</span>
+          </button>
+        </div>
+
+        <!-- Divider -->
+        <div class="flex items-center gap-4 text-sm font-medium text-[#333]">
+          <div class="h-px flex-1 bg-[#b7d2c0]"></div>
+          <span>Or</span>
+          <div class="h-px flex-1 bg-[#b7d2c0]"></div>
+        </div>
+
+        <!-- Main Form -->
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-col gap-6">
+          
+          @if (error(); as msg) {
+          <div class="rounded-[12px] border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium leading-6 text-red-600">
+            {{ msg }}
+          </div>
+          }
+
+          <!-- Full Name -->
+          <div class="input-wrapper relative">
+            <img src="assets/auth/register/user.svg" class="absolute left-6 top-1/2 -translate-y-1/2 h-6 w-6 pointer-events-none" alt="" />
+            <input
+              type="text"
+              formControlName="fullName"
+              autocomplete="name"
+              placeholder="Full Name e.g. Ahmed Ali"
+              class="h-14 w-full rounded-xl border border-[#737d8c] pl-16 pr-6 text-base font-medium text-[#071c0f] placeholder:text-[#d1d1d1] transition focus:border-[#0bac47] focus:ring-4 focus:ring-[#0bac47]/10 focus:outline-none"
+            />
+          </div>
+
+          <!-- Email -->
+          <div class="input-wrapper relative">
+            <img src="assets/auth/register/mail.svg" class="absolute left-6 top-1/2 -translate-y-1/2 h-6 w-6 pointer-events-none" alt="" />
+            <input
+              type="email"
+              formControlName="email"
+              autocomplete="email"
+              placeholder="email@example.com"
+              class="h-14 w-full rounded-xl border border-[#737d8c] pl-16 pr-6 text-base font-medium text-[#071c0f] placeholder:text-[#d1d1d1] transition focus:border-[#0bac47] focus:ring-4 focus:ring-[#0bac47]/10 focus:outline-none"
+            />
+          </div>
+
+          <!-- Password -->
+          <div class="input-wrapper relative">
+            <img src="assets/auth/register/key.svg" class="absolute left-6 top-1/2 -translate-y-1/2 h-6 w-6 pointer-events-none" alt="" />
+            <input
+              [type]="passwordVisible() ? 'text' : 'password'"
+              formControlName="password"
+              autocomplete="new-password"
+              placeholder="Password"
+              class="h-14 w-full rounded-xl border border-[#737d8c] pl-16 pr-14 text-base font-medium text-[#071c0f] placeholder:text-[#d1d1d1] transition focus:border-[#0bac47] focus:ring-4 focus:ring-[#0bac47]/10 focus:outline-none"
+            />
+            <button
+              type="button"
+              class="absolute right-6 top-1/2 -translate-y-1/2 flex h-6 w-6 items-center justify-center"
+              (click)="togglePasswordVisibility()"
+              [attr.aria-label]="passwordVisible() ? 'Hide password' : 'Show password'"
+            >
+              <img [src]="passwordVisible() ? 'assets/auth/register/eye.svg' : 'assets/auth/register/eye-off.svg'" class="h-full w-full opacity-60 hover:opacity-100 transition" alt="" />
+            </button>
+          </div>
+
+          <!-- Validation Hints -->
+          <div class="flex flex-col gap-3">
+            
+            <!-- Length Hint -->
+            <div class="flex items-start gap-2 text-sm font-medium transition-colors" [class.text-[#4caf50]]="isMinLengthMet()" [class.text-[#737d8c]]="!isMinLengthMet()">
+              @if (isMinLengthMet()) {
+                <img src="assets/auth/register/check-circle.svg" class="h-6 w-6" alt="Valid" />
+              } @else {
+                <img src="assets/auth/register/info-circle.svg" class="h-6 w-6" alt="Requirement" />
+              }
+              <span class="pt-0.5">Be at least 8 Characters long</span>
+            </div>
+
+            <!-- Number Hint -->
+            <div class="flex items-start gap-2 text-sm font-medium transition-colors" [class.text-[#4caf50]]="hasNumberMet()" [class.text-[#737d8c]]="!hasNumberMet()">
+              @if (hasNumberMet()) {
+                <img src="assets/auth/register/check-circle.svg" class="h-6 w-6" alt="Valid" />
+              } @else {
+                <img src="assets/auth/register/info-circle.svg" class="h-6 w-6" alt="Requirement" />
+              }
+              <span class="pt-0.5">Contain at least one numerical character</span>
+            </div>
+
+          </div>
+
+          <!-- Actions -->
+          <div class="flex flex-col gap-6 mt-2">
+            
+            <!-- Submit -->
+            <button
+              type="submit"
+              class="flex h-14 w-full items-center justify-center gap-2 rounded-lg bg-[#8abe9d] text-xl font-medium text-[#fcfef9] transition hover:bg-[#0bac47] focus:ring-4 focus:ring-[#0bac47]/20 disabled:bg-[#8abe9d] disabled:cursor-not-allowed"
+              [disabled]="form.invalid || !isMinLengthMet() || !hasNumberMet() || loading()"
+            >
+              <span>{{ loading() ? 'Creating...' : 'Sign Up' }}</span>
+              @if (!loading()) {
+                <img src="assets/auth/register/arrow-right.svg" alt="" class="h-6 w-6" />
+              }
+            </button>
+
+            <!-- Sign In Link -->
+            <p class="text-center text-base font-medium text-[#737d8c]">
+              Already Have account?
+              <a routerLink="/auth/sign-in" class="text-lg font-semibold text-[#0bac47] underline underline-offset-2 ml-1">Sign in</a>
+            </p>
+
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+
+  </div>
+</main>

@@ -1,0 +1,491 @@
+<div
+  class="w-full rounded-2xl overflow-hidden bg-[#FCFEF9] border border-border-light shadow-sm font-sans"
+>
+  <!-- Loading State -->
+  @if (isLoading()) {
+    <div class="w-full aspect-video bg-elevated flex items-center justify-center gap-3">
+      <div
+        class="w-8 h-8 border-2 border-green border-t-transparent rounded-full animate-spin"
+      ></div>
+      <span class="text-text-muted text-sm">Loading video...</span>
+    </div>
+  } @else if (errorMessage(); as err) {
+    <!-- Error State -->
+    <div class="w-full aspect-video bg-elevated flex flex-col items-center justify-center gap-3">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="40"
+        height="40"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#F44336"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="10" />
+        <line x1="12" y1="8" x2="12" y2="12" />
+        <line x1="12" y1="16" x2="12.01" y2="16" />
+      </svg>
+      <p class="text-error text-sm text-center max-w-xs">{{ err }}</p>
+    </div>
+  } @else if (hasVideo()) {
+    <!-- Video Player -->
+    <div class="relative w-full aspect-video bg-black group">
+      <video
+        #videoPlayer
+        (click)="togglePlay()"
+        (loadedmetadata)="onLoadedMetadata()"
+        (timeupdate)="onTimeUpdate()"
+        (ended)="onEnded()"
+        class="w-full h-full object-cover"
+        preload="metadata"
+        playsinline
+      ></video>
+
+      <!-- Centered play overlay -->
+      @if (!isPlaying()) {
+        <div
+          class="absolute inset-0 flex items-center justify-center cursor-pointer"
+          (click)="togglePlay()"
+        >
+          <div
+            class="w-20 h-20 rounded-full bg-black/60 flex items-center justify-center hover:bg-black/70 transition-colors"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="40"
+              height="40"
+              viewBox="0 0 40 40"
+              fill="none"
+            >
+              <path
+                d="M6.66699 20V14.0667C6.66699 6.70003 11.8837 3.68336 18.267 7.3667L23.417 10.3334L28.567 13.3C34.9503 16.9834 34.9503 23.0167 28.567 26.7L23.417 29.6667L18.267 32.6334C11.8837 36.3167 6.66699 33.3 6.66699 25.9334V20Z"
+                fill="#E9ECEF"
+              />
+            </svg>
+          </div>
+        </div>
+      }
+
+      <!-- Top-left lecture badge -->
+      <div
+        class="absolute top-3 left-3 bg-black/60 text-[#FCFEF9] text-xs font-medium px-2.5 py-1 rounded"
+      >
+        Lecture #{{ lectureId() }}
+      </div>
+
+      <!-- Bottom controls overlay -->
+      <div
+        class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent pt-12 pb-3 px-6 opacity-0 group-hover:opacity-100 transition-opacity"
+      >
+        <div
+          #progressBar
+          class="relative w-full h-1 bg-[#F8F9FA]/30 rounded-full mb-4 cursor-pointer group/progress"
+          (click)="seek($event, progressBar)"
+        >
+          <div
+            class="absolute top-0 left-0 h-full bg-[#0BAC47] rounded-full"
+            [style.width.%]="progressPercent"
+          ></div>
+          <div
+            class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-4 bg-[#0BAC47] rounded-full shadow-md opacity-0 group-hover/progress:opacity-100 transition-opacity"
+            [style.left.%]="progressPercent"
+          ></div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button
+            class="w-12 h-12 rounded-full bg-black/60 flex items-center justify-center hover:bg-black/70 transition-colors shrink-0"
+            (click)="togglePlay()"
+          >
+            @if (isPlaying()) {
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 48 48"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <rect x="16" y="14" width="5" height="20" rx="1" fill="#F8F9FA" />
+                <rect x="27" y="14" width="5" height="20" rx="1" fill="#F8F9FA" />
+              </svg>
+            } @else {
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="22"
+                height="23"
+                viewBox="0 0 22 23"
+                fill="none"
+              >
+                <path
+                  d="M0 11.3638V6.61713C0 0.723792 4.17333 -1.68954 9.28 1.25713L13.4 3.63046L17.52 6.00379C22.6267 8.95046 22.6267 13.7771 17.52 16.7238L13.4 19.0971L9.28 21.4705C4.17333 24.4171 0 22.0038 0 16.1105V11.3638Z"
+                  fill="#F8F9FA"
+                />
+              </svg>
+            }
+          </button>
+
+          <div class="flex items-center gap-1 group/vol">
+            <button
+              class="w-12 h-12 rounded-full bg-black/60 flex items-center justify-center hover:bg-black/70 transition-colors shrink-0"
+              (click)="toggleMute()"
+            >
+              @if (isMuted() || volume() === 0) {
+                <svg
+                  width="32"
+                  height="32"
+                  viewBox="0 0 48 48"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M7 23V27C7 29.2 8 30 10 30H13.28C13.6 30 13.92 30.11 14.16 30.29L19.52 34.42C22.24 36.58 24 35.76 24 32.34V17.66C24 14.24 22.24 13.42 19.52 15.58L14.16 19.71C13.92 19.89 13.6 20 13.28 20H10C8 20 7 20.8 7 23Z"
+                    fill="#F8F9FA"
+                  />
+                  <line
+                    x1="30"
+                    y1="18"
+                    x2="38"
+                    y2="30"
+                    stroke="#F44336"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                  />
+                  <line
+                    x1="38"
+                    y1="18"
+                    x2="30"
+                    y2="30"
+                    stroke="#F44336"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              } @else {
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="32"
+                  height="32"
+                  viewBox="0 0 32 32"
+                  fill="none"
+                >
+                  <path
+                    d="M2.66699 13.3333V18.6667C2.66699 21.3333 4.00033 22.6667 6.66699 22.6667H8.57366C9.06699 22.6667 9.56033 22.8133 9.98699 23.0667L13.8803 25.5067C17.2403 27.6133 20.0003 26.08 20.0003 22.12V9.88C20.0003 5.90667 17.2403 4.38667 13.8803 6.49334L9.98699 8.93334C9.56033 9.18667 9.06699 9.33334 8.57366 9.33334H6.66699C4.00033 9.33334 2.66699 10.6667 2.66699 13.3333Z"
+                    stroke="#F8F9FA"
+                    stroke-width="1.5"
+                  />
+                  <path
+                    d="M24 10.6666C26.3733 13.8266 26.3733 18.1733 24 21.3333"
+                    stroke="#F8F9FA"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M26.4404 7.33337C30.2938 12.4667 30.2938 19.5334 26.4404 24.6667"
+                    stroke="#F8F9FA"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              }
+            </button>
+            <input
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+              [value]="volume()"
+              (input)="setVolume($event)"
+              class="w-0 group-hover/vol:w-20 transition-all duration-200 overflow-hidden h-1 appearance-none bg-[#F8F9FA]/30 rounded-full cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:bg-[#FCFEF9] [&::-webkit-slider-thumb]:rounded-full"
+            />
+          </div>
+
+          <div class="flex items-center h-12 bg-black/60 rounded-lg px-4">
+            <span class="text-[#FCFEF9] text-sm font-medium tabular-nums">
+              {{ formatTime(currentTime()) }} / {{ formatTime(duration()) }}
+            </span>
+          </div>
+
+          <div class="flex-1"></div>
+
+          <button
+            class="w-12 h-12 rounded-full bg-black/60 flex items-center justify-center hover:bg-black/70 transition-colors shrink-0"
+            (click)="skip(-10)"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="32"
+              height="32"
+              viewBox="0 0 32 32"
+              fill="none"
+            >
+              <path
+                d="M18.64 5.95992L16 2.66663"
+                stroke="#F8F9FA"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M25.4532 10.3999C26.9332 12.3733 27.8532 14.8133 27.8532 17.4799C27.8532 24.0266 22.5465 29.3333 15.9998 29.3333C9.45317 29.3333 4.14648 24.0266 4.14648 17.4799C4.14648 10.9333 9.45317 5.62659 15.9998 5.62659C16.9065 5.62659 17.7865 5.74666 18.6399 5.94666"
+                stroke="#F8F9FA"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M12.7197 21.2266V14.1067L10.7197 16.3333"
+                stroke="#F8F9FA"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M18.6667 14.1067C20.1333 14.1067 21.3333 15.3067 21.3333 16.7734V18.5733C21.3333 20.04 20.1333 21.24 18.6667 21.24C17.2 21.24 16 20.04 16 18.5733V16.7734C16 15.2934 17.2 14.1067 18.6667 14.1067Z"
+                stroke="#F8F9FA"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+
+          <button
+            class="flex items-center h-8 bg-[#FCFEF9] rounded-full px-3 shrink-0 hover:opacity-80 transition-opacity"
+            (click)="cyclePlaybackRate()"
+            title="Playback Speed"
+          >
+            <span class="text-[#071C0F] text-xs font-semibold">{{ playbackRate() }}x</span>
+          </button>
+
+          <button
+            class="w-12 h-12 rounded-full bg-black/60 flex items-center justify-center hover:bg-black/70 transition-colors shrink-0"
+            (click)="skip(10)"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="32"
+              height="32"
+              viewBox="0 0 32 32"
+              fill="none"
+            >
+              <path
+                d="M12.7197 21.2266V14.1067L10.7197 16.3333"
+                stroke="#F8F9FA"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M13.3604 5.95992L16.0004 2.66663"
+                stroke="#F8F9FA"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M6.54651 10.3999C5.06651 12.3733 4.14648 14.8133 4.14648 17.4799C4.14648 24.0266 9.45317 29.3333 15.9998 29.3333C22.5465 29.3333 27.8532 24.0266 27.8532 17.4799C27.8532 10.9333 22.5465 5.62659 15.9998 5.62659C15.0932 5.62659 14.2132 5.74666 13.3598 5.94666"
+                stroke="#F8F9FA"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M18.6667 14.1067C20.1333 14.1067 21.3333 15.3067 21.3333 16.7734V18.5733C21.3333 20.04 20.1333 21.24 18.6667 21.24C17.2 21.24 16 20.04 16 18.5733V16.7734C16 15.2934 17.2 14.1067 18.6667 14.1067Z"
+                stroke="#F8F9FA"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+
+          <!-- <button
+            class="w-12 h-12 rounded-full bg-black/60 flex items-center justify-center hover:bg-black/70 transition-colors shrink-0"
+          >
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M14 36.333H22C28.667 36.333 31.334 33.667 31.334 27V19C31.334 12.333 28.667 9.667 22 9.667H14C7.334 9.667 4.667 12.333 4.667 19V27C4.667 33.667 7.334 36.333 14 36.333Z"
+                stroke="#FCFEF9"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M25.333 29.773H22.866"
+                stroke="#FCFEF9"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M19.294 29.773H10.667"
+                stroke="#FCFEF9"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M25.333 24.76H17.96"
+                stroke="#FCFEF9"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M14.36 24.76H10.667"
+                stroke="#FCFEF9"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+
+          <button
+            class="w-12 h-12 rounded-full bg-black/60 flex items-center justify-center hover:bg-black/70 transition-colors shrink-0"
+          >
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M26 27C28.209 27 30 25.209 30 23C30 20.791 28.209 19 26 19C23.791 19 22 20.791 22 23C22 25.209 23.791 27 26 27Z"
+                stroke="#FCFEF9"
+                stroke-width="1.5"
+                stroke-miterlimit="10"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M12.667 24.173V21.827C12.667 20.44 13.8 19.293 15.2 19.293C17.614 19.293 18.6 17.587 17.387 15.493C16.694 14.293 17.107 12.733 18.32 12.04L20.627 10.72C21.68 10.093 23.04 10.467 23.667 11.52L23.814 11.773C25.014 13.867 26.987 13.867 28.2 11.773L28.347 11.52C28.974 10.467 30.334 10.093 31.387 10.72L33.694 12.04C34.907 12.733 35.32 14.293 34.627 15.493C33.414 17.587 34.4 19.293 36.814 19.293C38.2 19.293 39.347 20.427 39.347 21.827V24.173C39.347 25.56 38.214 26.707 36.814 26.707C34.4 26.707 33.414 28.413 34.627 30.507C35.32 31.72 34.907 33.267 33.694 33.96L31.387 35.28C30.334 35.907 28.974 35.533 28.347 34.48L28.2 34.227C27 32.133 25.027 32.133 23.814 34.227L23.667 34.48C23.04 35.533 21.68 35.907 20.627 35.28L18.32 33.96C17.107 33.267 16.694 31.707 17.387 30.507C18.6 28.413 17.614 26.707 15.2 26.707C13.8 26.707 12.667 25.56 12.667 24.173Z"
+                stroke="#FCFEF9"
+                stroke-width="1.5"
+                stroke-miterlimit="10"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button> -->
+
+          <button
+            class="w-12 h-12 rounded-full bg-black/60 flex items-center justify-center hover:bg-black/70 transition-colors shrink-0"
+            (click)="toggleFullscreen()"
+          >
+            @if (isFullscreen()) {
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                viewBox="0 0 32 32"
+                fill="none"
+              >
+                <path
+                  d="M28 12V4H20"
+                  stroke="#FCFEF9"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M4 20V28H12"
+                  stroke="#FCFEF9"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M28 4L18 14"
+                  stroke="#FCFEF9"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M14 18L4 28"
+                  stroke="#FCFEF9"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            } @else {
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                viewBox="0 0 32 32"
+                fill="none"
+              >
+                <path
+                  d="M28 12V4H20"
+                  stroke="#FCFEF9"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M4 20V28H12"
+                  stroke="#FCFEF9"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M28 4L18 14"
+                  stroke="#FCFEF9"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M14 18L4 28"
+                  stroke="#FCFEF9"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            }
+          </button>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <!-- Empty State -->
+    <div
+      class="w-full aspect-video bg-elevated flex flex-col items-center justify-center gap-4 border-2 border-dashed border-border-light"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="48"
+        height="48"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="text-text-muted"
+      >
+        <polygon points="23 7 16 12 23 17 23 7" />
+        <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+      </svg>
+      <p class="text-text-muted text-sm font-medium">
+        Select a lecture from the course content to view the video
+      </p>
+    </div>
+  }
+</div>

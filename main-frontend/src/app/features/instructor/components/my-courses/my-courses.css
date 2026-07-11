@@ -1,0 +1,145 @@
+.my-courses {
+  --sidebar-width: 256px;
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  gap: 40px;
+  min-height: 1873px;
+  background: #fff;
+  padding: 40px 80px 40px 48px;
+  transition: grid-template-columns 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.my-courses--sidebar-collapsed {
+  --sidebar-width: 88px;
+}
+
+.my-courses__content {
+  display: grid;
+  grid-template-rows: 117px 48px auto;
+  gap: 40px;
+  min-width: 0;
+}
+
+.my-courses__header {
+  position: relative;
+}
+
+.my-courses__header button {
+  position: absolute;
+  right: 16px;
+  top: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 180px;
+  height: 56px;
+  border: 0;
+  border-radius: 12px;
+  background: #0ab04f;
+  color: #ffffff;
+  font:
+    700 18px/1 Inter,
+    sans-serif;
+}
+
+.my-courses__header svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.my-courses__tabs {
+  display: grid;
+  grid-template-columns: 165px 169px 126px 92px;
+  gap: 32px;
+  border-bottom: 1px solid #d4d4d4;
+}
+
+.my-courses__tabs button {
+  position: relative;
+  border: 0;
+  background: transparent;
+  color: #737d8c;
+  text-align: center;
+  font:
+    700 16px/1 Inter,
+    sans-serif;
+  cursor: pointer;
+}
+
+.my-courses__tabs .my-courses__tab--active {
+  color: #0abf53;
+}
+
+.my-courses__tabs .my-courses__tab--active::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: #0abf53;
+}
+
+.my-courses__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 496px));
+  gap: 24px;
+}
+
+.my-courses__empty {
+  display: grid;
+  place-items: center;
+  min-height: 420px;
+  border-radius: 8px;
+  background: #fcfef9;
+  color: #737d8c;
+  text-align: center;
+}
+
+.my-courses__empty h2 {
+  margin: 0;
+  color: #001f0c;
+  font:
+    700 25px/1.2 Inter,
+    sans-serif;
+}
+
+.my-courses__empty p {
+  margin: 8px 0 0;
+  font:
+    600 16px/1.5 Inter,
+    sans-serif;
+}
+
+@media (max-width: 1100px) {
+  .my-courses__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .my-courses {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .my-courses__content {
+    grid-template-rows: auto;
+    gap: 32px;
+  }
+
+  .my-courses__header button {
+    position: static;
+    width: 100%;
+    margin-top: 16px;
+  }
+
+  .my-courses__tabs {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}

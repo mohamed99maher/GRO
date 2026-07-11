@@ -1,0 +1,48 @@
+<div class="mindmap-container">
+  <svg
+    class="mindmap-svg"
+    [attr.viewBox]="tree().viewBox"
+    preserveAspectRatio="xMidYMid meet"
+    style="cursor: grab; overflow: hidden"
+    (wheel.passive)="(false)"
+    (wheel)="onWheel($event)"
+    (mousedown)="onMouseDown($event)"
+    (mousemove)="onMouseMove($event)"
+    (mouseup)="onMouseUp($event)"
+    (mouseleave)="onMouseLeave($event)"
+    (dblclick)="resetView()"
+  >
+    <g [attr.transform]="zoomTransform()">
+      @for (conn of tree().connections; track $index) {
+        <line
+          class="connector"
+          [attr.x1]="conn.x1"
+          [attr.y1]="conn.y1"
+          [attr.x2]="conn.x2"
+          [attr.y2]="conn.y2"
+        />
+      }
+      @for (n of tree().nodes; track n.path) {
+        <foreignObject
+          [attr.x]="n.x - n.width / 2"
+          [attr.y]="n.y - 16"
+          [attr.width]="n.width"
+          height="32"
+        >
+          <div class="node-pill" [class.root-pill]="n.depth === 0" (click)="toggleNode(n.path)">
+            @if (n.hasChildren) {
+              <span class="collapse-icon">{{ isExpanded(n.path) ? '−' : '+' }}</span>
+            }
+            <span>{{ n.name }}</span>
+          </div>
+        </foreignObject>
+      }
+    </g>
+  </svg>
+
+  <div class="zoom-buttons">
+    <button class="zoom-btn" (click)="zoomIn()" title="Zoom in">+</button>
+    <button class="zoom-btn" (click)="zoomOut()" title="Zoom out">−</button>
+    <button class="zoom-btn" (click)="resetView()" title="Reset">⟲</button>
+  </div>
+</div>

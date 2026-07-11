@@ -1,0 +1,96 @@
+<!-- Main Body -->
+<div class="min-h-[calc(100vh-96px)] bg-bg flex flex-col items-center justify-start  px-4 sm:px-8">
+    <div class="w-full  bg-surface rounded-3xl  px-6 sm:px-12 flex flex-col gap-10 items-center relative overflow-hidden">
+
+
+
+        <!-- Title Section -->
+        <div class="w-full flex flex-col items-start gap-4  pb-6">
+            <div class="flex flex-row items-center gap-4">
+                <!-- Component 5: Teal Gradient Bar -->
+
+                <div class="h-1.5 w-12 rounded-full bg-gradient-to-r from-green to-lime"></div>
+                <!-- Title -->
+                <h1 class="text-2xl sm:text-3xl font-bold text-text-primary tracking-tight">
+                    Which learning track would you like to assess?
+                </h1>
+            </div>
+            <!-- Subtitle -->
+            <p class="text-base sm:text-lg font-medium text-text-secondary sm:pl-16">
+                Choose the field you'd like to be assessed in so we can create the most relevant roadmap for you.
+            </p>
+        </div>
+
+        <!-- Selection & Search Section -->
+        <div class="w-full max-w-[528px] flex flex-col gap-6 z-10">
+            <!-- Search Bar -->
+
+            <div
+                class="relative gap-2 w-full h-12 border border-sage-light rounded-xl flex items-center px-4 bg-surface focus-within:border-green focus-within:shadow-md transition-all duration-300">
+                <div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path
+                            d="M11 20C15.9706 20 20 15.9706 20 11C20 6.02944 15.9706 2 11 2C6.02944 2 2 6.02944 2 11C2 15.9706 6.02944 20 11 20Z"
+                            stroke="#737D8C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <path
+                            d="M18.9304 20.6898C19.4604 22.2898 20.6704 22.4498 21.6004 21.0498C22.4504 19.7698 21.8904 18.7198 20.3504 18.7198C19.2104 18.7098 18.5704 19.5998 18.9304 20.6898Z"
+                            stroke="#737D8C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg></div>
+                <input type="text" placeholder="Search for a learning track..." (input)="onSearch($event)"
+                    class="w-full h-full text-sm font-medium text-text-primary placeholder-border outline-none bg-transparent" />
+            </div>
+
+            <!-- Tracks List Container -->
+            <div class="w-full flex flex-col gap-3 max-h-[250px] overflow-y-auto pr-1 scrollbar-thin">
+                @if (loading()) {
+                <div class="w-full text-center py-8 text-sm font-medium text-text-secondary">
+                    Loading categories...
+                </div>
+                } @else if (error()) {
+                <div class="w-full text-center py-8 text-sm font-medium text-error">
+                    Failed to load categories. Please try again.
+                </div>
+                } @else {
+                @for (track of filteredTracks(); track track.id) {
+                <!-- Track Option -->
+                <div (click)="selectTrack(track)" [class]="
+              'w-full h-14 border rounded-xl flex items-center justify-between px-6 py-4 cursor-pointer transition-all duration-200 active:scale-[0.99] select-none ' +
+              (selectedTrack()?.id === track.id
+                ? 'border-green bg-success-bg text-text-primary'
+                : 'border-text-secondary/60 text-text-secondary hover:border-green hover:text-green')
+            ">
+                    <span class="text-sm font-semibold capitalize">{{ track.name }}</span>
+                    @if (selectedTrack()?.id === track.id) {
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke="#4CAF50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M7.75 11.9999L10.58 14.8299L16.25 9.16992" stroke="#4CAF50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+                    }
+                </div>
+                } @empty {
+                <div class="w-full text-center py-8 text-sm font-medium text-text-secondary">
+                    No matching learning tracks found.
+                </div>
+                }
+                }
+            </div>
+        </div>
+
+        <!-- Continue Button -->
+        <div class="w-full max-w-[528px] mt-4 z-10">
+            <button (click)="onContinue()" [disabled]="!selectedTrack()"
+                class="group w-full h-14 bg-green hover:bg-green-dark disabled:bg-gray-300 disabled:cursor-not-allowed text-bg font-semibold text-lg rounded-xl flex items-center justify-center gap-3 transition-all duration-300 shadow-md hover:shadow-xl hover:shadow-green/20 active:scale-[0.98] cursor-pointer">
+
+                <span>Continue</span>
+                <div class="w-6 h-6 transform group-hover:translate-x-1 transition-transform duration-300 filter ">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path
+                            d="M8.91016 19.9201L15.4302 13.4001C16.2002 12.6301 16.2002 11.3701 15.4302 10.6001L8.91016 4.08008"
+                            stroke-bg stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+            </button>
+        </div>
+
+    </div>
+</div>

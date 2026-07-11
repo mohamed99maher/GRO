@@ -1,0 +1,261 @@
+<!-- navbar -->
+<nav
+  class="fixed top-0 left-0 right-0 z-50 w-full h-20 px-6 md:px-20 bg-dark flex justify-between items-center border-b border-white/10 font-sans"
+>
+  <div class="flex items-center gap-3 select-none">
+    @if (navbarService.currentMode() === 'minimal') {
+      <button (click)="goBack()" class="text-stone-300 hover:text-white p-1 transition-colors">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="2"
+          stroke="currentColor"
+          class="w-6 h-6"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"
+          />
+        </svg>
+      </button>
+    }
+    <a routerLink="/" class="flex items-center" [innerHTML]="logo"></a>
+  </div>
+
+  @switch (navbarService.currentMode()) {
+    @case ('default') {
+      <div class="hidden md:flex items-center gap-8">
+        @for (link of navLinks(); track link.label) {
+          <a
+            [routerLink]="link.path"
+            routerLinkActive="active-link font-semibold border-b-2 border-lime text-lime"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="nav-link hover:text-lime text-base font-medium pb-1 transition-all"
+          >
+            {{ link.label }}
+          </a>
+        }
+
+        <a
+          (click)="goToInstructor()"
+          class="cursor-pointer text-stone-300 hover:text-white text-base font-medium pb-1 transition-all"
+        >
+          Instructor
+        </a>
+      </div>
+    }
+    @case ('course') {
+      <div class="text-white text-lg font-semibold tracking-wide flex grow pl-10">
+        <p class="pl-4 border-l border-slate-300">
+          {{ navbarService.currentCourseName() }}
+        </p>
+      </div>
+    }
+  }
+
+  @if (navbarService.currentMode() !== 'minimal') {
+    <div class="flex items-center gap-6">
+      <!--button
+        (click)="themeService.toggle()"
+        class="text-stone-300 hover:text-white p-1 transition-all"
+        aria-label="Toggle theme"
+      >
+        @if (themeService.currentTheme() === 'dark') {
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.8"
+            stroke="currentColor"
+            class="w-6 h-6"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"
+            />
+          </svg>
+        } @else {
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.8"
+            stroke="currentColor"
+            class="w-6 h-6"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"
+            />
+          </svg>
+        }
+      </button-->
+
+      <button
+        routerLink="/checkout"
+        class="relative cursor-pointer text-stone-300 hover:text-white p-1 transition-all"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+        >
+          <path
+            d="M7.5 7.67001V6.70001C7.5 4.45001 9.31 2.24001 11.56 2.03001C14.24 1.77001 16.5 3.88001 16.5 6.51001V7.89001"
+            stroke="#FCFEF9"
+            stroke-width="1.5"
+            stroke-miterlimit="10"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M8.99983 22H14.9998C19.0198 22 19.7398 20.39 19.9498 18.43L20.6998 12.43C20.9698 9.99 20.2698 8 15.9998 8H7.99983C3.72983 8 3.02983 9.99 3.29983 12.43L4.04983 18.43C4.25983 20.39 4.97983 22 8.99983 22Z"
+            stroke="#FCFEF9"
+            stroke-width="1.5"
+            stroke-miterlimit="10"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M15.4955 12H15.5045"
+            stroke="#FCFEF9"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M8.49451 12H8.50349"
+            stroke="#FCFEF9"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+
+        @if (cartService.cartItems().length > 0) {
+          <span
+            class="absolute -top-1 -right-1 bg-lime text-dark text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center animate-in zoom-in duration-200"
+          >
+            {{ cartService.cartItems().length }}
+          </span>
+        }
+      </button>
+
+      <!-- <button class="relative text-stone-300 hover:text-white p-1 transition-all">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.8"
+          stroke="currentColor"
+          class="w-6 h-6"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0"
+          />
+        </svg>
+        <span
+          class="absolute -top-1 -right-1 bg-lime text-dark text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center"
+          >3</span
+        >
+      </button>
+
+      <button class="relative text-stone-300 hover:text-white p-1 transition-all">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.8"
+          stroke="currentColor"
+          class="w-6 h-6"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"
+          />
+        </svg>
+        <span class="absolute top-1 right-1 bg-lime w-2 h-2 rounded-full"></span>
+      </button> -->
+
+      @if (authService.isLoggedIn()) {
+        <button
+          class="border-2 border-green-500 bg-gradient-to-br from-green-500 to-lime text-dark font-semibold px-6 py-2.5 rounded-xl hover:shadow-lg hover:shadow-lime/20 active:scale-95 transition-all text-base"
+        >
+          Go Pro
+        </button>
+        <div class="relative">
+          <div
+            (click)="toggleDropdown()"
+            class="w-11 h-11 rounded-full border border-lime flex items-center justify-center bg-transparent select-none cursor-pointer"
+          >
+            <span class="text-lime font-semibold text-base tracking-wider">{{ initials() }}</span>
+          </div>
+
+          @if (showDropdown()) {
+            <div class="fixed inset-0 z-40" (click)="closeDropdown()"></div>
+
+            <div
+              class="absolute top-full right-0 mt-2 z-50 w-[358px] bg-white rounded-xl shadow-lg border border-[#D1D1D1] overflow-hidden"
+            >
+              <div class="flex items-center gap-6 px-6 pt-8 pb-8">
+                <div
+                  class="w-12 h-12 rounded-full border border-lime flex items-center justify-center shrink-0"
+                >
+                  <span class="text-lime font-semibold text-xl">{{ initials() }}</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span class="text-[#071C0F] font-poppins font-medium text-lg leading-tight">{{
+                    userName()
+                  }}</span>
+                  @if (userEmail()) {
+                    <span class="text-[#737D8C] font-poppins text-sm underline leading-tight">{{
+                      userEmail()
+                    }}</span>
+                  }
+                </div>
+              </div>
+
+              @for (item of menuItems; track item.label) {
+                <div
+                  (click)="navigateTo(item.path)"
+                  class="h-14 flex items-center px-6 text-[#737D8C] font-inter font-medium text-sm border-b border-[#D1D1D1] cursor-pointer hover:bg-gray-50 transition-colors"
+                >
+                  {{ item.label }}
+                </div>
+              }
+
+              <div
+                (click)="logout()"
+                class="h-14 flex items-center px-6 text-[#F44336] font-inter font-medium text-sm cursor-pointer hover:bg-red-50 transition-colors"
+              >
+                Log out
+              </div>
+            </div>
+          }
+        </div>
+      } @else {
+        <a
+          routerLink="/auth/sign-in"
+          class="text-stone-300 hover:text-white text-base font-medium transition-all"
+        >
+          Log in
+        </a>
+        <a
+          routerLink="/auth/sign-up"
+          class="border-2 border-green-500 bg-gradient-to-br from-green-500 to-lime text-dark font-semibold px-6 py-2.5 rounded-xl hover:shadow-lg hover:shadow-lime/20 active:scale-95 transition-all text-base"
+        >
+          Sign Up
+        </a>
+      }
+    </div>
+  }
+</nav>

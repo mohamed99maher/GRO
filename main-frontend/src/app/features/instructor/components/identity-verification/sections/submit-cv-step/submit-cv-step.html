@@ -1,0 +1,123 @@
+@if (uploading()) {
+  <app-loading-popup [progress]="uploadProgress()"> </app-loading-popup>
+}
+<main class="min-h-screen bg-surface px-4 py-10 sm:px-6 lg:px-20 font-inter">
+  <div class="mx-auto w-full">
+    <header class="mb-6">
+      <div class="flex items-center gap-4">
+        <span class="w-12 h-1 rounded-[3px] main-linear shrink-0" aria-hidden="true"></span>
+        <h1
+          class="tracking-normal font-inter leading-none font-bold text-text-primary text-balance text-xl sm:text-2xl lg:text-3xl"
+        >
+          Submit Your CV
+        </h1>
+      </div>
+      <p
+        class="capitalize h-8 mt-4 pl-16 text-base sm:text-lg leading-7 sm:leading-8 font-semibold text-text-secondary sm:pl-16 min-h-14 sm:min-h-8"
+      >
+        Submit your CV for review. Our team will evaluate your qualifications before approval.
+      </p>
+    </header>
+
+    <app-verification-stepper [totalSteps]="3" [currentStep]="2" />
+
+    <div class="mt-6">
+      <div class="flex gap-8 px-16">
+        <app-upload-dropzone
+          class="block flex-1"
+          label="Upload CV/Resume"
+          hint="PDF, Up To 10 MB."
+          accept=".pdf,application/pdf"
+          [icon]="DropzoneIcon.Document"
+          (fileSelected)="onFileSelected('cv', $event)"
+          [error]="cvError()"
+        />
+
+        <app-upload-dropzone
+          class="block flex-1"
+          label="Upload Teaching Video"
+          hint="MP4, MOV (Max 5 Minutes / 100 MB)"
+          accept=".mp4,.mov,video/mp4,video/quicktime"
+          [icon]="DropzoneIcon.Video"
+          (fileSelected)="onVideoSelected($event)"
+          [error]="videoError()"
+        />
+      </div>
+
+      <div class="px-16 mt-6">
+        <label
+          for="about"
+          class="block mb-5 font-semibold text-lg leading-8 tracking-normal capitalize text-dark"
+          >About Yourself</label
+        >
+        <textarea
+          id="about"
+          rows="4"
+          [value]="about()"
+          (input)="onAboutChange($any($event.target).value)"
+          placeholder="Tell us who you are, what you specialize in, and why you enjoy teaching."
+          class="font-medium text-base leading-7 w-full rounded-xl border-[1.5px] border-border bg-white p-4 text-dark placeholder:text-border focus:border-green focus:outline-none focus:ring-1 focus:ring-green placeholder:text-base placeholder:capitalize"
+        ></textarea>
+
+        @if (aboutError()) {
+          <p class="mt-2 text-base text-error">
+            {{ aboutError() }}
+          </p>
+        }
+      </div>
+
+      <div class="mt-6 flex flex-col gap-6 items-center">
+        <!-- Accept policies -->
+        <label class="flex w-full sm:w-lg items-start gap-4">
+          <input
+            type="checkbox"
+            [checked]="accepted()"
+            (change)="accepted.set($any($event.target).checked)"
+            class="sr-only peer"
+          />
+          <div
+            class="cursor-pointer flex h-7 w-7 items-center justify-center rounded-lg border-2 border-text-secondary peer-checked:border-green peer-checked:bg-green transition-colors self-center"
+          >
+            @if (accepted()) {
+              <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M7.75 12L10.58 14.83L16.25 9.17"
+                  stroke="#FCFEF9"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            }
+          </div>
+
+          <span class="block font-semibold medium text-sm leading-6 text-dark capitalize">
+            Accept
+            <a class="underline underline-offset-2 cursor-pointer inline-block"
+              >Platform Policies</a
+            >
+          </span>
+        </label>
+
+        <button
+          type="button"
+          (click)="saveApplication()"
+          [disabled]="!canContinue()"
+          class="cursor-pointer inline-flex h-14 items-center justify-center gap-2 rounded-xl px-6 py-2 bg-green text-white hover:bg-green-dark disabled:bg-sage disabled:text-white disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2 disabled:opacity-60 mx-auto font-semibold text-lg leading-8 text-center align-middle capitalize w-full sm:w-lg transition-all duration-300 ease-in-out active:scale-[0.985] active:translate-y-px"
+        >
+          Continue
+          <svg
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</main>

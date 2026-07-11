@@ -1,0 +1,105 @@
+<main class="min-h-screen bg-surface px-4 py-10 sm:px-6 lg:px-20 font-inter">
+  <div class="mx-auto w-full">
+    <!-- Header -->
+    <header class="mb-6">
+      <div class="flex items-center gap-4">
+        <span class="w-12 h-1 rounded-[3px] main-linear shrink-0" aria-hidden="true"></span>
+        <h1
+          class="tracking-normal font-inter leading-none font-bold text-text-primary text-balance text-xl sm:text-2xl lg:text-3xl"
+        >
+          Identity Verification
+        </h1>
+      </div>
+      <p
+        class="capitalize h-8 mt-4 pl-16 text-base sm:text-lg leading-7 sm:leading-8 font-semibold text-text-secondary sm:pl-16 min-h-14 sm:min-h-8"
+      >
+        To maintain a trusted learning environment, all instructors must complete identity
+        verification before publishing courses.
+      </p>
+    </header>
+
+    <app-verification-stepper [totalSteps]="3" [currentStep]="1" />
+
+    <div class="mt-28">
+      <div class="flex gap-8 px-16">
+        <app-upload-dropzone
+          class="block flex-1"
+          label="Government-Issued ID Card"
+          hint="Passport, National ID, Or Driver's License · JPG/PNG · Max 10MB"
+          accept="image/png,image/jpeg"
+          (fileSelected)="onFileSelected('id', $event)"
+          [error]="idError()"
+        />
+
+        <app-upload-dropzone
+          class="block flex-1"
+          label="Live Selfie With Your ID"
+          hint="Make sure your face and ID are clearly visible in the photo."
+          accept="image/png,image/jpeg"
+          (fileSelected)="onFileSelected('selfie', $event)"
+          [error]="selfieError()"
+        />
+      </div>
+
+      <div class="mt-24 flex flex-col gap-6 items-center">
+        <label class="flex items-start gap-4 last:mb-0">
+          <input
+            type="checkbox"
+            [checked]="confirmed()"
+            (change)="onConfirmationChange($event)"
+            class="sr-only peer"
+          />
+          <div
+            class="cursor-pointer flex h-7 w-7 items-center justify-center rounded-lg border-2 border-text-secondary peer-checked:border-green peer-checked:bg-green transition-colors self-center"
+          >
+            @if (confirmed()) {
+              <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M7.75 12L10.58 14.83L16.25 9.17"
+                  stroke="#FCFEF9"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            }
+          </div>
+
+          <span>
+            <span class="block font-semibold medium text-sm leading-6 text-dark capitalize">
+              I confirm my documents are clear and authentic
+            </span>
+            <span class="mt-0.5 block font-medium text-sm leading-6 text-text-secondary capitalize">
+              Submitting false documents will result in permanent account suspension.
+            </span>
+          </span>
+        </label>
+
+        <button
+          (click)="continue()"
+          type="button"
+          [disabled]="!canContinue()"
+          class="cursor-pointer inline-flex h-14 items-center justify-center gap-2 rounded-xl px-6 py-2 bg-green text-white hover:bg-green-dark disabled:bg-sage disabled:text-white disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2 disabled:opacity-60 mx-auto w-full max-w-132 font-inter font-semibold text-lg leading-8 text-center align-middle capitalize transition-all duration-300 ease-in-out active:scale-[0.985] active:translate-y-px"
+        >
+          Continue
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M8.91003 19.92L15.43 13.4C16.2 12.63 16.2 11.37 15.43 10.6L8.91003 4.08002"
+              stroke="#FCFEF9"
+              stroke-width="2"
+              stroke-miterlimit="10"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</main>

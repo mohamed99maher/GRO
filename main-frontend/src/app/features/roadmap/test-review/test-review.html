@@ -1,0 +1,160 @@
+
+<!-- Main Content Area -->
+<div class="min-h-[calc(100vh-96px)] bg-surface flex flex-col">
+  <div class="w-full max-w-[1280px] mx-auto px-6 sm:px-12 md:px-20 pt-12 pb-4 flex flex-col gap-4">
+    <div class="flex items-center gap-4">
+      <div class="h-1.5 w-12 rounded-full overflow-hidden shrink-0">
+        <img [src]="imgTeal" alt="" class="w-full h-full object-cover transform rotate-180 scale-x-[-1]" />
+      </div>
+      <h1 class="text-2xl sm:text-[32px] font-bold text-text-primary leading-tight">
+        Test Review
+      </h1>
+    </div>
+  </div>
+
+  @if (loading()) {
+  <div class="flex-1 flex items-center justify-center">
+    <span class="text-lg font-medium text-text-secondary">Loading exam results...</span>
+  </div>
+  } @else if (error()) {
+  <div class="flex-1 flex items-center justify-center">
+    <span class="text-lg font-medium text-error">Failed to load exam results.</span>
+  </div>
+  } @else if (!examResult()) {
+  <div class="flex-1 flex items-center justify-center">
+    <span class="text-lg font-medium text-text-secondary">No exam results found.</span>
+  </div>
+  } @else {
+  <!-- Summary Stats -->
+  <div class="w-full max-w-[1280px] mx-auto px-6 sm:px-12 md:px-20 pb-4 flex items-center gap-6 flex-wrap">
+    <div class="flex items-center gap-2">
+      <span class="text-lg font-semibold text-text-secondary">Score</span>
+      <span class="text-sm font-medium text-green">{{ examResult()!.score }}%</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="text-lg font-semibold text-text-secondary">Correct</span>
+      <span class="text-sm font-medium text-green">{{ examResult()!.correctAnswers }}/{{ examResult()!.totalQuestions }}</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="text-lg font-semibold text-text-secondary">Taken</span>
+      <span class="text-sm font-medium text-text-secondary">{{ examResult()!.takenAt | date:'medium' }}</span>
+    </div>
+  </div>
+
+  <!-- Sidebar & Question Review Grid -->
+  <div class="flex-1 w-full max-w-[1280px] mx-auto px-6 sm:px-12 md:px-20 py-6 flex gap-10">
+
+    <!-- Left Sidebar: Question List with statuses -->
+    <div
+      class="w-[320px] shrink-0 border border-border/50 rounded-lg overflow-hidden bg-surface shadow-sm flex flex-col">
+      <div class="flex flex-col gap-3 px-3 py-4 overflow-y-auto max-h-[500px]">
+        @for (q of questions(); track q.id; let i = $index) {
+        <div (click)="selectQuestion(i)" [ngClass]="{
+              'bg-error-bg text-text-primary': !q.isCorrect,
+              'bg-success-bg text-text-primary': q.isCorrect,
+              'ring-2 ring-green': i === currentQuestionIndex()
+            }"
+          class="relative h-10 flex items-center justify-between px-3 py-2 rounded-lg cursor-pointer transition-all duration-200 hover:opacity-85 text-sm font-normal">
+          <span>Question {{ q.id }}</span>
+          @if (q.isCorrect) {
+          <div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                stroke-green stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M7.75 11.9999L10.58 14.8299L16.25 9.16992" stroke-green stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          } @else {
+          <div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z"
+                stroke-error stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M14.7008 9.2998L9.30078 14.6998" stroke-error stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path d="M9.30078 9.2998L14.7008 14.6998" stroke-error stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+          }
+        </div>
+        }
+      </div>
+    </div>
+
+    <!-- Right Area: Selected Question review details -->
+    <div class="flex-1 flex flex-col gap-6">
+      <!-- Question Text -->
+      <div class="flex items-end">
+        <p class="text-base font-medium text-text-primary leading-[30px] capitalize">
+          {{ currentQuestion().text }}
+        </p>
+      </div>
+
+      <!-- Answers list with user answer status -->
+      <div class="flex flex-col gap-4 w-full">
+        @for (option of currentQuestion().options; track option.label) {
+        <div [ngClass]="{
+              'bg-success-bg/30 border-mint border-[1.5px]': option.label === currentQuestion().correctAnswer,
+              'bg-error-bg/30 border-error/30 border-[1.5px]': option.label === currentQuestion().userAnswer && option.label !== currentQuestion().correctAnswer,
+              'border-sage-light border-[1.5px]': option.label !== currentQuestion().userAnswer && option.label !== currentQuestion().correctAnswer
+            }" class="rounded-xl p-2 flex gap-3 items-center transition-all duration-200">
+          <div [ngClass]="{
+                'bg-green text-bg': option.label === currentQuestion().correctAnswer,
+                'bg-error text-error-bg': option.label === currentQuestion().userAnswer && option.label !== currentQuestion().correctAnswer,
+                'bg-elevated text-text-primary': option.label !== currentQuestion().correctAnswer && option.label !== currentQuestion().userAnswer
+              }"
+            class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 text-base font-medium tracking-wider">
+            {{ option.label }}
+          </div>
+
+          <div [ngClass]="{
+                'text-green': option.label === currentQuestion().correctAnswer,
+                'text-error': option.label === currentQuestion().userAnswer && option.label !== currentQuestion().correctAnswer,
+                'text-text-primary': option.label !== currentQuestion().correctAnswer && option.label !== currentQuestion().userAnswer
+              }" class="flex-1 text-base font-medium tracking-wide">
+            {{ option.value }}
+          </div>
+
+          @if (option.label === currentQuestion().correctAnswer) {
+          <div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                stroke-green stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M7.75 11.9999L10.58 14.8299L16.25 9.16992" stroke-green stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          } @else if (option.label === currentQuestion().userAnswer) {
+          <div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21Z"
+                stroke-error stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M14.7008 9.2998L9.30078 14.6998" stroke-error stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path d="M9.30078 9.2998L14.7008 14.6998" stroke-error stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+          }
+        </div>
+        }
+      </div>
+
+      <!-- Action Button to Roadmap -->
+      <div class="flex items-center justify-end mt-auto pt-4">
+        <button (click)="onRoadmap()"
+          class="group h-14 bg-green hover:bg-green-dark text-bg font-semibold text-lg rounded-xl flex items-center justify-center gap-2 px-6 py-2 transition-all duration-300 shadow-md hover:shadow-xl hover:shadow-green/20 active:scale-[0.98] cursor-pointer">
+          <span>Roadmap</span>
+          <img [src]="imgVuesaxLinearArrowRight" alt="Arrow"
+            class="w-6 h-6 transform group-hover:translate-x-1 transition-transform duration-300 filter invert" />
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+  }
+</div>

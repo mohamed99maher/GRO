@@ -1,0 +1,16 @@
+<app-spinner *ngIf="loading() && selectedCourseForReview() === null" message="Loading courses..." minHeight="400px"></app-spinner>
+
+<app-course-list 
+  *ngIf="!loading() && selectedCourseForReview() === null" 
+  [coursesList]="coursesList()"
+  (reviewCourse)="openCourseReview($event)"
+  (statusChanged)="updateCourseStatus($event.id, $event.status)"
+></app-course-list>
+
+<app-course-details 
+  *ngIf="selectedCourseForReview() !== null" 
+  [course]="selectedCourseForReview()" 
+  [detail]="courseDetail()"
+  (back)="closeCourseReview()"
+  (statusChanged)="setCourseReviewStatus($event)"
+></app-course-details>

@@ -1,0 +1,92 @@
+@if (loading()) {
+  <div class="flex w-full items-center justify-center py-20">
+    <p class="text-lg font-medium text-text-secondary">Loading roadmap...</p>
+  </div>
+} @else if (error()) {
+  <div class="flex w-full items-center justify-center py-20">
+    <p class="text-lg font-medium text-red-500">{{ error() }}</p>
+  </div>
+} @else {
+  <div class="flex w-full flex-col items-start gap-10 px-6 md:px-20 py-10">
+    @let lesson = currentLesson();
+    @if (lesson) {
+      <app-current-lesson-card
+        [roadmapTitle]="categoryName()"
+        [phaseName]="lesson.phaseName"
+        [courseTitle]="lesson.courseTitle"
+        [imageUrl]="lesson.imageUrl"
+        [courseId]="lesson.courseId"
+        [stepNumber]="lesson.stepNumber"
+        [totalSteps]="lesson.totalSteps"
+        class="w-full"
+      />
+    }
+
+    <!-- ── Completed Banner ── -->
+    @if (isCompleted() && finalExamStatus() === 'passed') {
+      <div class="w-full flex items-center gap-4 rounded-2xl px-6 py-5 bg-success-bg border border-mint">
+        <div class="flex items-center justify-center w-10 h-10 rounded-full bg-green/15 shrink-0">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke="#0bac47" stroke-width="1.5"/>
+            <path d="M7.75 12L10.58 14.83L16.25 9.17" stroke="#0bac47" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="flex-1">
+          <p class="text-base font-bold text-dark">Roadmap Completed! 🎉</p>
+          <p class="text-sm text-text-secondary mt-0.5">You have successfully finished this learning path.</p>
+        </div>
+        <a
+          [routerLink]="['/road-maps', roadmapId(), 'completion']"
+          class="shrink-0 h-10 px-5 rounded-xl bg-green hover:bg-green-dark text-white text-sm font-semibold flex items-center gap-2 transition-colors duration-200">
+          View Results
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    }
+
+    <!-- ── Final Exam CTA (all phases done, exam not yet passed) ── -->
+    @if (allPhasesCompleted() && finalExamStatus() !== 'passed') {
+      <div class="final-exam-cta w-full flex flex-col sm:flex-row items-center justify-between gap-6 rounded-2xl px-8 py-7">
+        <div class="flex items-center gap-5">
+          <!-- Star badge -->
+          <div class="flex items-center justify-center w-14 h-14 rounded-2xl bg-white/20 shrink-0">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="white" stroke="white" stroke-width="1.2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-white/70 mb-1">All Phases Complete</p>
+            <h3 class="text-xl font-bold text-white leading-tight">Ready for the Final Exam?</h3>
+            <p class="text-sm text-white/80 mt-1">Test your full mastery and earn your certificate.</p>
+          </div>
+        </div>
+        <button
+          id="start-final-exam-btn"
+          (click)="onStartFinalExam()"
+          class="shrink-0 h-12 px-8 rounded-xl bg-white text-green font-bold text-base hover:shadow-xl hover:scale-105 active:scale-[0.98] transition-all duration-200 cursor-pointer whitespace-nowrap">
+          Start Final Exam →
+        </button>
+      </div>
+    }
+
+    <div class="flex w-full items-center justify-between gap-6">
+      <h2 class="text-[32px] font-bold leading-normal text-dark">Roadmap</h2>
+      <p class="whitespace-nowrap text-lg font-semibold capitalize text-green">
+        Progress: {{ progressPercent() }}% Complete
+      </p>
+    </div>
+
+    <div class="w-full space-y-4">
+      @for (step of steps(); track step.stepNumber) {
+        <app-roadmap-step-item
+          [step]="step"
+          [isLocked]="isStepLocked(step)"
+          [roadmapId]="roadmapId()"
+          (addToCart)="onAddToCart($event)"
+          (saveCourse)="onSaveCourse($event)"
+          class="w-full"
+        />
+      }
+    </div>
+  </div>
+}

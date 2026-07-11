@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap');
+@import 'tailwindcss';
+@import 'ngx-toastr/toastr';
+:root {
+  --bg: #fcfef9;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --elevated: #f8f9fa;
+
+  --text-primary: #071c0f;
+  --text-secondary: #737d8c;
+  --text-muted: #a1a1aa;
+  --text-tertiary: #d1d1d1;
+
+  --border: #d1d1d1;
+  --border-input: #b7d2c0;
+  --border-light: #e4e4e7;
+
+  --shadow-card: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+  --shadow-elevated: 0px 2px 6px 0px rgba(0, 0, 0, 0.15);
+
+  --color-green-500: #22c55e;
+  --color-lime-400: #a3e635;
+}
+
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-poppins: 'Poppins', sans-serif;
+
+  /* Brand */
+  --color-lime: #98d631;
+  --color-green: #0bac47;
+  --color-success: #4caf50;
+  --color-green-dark: #0a993f;
+  --color-dark: #071c0f;
+
+  /* Fixed (non dark-mode-reactive) tones used by the auth screens */
+  --color-cream: #fcfef9;
+  --color-slate: #737d8c;
+
+  /* Backgrounds */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-elevated: var(--elevated);
+
+  /* Text */
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  /* Borders */
+  --color-border: var(--border);
+  --color-border-input: var(--border-input);
+  --color-border-light: var(--border-light);
+
+  /* Semantic */
+  --color-success-bg: #f0fdf4;
+  --color-error: #f44336;
+  --color-error-bg: #ffebee;
+  --color-warning: #ffc314;
+  --color-warning-bg: #fff7e0;
+
+  /* Accents */
+  --color-sage: #8abe9d;
+  --color-sage-light: #b7d2c0;
+  --color-mint: #bbf7d0;
+
+  --color-text-tertiary: var(--text-tertiary);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-elevated: var(--shadow-elevated);
+
+  /* Gradient */
+  --color-gradient-green-start: #22c55e;
+  --color-gradient-green-end: #a3e635;
+}
+
+/* hover:bg-gradient-to-br
+  hover:from-gradient-green-start
+  hover:to-gradient-green-end */
+.figma-card {
+  background-image: url('/image24.svg');
+}

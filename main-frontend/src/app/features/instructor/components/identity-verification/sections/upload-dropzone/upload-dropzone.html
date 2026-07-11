@@ -1,0 +1,158 @@
+<div class="mx-auto flex flex-col justify-center h-auto mb-2">
+  <h2
+    class="mb-4 pl-0.5 font-semibold text-lg leading-8 tracking-normal capitalize text-dark text-center"
+    [class.text-center]="isCenteredLabel()"
+  >
+    {{ label() }}
+  </h2>
+
+  @if (state() === 'success') {
+    <div
+      class="relative flex flex-col max-full gap-8 rounded-2xl bg-success-bg items-center justify-center text-center h-46.5 px-6 pt-6 pb-4"
+    >
+      <svg
+        class="absolute inset-0 w-full h-full pointer-events-none"
+        viewBox="0 0 640 186"
+        preserveAspectRatio="none"
+      >
+        <rect
+          x="1"
+          y="1"
+          width="638"
+          height="184"
+          rx="16"
+          fill="none"
+          stroke="#0bac47"
+          stroke-width="2"
+          stroke-dasharray="11 8"
+        />
+      </svg>
+      <app-dropzone-icon [success]="true"></app-dropzone-icon>
+
+      <p class="text-base leading-relaxed text-text-secondary">{{ hint() }}</p>
+
+      <button
+        type="button"
+        class="cursor-pointer text-base font-medium leading-6 text-green-dark underline underline-offset-2"
+        (click)="changeFile(fileInput)"
+      >
+        Change Or Replace File
+        <input
+          #fileInput
+          type="file"
+          class="sr-only"
+          (change)="onChange($event)"
+          [accept]="accept() || 'image/png,image/jpeg'"
+        />
+      </button>
+    </div>
+  }
+
+  @if (state() === 'uploading') {
+    <div
+      class="rounded-2xl border-border bg-elevated flex flex-col items-center justify-center text-center border-2 relative w-full gap-4 h-46.5 px-6 pt-6 pb-4"
+    >
+      <app-dropzone-icon class="inline-block" [icon]="icon()"> </app-dropzone-icon>
+
+      <div>
+        <p class="text-base leading-relaxed text-text-secondary">{{ hint() }}</p>
+      </div>
+      <span
+        class="text-sage font-inter font-medium text-base leading-6 tracking-normal capitalize underline underline-offset-2 cursor-pointer"
+        >Click or drag to upload</span
+      >
+
+      <div class="flex items-center gap-3 w-full">
+        <div
+          class="flex-1 h-2 overflow-hidden rounded-full border border-green bg-elevated"
+          role="progressbar"
+          [attr.aria-valuenow]="progress()"
+          aria-valuemin="0"
+          aria-valuemax="100"
+        >
+          <div
+            class="h-full rounded-full bg-green transition-[width] duration-200 ease-linear"
+            [style.width]="progress() + '%'"
+          ></div>
+        </div>
+
+        <span
+          class="font-inter font-medium text-sm leading-6 tracking-normal capitalize text-green"
+        >
+          {{ progress() }}%
+        </span>
+      </div>
+    </div>
+  }
+
+  @if (state() === 'empty') {
+    <label
+      class="relative group flex flex-col w-full gap-6 rounded-2xl bg-elevated cursor-pointer items-center justify-center text-center hover:bg-card duration-300 transition-colors ease-out h-46.5 px-6 pt-6 pb-4"
+      [class.bg-elevated]="!showError()"
+      [class.bg-error-bg]="showError()"
+      [class.hover:bg-card]="!showError()"
+      [class.group-error]="showError()"
+      (mouseenter)="isHovered.set(true)"
+      (mouseleave)="isHovered.set(false)"
+      (dragover)="$event.preventDefault()"
+      (drop)="onDrop($event)"
+    >
+      <svg
+        class="absolute inset-0 w-full h-full pointer-events-none"
+        viewBox="0 0 640 186"
+        preserveAspectRatio="none"
+      >
+        <rect
+          x="1"
+          y="1"
+          width="638"
+          height="184"
+          rx="16"
+          fill="none"
+          stroke="#737D8C"
+          [class.stroke-error]="showError()"
+          [class.stroke-text-secondary]="!showError()"
+          stroke-width="2"
+          stroke-dasharray="11 8"
+          class="transition-colors duration-200 ease-out"
+        />
+      </svg>
+
+      <span
+        class="flex h-9 w-9 gap-2 items-center justify-center rounded-2xl border border-green-200 bg-card text-success transition-colors duration-200 ease-out mt-1.5"
+        aria-hidden="true"
+        [class.border-green-200]="!showError()"
+        [class.bg-card]="!showError()"
+        [class.text-success]="!showError()"
+        [class.border-error]="showError()"
+        [class.bg-error-bg]="showError()"
+        [class.text-error]="showError()"
+      >
+        <app-dropzone-icon [icon]="icon()" [error]="!!showError()"> </app-dropzone-icon>
+      </span>
+
+      <div class="min-h-12 flex items-center justify-center">
+        <p
+          class="text-base font-medium leading-6 text-center transition-colors duration-300 ease-out"
+          [class.text-error]="showError()"
+          [class.text-text-secondary]="!showError()"
+        >
+          {{ showError() ? error() : hint() }}
+        </p>
+      </div>
+
+      <span
+        class="text-base font-medium leading-6 tracking-normal capitalize underline text-green-dark underline-offset-2 mb-2"
+      >
+        Click or drag to upload
+      </span>
+
+      <input
+        type="file"
+        class="sr-only"
+        (change)="onChange($event)"
+        [accept]="accept() || 'image/png,image/jpeg'"
+      />
+    </label>
+  }
+</div>

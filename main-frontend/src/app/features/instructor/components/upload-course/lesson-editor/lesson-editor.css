@@ -1,0 +1,26 @@
+.lesson-editor__add svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+@media (max-width: 720px) {
+  .lesson-editor__input-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .lesson-editor__actions {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .lesson-editor__add {
+    width: 100%;
+  }
+}
+
+

@@ -1,0 +1,35 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.verification-stepper--centered ol {
+  position: relative;
+  width: 100%;
+}
+
+.verification-stepper--centered li {
+  position: relative;
+  z-index: 1;
+}
+
+.verification-stepper--centered li > span[aria-hidden='true'] {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 32px;
+  right: -32px;
+  height: 3px;
+  transform: translateY(-50%);
+}
+
+.verification-stepper--centered li:last-child > span[aria-hidden='true'] {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .verification-stepper--centered li > span[aria-hidden='true'] {
+    left: 20px;
+    right: -20px;
+  }
+}

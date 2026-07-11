@@ -1,0 +1,39 @@
+<div class="space-y-3">
+  @let dist = distribution();
+  @for (level of [5, 4, 3, 2, 1]; track level) {
+    @let count =
+      level === 5
+        ? dist.fiveStars
+        : level === 4
+          ? dist.fourStars
+          : level === 3
+            ? dist.threeStars
+            : level === 2
+              ? dist.twoStars
+              : dist.oneStar;
+    @let percent = maxCount() > 0 ? (count / maxCount()) * 100 : 0;
+    <div class="flex items-center gap-3">
+      <span class="flex items-center gap-1 text-sm font-medium text-text-muted w-8 shrink-0"
+        >{{ level
+        }}<svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+        >
+          <path
+            d="M5.72253 2.7267C6.73585 0.9089 7.24251 0 8 0C8.75749 0 9.26415 0.9089 10.2775 2.7267L10.5396 3.19699C10.8276 3.71355 10.9716 3.97183 11.196 4.14225C11.4205 4.31266 11.7001 4.37592 12.2593 4.50244L12.7684 4.61762C14.7361 5.06284 15.72 5.28546 15.9541 6.03819C16.1881 6.79092 15.5174 7.57526 14.1759 9.14394L13.8289 9.54978C13.4477 9.99555 13.2571 10.2184 13.1713 10.4942C13.0856 10.7699 13.1144 11.0673 13.172 11.662L13.2245 12.2035C13.4273 14.2965 13.5287 15.343 12.9159 15.8082C12.3031 16.2734 11.3819 15.8492 9.53946 15.0009L9.06281 14.7815C8.53926 14.5404 8.27748 14.4199 8 14.4199C7.72252 14.4199 7.46074 14.5404 6.93719 14.7815L6.46054 15.0009C4.61814 15.8492 3.69694 16.2734 3.08412 15.8082C2.4713 15.343 2.5727 14.2965 2.77552 12.2035L2.82799 11.662C2.88562 11.0673 2.91444 10.7699 2.82869 10.4942C2.74294 10.2184 2.55234 9.99555 2.17113 9.54978L1.82408 9.14394C0.482599 7.57526 -0.18814 6.79092 0.0459368 6.03819C0.280014 5.28546 1.26389 5.06284 3.23163 4.61762L3.74071 4.50244C4.29988 4.37592 4.57947 4.31266 4.80396 4.14225C5.02844 3.97183 5.17242 3.71355 5.46037 3.19699L5.72253 2.7267Z"
+            fill="#FFC314"
+          /></svg
+      ></span>
+      <div class="flex-1 h-3 bg-[#F0F0F0] rounded-full overflow-hidden">
+        <div
+          class="h-full bg-[#FFC314] rounded-full transition-all duration-500"
+          [style.width.%]="percent"
+        ></div>
+      </div>
+      <span class="text-sm text-text-secondary w-10 text-right shrink-0">{{ count }}</span>
+    </div>
+  }
+</div>

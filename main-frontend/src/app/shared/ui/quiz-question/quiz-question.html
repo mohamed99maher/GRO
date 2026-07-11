@@ -1,0 +1,14 @@
+<div class="quiz-card">
+  <span class="quiz-question-text">{{ question().questionText }}</span>
+  <div class="quiz-options-list">
+    @for (letter of letters; track letter; let i = $index) {
+      <app-quiz-answer-card
+        [letter]="letter"
+        [text]="question().options[i]"
+        [state]="getState(letter)"
+        [disabled]="selectedLetter() !== null"
+        (selected)="onSelect($event)"
+      />
+    }
+  </div>
+</div>

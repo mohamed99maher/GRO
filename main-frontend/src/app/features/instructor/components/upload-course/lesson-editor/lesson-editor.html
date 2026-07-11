@@ -1,0 +1,62 @@
+<div class="lesson-editor flex flex-col gap-4 w-full">
+  <div class="lesson-editor__panel flex flex-col gap-4 rounded-[8px] bg-white px-4 py-4 w-full">
+    <div class="lesson-editor__input-row flex items-center gap-4 w-full">
+      <label
+        class="text-[#737d8c] font-semibold text-[18px] leading-[32px] whitespace-nowrap min-w-[161px]"
+        for="lesson-{{ level().id }}"
+        >New Lesson :</label
+      >
+      <input
+        id="lesson-{{ level().id }}"
+        type="text"
+        class="flex-1 h-[56px] border-2 border-[#8abe9d] rounded-[12px] bg-white text-[#071c0f] px-6 font-medium text-[16px] outline-none placeholder:text-color-text-tertiary focus:border-[#0bac47] transition-colors"
+        [(ngModel)]="level().draftLesson.title"
+        placeholder="Lesson name"
+      />
+    </div>
+
+    <div class="lesson-editor__actions flex items-center justify-end gap-6 min-h-[44px]">
+      <button
+        type="button"
+        class="lesson-editor__cancel border-0 bg-transparent text-[#071c0f] font-semibold text-[18px] leading-[32px] cursor-pointer hover:text-color-text-secondary transition-colors"
+        (click)="cancelLesson.emit()"
+      >
+        Cancel
+      </button>
+      <button
+        type="button"
+        class="lesson-editor__add inline-flex items-center justify-center gap-[8px] h-[56px] border-0 rounded-[8px] bg-[#0bac47] px-6 text-[#fcfef9] font-semibold text-[18px] leading-[32px] cursor-pointer shadow-none hover:opacity-90 transition-opacity"
+        (click)="addLesson.emit()"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="w-6 h-6 stroke-current"><path d="M12 5v14M5 12h14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        Add Lesson
+      </button>
+    </div>
+  </div>
+
+  <div
+    class="lesson-editor__radio-row flex items-center gap-6 min-h-[48px]"
+    role="radiogroup"
+    aria-label="Lesson access"
+  >
+    <label
+      class="inline-flex items-center gap-4 min-w-[102px] h-[48px] text-color-dark font-semibold text-[18px] leading-[30px] cursor-pointer group"
+    >
+      <div class="relative flex items-center justify-center">
+        <input type="radio" [(ngModel)]="level().draftLesson.access" value="paid" class="peer sr-only" />
+        <div class="w-6 h-6 border-2 border-[#737d8c] rounded-full bg-white flex items-center justify-center transition-all peer-checked:border-[#0bac47] after:content-[''] after:block after:w-3 after:h-3 after:rounded-full after:bg-[#0bac47] after:scale-0 peer-checked:after:scale-100 after:transition-transform after:duration-200"></div>
+      </div>
+      Paid
+    </label>
+    <label
+      class="inline-flex items-center gap-4 min-w-[102px] h-[48px] text-color-dark font-semibold text-[18px] leading-[30px] cursor-pointer group"
+    >
+      <div class="relative flex items-center justify-center">
+        <input type="radio" [(ngModel)]="level().draftLesson.access" value="free" class="peer sr-only" />
+        <div class="w-6 h-6 border-2 border-[#737d8c] rounded-full bg-white flex items-center justify-center transition-all peer-checked:border-[#0bac47] after:content-[''] after:block after:w-3 after:h-3 after:rounded-full after:bg-[#0bac47] after:scale-0 peer-checked:after:scale-100 after:transition-transform after:duration-200"></div>
+      </div>
+      Free
+    </label>
+  </div>
+
+</div>

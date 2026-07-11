@@ -1,0 +1,53 @@
+<div class="flex flex-col lg:flex-row items-stretch lg:items-start gap-8 w-full self-stretch">
+
+    <div
+        class="figma-card hidden sm:block h-[250px] lg:h-[385.738px] w-full lg:w-auto lg:flex-[1_0_0px] aspect-[482/385.74] bg-[#D3D3D3] bg-center bg-cover bg-no-repeat rounded-xl">
+    </div>
+    
+    <form [formGroup]="notificationsForm" (ngSubmit)="onSubmit()"
+        class="flex flex-1 lg:flex-initial shrink-0 flex-col items-start gap-6 rounded-xl bg-white p-4 sm:p-6 shadow-[0px_4px_2px_rgba(0,0,0,0.15)] w-full lg:max-w-[766px]">
+        
+        <p class="text-xl sm:text-2xl font-semibold capitalize text-[#071C0F]">
+            Notification Preferences
+        </p>
+
+        <div class="flex w-full flex-col items-start gap-4 sm:gap-6">
+            @for (option of options; track option.key) {
+            <div class="flex w-full items-center justify-between gap-4 sm:gap-6 rounded-xl bg-[#F8F9FA] px-4 sm:px-6 py-4">
+                
+                <div class="flex flex-1 flex-col items-start justify-center gap-1 sm:gap-2">
+                    <p class="text-sm sm:text-base font-medium capitalize leading-normal sm:leading-[30px] text-[#071C0F]">
+                        {{ option.title }}
+                    </p>
+                    <p class="text-xs sm:text-base font-medium capitalize leading-normal sm:leading-[30px] text-[#737D8C] max-w-md">
+                        {{ option.description }}
+                    </p>
+                </div>
+
+                <button type="button" role="switch" [attr.aria-checked]="notificationsForm.get(option.key)?.value"
+                    [attr.aria-label]="option.title" (click)="toggle(option.key)"
+                    class="flex h-8 w-[52px] shrink-0 items-center rounded-full border-2 px-1 transition-colors"
+                    [class.bg-[#0BAC47]]="notificationsForm.get(option.key)?.value"
+                    [class.border-[#0BAC47]]="notificationsForm.get(option.key)?.value"
+                    [class.justify-end]="notificationsForm.get(option.key)?.value"
+                    [class.bg-[#F8F9FA]]="!notificationsForm.get(option.key)?.value"
+                    [class.border-[#D1D1D1]]="!notificationsForm.get(option.key)?.value"
+                    [class.justify-start]="!notificationsForm.get(option.key)?.value">
+                    <span class="block size-6 rounded-full transition-colors"
+                        [class.bg-[#F8F9FA]]="notificationsForm.get(option.key)?.value"
+                        [class.bg-[#737D8C]]="!notificationsForm.get(option.key)?.value"></span>
+                </button>
+            </div>
+            }
+        </div>
+    </form>
+</div>
+    <div class="flex w-full items-center justify-end">
+      <button
+        type="button"
+        (click)="onSubmit()"
+        class="flex h-14 items-center justify-center gap-2 rounded-xl bg-[#0BAC47] px-6 py-2 text-lg font-semibold capitalize text-[#FCFEF9] transition-colors hover:bg-[#0A993F] disabled:cursor-not-allowed disabled:bg-[#8ABE9D]"
+      >
+        Save
+      </button>
+    </div>

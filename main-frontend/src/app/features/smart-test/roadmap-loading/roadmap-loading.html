@@ -1,0 +1,61 @@
+<!-- Loading Content -->
+<div class="min-h-[calc(100vh-96px)] bg-surface flex flex-col justify-center items-center p-6">
+  <div class="w-full  flex flex-col items-center gap-12">
+
+    <!-- Title & Progress Bar -->
+    <div class="w-full flex flex-col gap-4">
+      <div class="flex items-center gap-4">
+        <div class="h-1.5 w-12 rounded-full overflow-hidden shrink-0">
+          <div
+            class="w-full h-full object-cover transform rotate-180 scale-x-[-1] bg-gradient-to-r from-green to-lime">
+          </div>
+        </div>
+        <h1 class="text-2xl sm:text-[32px] font-bold text-text-primary leading-tight">
+          Creating Your Personalized Roadmap.....
+        </h1>
+      </div>
+
+      <!-- Progress row -->
+      <div class="flex items-center gap-3 px-16">
+        <div>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M14.0002 3L16.4402 5.34003L8.49023 5.32001C4.92023 5.32001 1.99023 8.25003 1.99023 11.84C1.99023 13.63 2.72022 15.26 3.90022 16.44"
+              stroke-green stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path
+              d="M10.0005 21.0001L7.56055 18.66L15.5105 18.6801C19.0805 18.6801 22.0105 15.75 22.0105 12.16C22.0105 10.37 21.2806 8.74006 20.1006 7.56006"
+              stroke-green stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="flex-1 h-2 bg-elevated border border-green rounded-full overflow-hidden p-px">
+          <div class="h-full bg-green rounded-full transition-all duration-300 ease-out"
+            [style.width.%]="progressPercent()"></div>
+        </div>
+        <span class="text-sm font-medium text-green whitespace-nowrap">{{ progressPercent() }}%</span>
+      </div>
+    </div>
+
+    <!-- Badge -->
+    <div
+      class="bg-success-bg border-2 border-mint rounded-full px-4 py-2 text-sm font-medium text-green capitalize">
+      Front-End Development
+    </div>
+
+    <!-- AI Bot Center Graphic & text -->
+    <div class="flex flex-col items-center gap-6 text-center max-w-[708px]">
+      <!-- Center Graphic -->
+      <div class="relative w-[320px] sm:w-[435px] h-[134px] sm:h-[182px] flex items-center justify-center">
+        <!-- We use the preloaded logo/illustration graphic in SVG format -->
+        <div
+          class="">
+          <img [src]="imgTeal" alt="GRO AI Logo" class="w-full h-full object-contain hover:scale-105 transition-transform duration-500 ease-out" />
+        </div>
+      </div>
+      <!-- Description -->
+      <p class="text-[20px] font-medium text-text-secondary leading-relaxed font-poppins">
+        Our AI is analyzing your assessment results and generating the best learning path for your current level.
+      </p>
+    </div>
+
+  </div>
+</div>

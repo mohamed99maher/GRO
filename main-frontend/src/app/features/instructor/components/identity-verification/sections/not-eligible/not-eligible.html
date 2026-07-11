@@ -1,0 +1,40 @@
+<main class="min-h-screen bg-surface px-4 py-10 sm:px-6 lg:px-20 font-inter">
+  <div class="mx-auto w-full">
+    <!-- Header -->
+    <header class="">
+      <div class="flex items-center gap-4">
+        <span class="w-12 h-1 rounded-[3px] main-linear shrink-0" aria-hidden="true"></span>
+        <h1
+          class="tracking-normal font-inter leading-none font-bold text-text-primary text-balance text-xl sm:text-2xl lg:text-3xl"
+        >
+          Profile Not Eligible Yet
+        </h1>
+      </div>
+      <p
+        class="capitalize h-8 mt-4 pl-16 text-base sm:text-lg leading-7 sm:leading-8 font-semibold text-text-secondary sm:pl-16 min-h-14 sm:min-h-8"
+      >
+        We encourage you to continue developing your skills and experience.
+        <br />
+        <span class="text-green">GRO</span> is always open when you're ready to try again.
+      </p>
+    </header>
+
+    <section class="mt-12 flex justify-center">
+      <img
+        src="/assets/images/not-eligible.png"
+        alt="Profile not eligible illustration"
+        class="h-auto w-full max-w-4xl"
+      />
+    </section>
+
+    <div class="mt-12 flex flex-col items-center justify-center sm:flex-row">
+      <button
+        type="button"
+        (click)="onBackToHome()"
+        class="inline-flex items-center justify-center w-full sm:w-52.75 h-14 px-6 py-2 gap-2 rounded-xl bg-green text-card font-semibold text-lg leading-8 capitalize text-center duration-300 ease-in-out hover:bg-green-dark cursor-pointer transition-all active:scale-[0.985] active:translate-y-px"
+      >
+        Home
+      </button>
+    </div>
+  </div>
+</main>

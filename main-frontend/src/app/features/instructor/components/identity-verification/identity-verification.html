@@ -1,0 +1,53 @@
+<main class="min-h-screen bg-surface px-4 py-10 sm:px-6 lg:px-20 font-inter">
+  <div class="mx-auto w-full">
+    <!-- Header -->
+    <header class="mb-6">
+      <div class="flex items-center gap-4">
+        <span class="w-12 h-1 rounded-[3px] main-linear shrink-0" aria-hidden="true"></span>
+        <h1
+          class="tracking-normal font-inter leading-none font-bold text-text-primary text-balance text-xl sm:text-2xl lg:text-3xl"
+        >
+          Verify Your Identity to Start Teaching
+        </h1>
+      </div>
+      <p
+        class="capitalize h-8 mt-4 pl-16 text-base sm:text-lg leading-7 sm:leading-8 font-semibold text-text-secondary sm:pl-16 min-h-14 sm:min-h-8"
+      >
+        To maintain a trusted learning environment, all instructors must complete identity
+        verification before publishing courses.
+      </p>
+    </header>
+
+    <app-verification-stepper [currentStep]="1" [totalSteps]="3" />
+
+    <div class="mt-10 flex justify-center">
+      <app-verification-steps-card [steps]="steps" class="w-full max-w-xl" />
+    </div>
+
+    <div class="mt-10 flex justify-center">
+      <button
+        (click)="startVerification()"
+        type="button"
+        class="text-lg w-full max-w-132 h-14 rounded-xl gap-2 py-2 px-6 bg-green text-card inline-flex items-center justify-center font-semibold hover:bg-green-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2 cursor-pointer transition-all duration-300 ease-in-out active:scale-[0.985] active:translate-y-px"
+      >
+        Start Verification
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M8.91003 19.92L15.43 13.4C16.2 12.63 16.2 11.37 15.43 10.6L8.91003 4.08002"
+            stroke="#FCFEF9"
+            stroke-width="1.5"
+            stroke-miterlimit="10"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </div>
+  </div>
+</main>

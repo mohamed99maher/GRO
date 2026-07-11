@@ -1,0 +1,21 @@
+<div class="bg-elevated flex flex-col gap-6 p-4 rounded-lg w-full max-w-[510px]">
+  <p class="capitalize font-semibold text-[18px] text-text-primary leading-8">
+    Tips before you start
+  </p>
+  <div class="bg-surface flex flex-col gap-6 p-6 rounded-xl">
+    @for (tip of tips; track tip.id) {
+      <div class="flex gap-3 items-center w-full">
+        <!-- Number Circle -->
+        <div class="bg-success-bg flex items-center justify-center rounded-full shrink-0 w-6 h-6">
+          <span class="font-medium text-green text-sm leading-6">{{ tip.id }}</span>
+        </div>
+        <!-- Tip Description -->
+        <div class="border-l border-green flex-1 pl-[9px] flex flex-col items-start">
+          <p class="capitalize font-medium text-base text-text-primary leading-[30px] w-full">
+            {{ tip.text }}
+          </p>
+        </div>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,161 @@
+<div class="min-h-screen bg-bg font-sans">
+  <div
+    class="relative bg-[url('/Texture-hero.svg')] bg-no-repeat bg-cover bg-top px-6 md:px-20 pt-12 md:pt-20 pb-16"
+  >
+    <div class="max-w-7xl mx-auto text-center">
+      <h1 class="text-4xl md:text-6xl lg:text-7xl font-semibold leading-tight tracking-tight">
+        @if (authService.isLoggedIn()) {
+          Glad You're Back,
+          <span class="bg-gradient-to-r from-green-500 to-lime bg-clip-text text-transparent">{{
+            authService.currentUser()?.firstName
+          }}</span>
+        } @else {
+          Learn Smarter With
+          <span class="bg-gradient-to-r from-green-500 to-lime bg-clip-text text-transparent"
+            >AI</span
+          >
+        }
+      </h1>
+      <p
+        class="mt-6 text-lg md:text-2xl font-semibold text-dark leading-relaxed max-w-[795px] mx-auto"
+      >
+        Experience tailored learning paths, AI-powered assistance, and structured support built
+        around your curriculum.
+      </p>
+
+      <div
+        class="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-6 max-w-[800px] mx-auto"
+      >
+        <a
+          routerLink="/my-learning"
+          class="group flex-1 inline-flex items-center justify-center h-14 px-8 rounded-xl border-2 border-green text-green font-semibold text-base bg-transparent hover:border-0 hover:bg-linear-to-b hover:from-green hover:to-lime hover:text-dark active:scale-95 transition-all duration-400"
+        >
+          <span class="mr-2">
+            <svg
+              class="w-0 h-0 opacity-0 group-hover:opacity-100 group-hover:w-5 group-hover:h-5 transition-opacity"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="2.5"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+              />
+            </svg>
+          </span>
+          Go to My Learning
+        </a>
+        <a
+          routerLink="/smart-test"
+          class="flex-1 inline-flex items-center justify-center h-14 px-8 rounded-xl bg-gradient-to-br from-green-500 to-lime text-dark font-semibold text-base hover:shadow-lg hover:shadow-lime/20 active:scale-95 transition-all"
+        >
+          Smart Test
+        </a>
+      </div>
+    </div>
+
+    <div class="py-6 mt-20 md:mt-32">
+      <div class="mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+          @for (item of achievements(); track item.label) {
+            <div
+              class="flex items-center gap-4 bg-white rounded-2xl p-6 shadow-[0_4px_8px_rgba(244,251,234,1)]"
+            >
+              <div
+                class="w-20 h-20 rounded-2xl bg-sage-light/20 flex items-center justify-center shrink-0"
+              >
+                @switch (item.label) {
+                  @case ('All Courses') {
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke-width="1.5"
+                      stroke="#0BAC47"
+                      class="w-10 h-10"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"
+                      />
+                    </svg>
+                  }
+                  @case ('All Students') {
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke-width="1.5"
+                      stroke="#0BAC47"
+                      class="w-10 h-10"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"
+                      />
+                    </svg>
+                  }
+                  @case ('Our Mentor') {
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke-width="1.5"
+                      stroke="#0BAC47"
+                      class="w-10 h-10"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm0 0h-1.5m1.5 0v-2.25"
+                      />
+                    </svg>
+                  }
+                  @case ('Roadmaps') {
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke-width="1.5"
+                      stroke="#0BAC47"
+                      class="w-10 h-10"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M9 6.75V15m6-6v8.25m.503 3.498 4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 0 0-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0Z"
+                      />
+                    </svg>
+                  }
+                }
+              </div>
+              <div>
+                <p class="text-4xl md:text-5xl font-bold text-green leading-none">
+                  {{ item.count }}
+                </p>
+                <p class="text-lg md:text-xl text-text-secondary mt-1">{{ item.label }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mx-auto w-full px-6 md:px-20">
+    <app-about />
+
+    <app-trending-courses></app-trending-courses>
+
+    <app-highlights></app-highlights>
+
+    <app-categories-scroll></app-categories-scroll>
+
+    <app-faqs></app-faqs>
+  </div>
+</div>

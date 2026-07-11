@@ -1,0 +1,75 @@
+<div
+  class="fixed inset-0 z-9999 flex items-center justify-center bg-black/50 transition-opacity duration-200"
+>
+  <div
+    class="w-180 max-w-[90vw] rounded-xl bg-white p-10 flex flex-col gap-10 shadow-2xl transition-all duration-250 ease-out"
+  >
+    <div class="flex justify-center">
+      <div class="relative w-20 h-20">
+        <div
+          class="absolute inset-0 rounded-full border-[3px] border-transparent border-t-[#0BAC47] border-r-[#0BAC47] animate-spin"
+        ></div>
+
+        <div class="absolute inset-3 flex items-center justify-center">
+          <svg
+            width="40"
+            height="40"
+            viewBox="0 0 56 56"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M21.0013 51.3332H16.3346C7.0013 51.3332 4.66797 48.9998 4.66797 39.6665V16.3332C4.66797 6.99984 7.0013 4.6665 16.3346 4.6665H19.8346C23.3346 4.6665 24.1047 5.6932 25.4347 7.46653L28.9347 12.1332C29.8214 13.2999 30.3346 13.9998 32.668 13.9998H39.668C49.0013 13.9998 51.3346 16.3332 51.3346 25.6665V30.3332"
+              stroke="#0BAC47"
+              stroke-width="3.5"
+              stroke-miterlimit="10"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M32.1086 42.7466C26.6253 43.1433 26.6253 51.0766 32.1086 51.4732H45.0819C46.6453 51.4732 48.1853 50.8899 49.3286 49.8399C53.1786 46.4799 51.1252 39.7599 46.0619 39.1299C44.2419 28.1865 28.422 32.3399 32.1553 42.7699"
+              stroke="#0BAC47"
+              stroke-width="3.5"
+              stroke-miterlimit="10"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center flex flex-col gap-10">
+      <h2 class="text-3xl font-bold text-dark self-stretch text-center justify-start">
+        Uploading your files...
+      </h2>
+
+      <p
+        class="text-center justify-start text-text-secondary text-lg font-semibold font-['Inter'] capitalize leading-8"
+      >
+        Please wait while we securely upload your CV and video introduction.This may take a few
+        moments depending on your internet connection.
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <div class="h-2 rounded-full bg-white overflow-hidden border-[0.5px] border-green">
+        <div
+          class="h-full bg-[#0BAC47] transition-all duration-300"
+          [style.width.%]="progress()"
+        ></div>
+      </div>
+
+      <p class="text-center text-[#0BAC47] font-semibold">{{ progress() }}%</p>
+    </div>
+
+    <div>
+      <hr class="text-text-tertiary" />
+      <p
+        class="self-stretch text-center justify-center text-error text-sm font-medium font-['Inter'] capitalize leading-6 mt-6"
+      >
+        Please do not close or refresh this page.
+      </p>
+    </div>
+  </div>
+</div>

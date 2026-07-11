@@ -1,0 +1,105 @@
+<!--
+  Pricing Footer (Price Roadmap)
+  Source: Figma node 804:18072 "Price (Roadmap)"
+  Sticky bottom bar with course preview thumbnail, stats, discount badge,
+  pricing, and Save/Buy actions.
+-->
+@let summaryData = summary();
+<div class="relative flex w-full items-center justify-center gap-10 rounded-xl bg-elevated p-6">
+  <!-- Discount badge -->
+  @if (summaryData.discountLabel) {
+  <div class="absolute left-[-8px] top-[-2px] h-14 w-[161px] z-10">
+    <div class="flex h-12 items-center justify-center rounded-br-lg rounded-tr-lg bg-warning px-6 py-2">
+      <span class="whitespace-nowrap text-base font-medium leading-[30px] text-dark">
+        {{ summaryData.discountLabel }}
+      </span>
+    </div>
+  </div>
+  }
+
+  <!-- Thumbnail + stats -->
+  <div class="flex items-center justify-center gap-6">
+    <div class="relative h-[178px] w-[222px] shrink-0">
+      <div
+        class="absolute inset-0 -translate-x-1 -translate-y-1 rounded-[7px] bg-white shadow-elevated">
+      </div>
+      <img [src]="summaryData.previewImageUrl" alt="Course preview"
+        class="absolute inset-0 h-full w-full rounded-[7px] object-cover" />
+    </div>
+
+    <div class="flex h-[140px] w-[300px] flex-col items-start justify-between">
+      <p class="w-full text-2xl font-semibold capitalize leading-8 text-dark">
+        {{ summaryData.coursesCount }}
+      </p>
+
+      <div class="flex items-center justify-center gap-2">
+        <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2" class="stroke-text-secondary" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <rect x="3" y="6" width="18" height="14" rx="2" class="stroke-text-secondary" stroke-width="1.5" />
+          <path d="M3 11h18" class="stroke-text-secondary" stroke-width="1.5" />
+        </svg>
+        <span class="whitespace-nowrap text-center text-base font-medium capitalize leading-[30px] text-text-secondary">
+          {{ summaryData.lecturesCount }}
+        </span>
+      </div>
+
+      <div class="flex items-center justify-center gap-2">
+        <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="9" class="stroke-text-secondary" stroke-width="1.5" />
+          <path d="M12 7v5l3 3" class="stroke-text-secondary" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="whitespace-nowrap text-center text-base font-medium capitalize leading-[30px] text-text-secondary">
+          {{ summaryData.totalHours }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Price + actions -->
+  <div class="flex h-[184px] flex-1 flex-col items-end justify-between">
+    <div class="flex flex-col items-center gap-2 whitespace-nowrap">
+      <div class="flex flex-col items-center gap-1">
+        <span class="text-sm font-medium capitalize text-text-secondary line-through [text-decoration-skip-ink:none]">
+          {{ summaryData.originalPrice }}
+        </span>
+        <span class="text-[32px] font-bold leading-normal text-green">
+          {{ summaryData.price }}
+        </span>
+      </div>
+      @if (summaryData.accessNote) {
+      <p class="text-right text-sm font-medium capitalize leading-6 text-text-secondary">
+        {{ summaryData.accessNote }}
+      </p>
+      }
+    </div>
+
+    <div class="flex w-full items-start gap-6">
+      <button type="button" (click)="onSaveToLearning()"
+        class="flex h-14 flex-1 items-center justify-center gap-2 rounded-xl border-2 border-solid border-green bg-bg px-6 py-2 hover:opacity-90 active:scale-95 transition-all">
+        <span class="whitespace-nowrap text-center text-lg font-semibold capitalize leading-8 text-green">
+          Save to My Learning
+        </span>
+      </button>
+
+      <button type="button" (click)="onBuyRoadmap()"
+        class="flex h-14 flex-1 items-center justify-center gap-2 rounded-xl bg-green px-6 py-2 hover:opacity-90 active:scale-95 transition-all">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M7.5 7.66952V6.69952C7.5 4.44952 9.31 2.23952 11.56 2.02952C14.24 1.76952 16.5 3.87952 16.5 6.50952V7.88952"
+            class="stroke-bg" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" />
+          <path
+            d="M9.0008 22H15.0008C19.0208 22 19.7408 20.39 19.9508 18.43L20.7008 12.43C20.9708 9.99 20.2708 8 16.0008 8H8.0008C3.7308 8 3.0308 9.99 3.3008 12.43L4.0508 18.43C4.2608 20.39 4.9808 22 9.0008 22Z"
+            class="stroke-bg" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M15.4945 12H15.5035" class="stroke-bg" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path d="M8.49451 12H8.50349" class="stroke-bg" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+        <span class="whitespace-nowrap text-center text-lg font-semibold capitalize leading-8 text-bg hover:opacity-90 active:scale-95 transition-all">
+          Buy Full Roadmap
+        </span>
+      </button>
+    </div>
+  </div>
+</div>

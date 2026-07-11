@@ -1,0 +1,79 @@
+<section class="w-full max-w-195 bg-white p-6 rounded-2xl">
+   <div class="mb-6"> 
+    <h2 class="text-2xl font-bold text-gray-900 leading-none tracking-tight mb-2">1. Create an Account</h2>
+     <p class="text-xs text-[#737D8C] leading-normal font-medium capitalize"> A GRO Account is required to access your courses. By signing up, you agree to our Terms of Use and Privacy Policy. </p> </div> 
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6"> 
+      <button type="button" class=" size-6 shrink-0 flex items-center justify-center gap-3 w-full h-12 rounded-xl border border-[#0BAC47] font-semibold text-sm text-[#0BAC47] hover:bg-green-50 transition cursor-pointer px-4"> 
+         
+        <app-checkout-icons name="apple" class="size-6 shrink-0"></app-checkout-icons> 
+        <span>Sign Up With Icloud</span> </button> 
+        <button type="button" 
+  (click)="googleAuth()"
+  [disabled]="googleLoading()"
+   class="flex items-center justify-center gap-3 w-full h-12 rounded-xl border border-[#0BAC47] font-semibold text-sm text-[#0BAC47] hover:bg-green-50 transition cursor-pointer px-4">
+            <span>
+    {{ googleLoading() ? 'Opening Google...' : 'Sign Up With Google' }}
+       </span> 
+    
+  <app-checkout-icons name="google" class="size-6 shrink-0"></app-checkout-icons>
+           </button> 
+          </div> 
+           <div class="relative flex py-4 items-center mb-6"> 
+            <div class="grow border-t border-gray-200"></div> 
+            <span class="shrink mx-4 text-sm font-medium text-gray-500">Or</span> 
+           <div class="grow border-t border-gray-200"></div>
+           </div>
+           <form [formGroup]="accountForm" (ngSubmit)="handleContinue()" class="space-y-4"> 
+              @if (error(); as msg) {
+      <div class="rounded-[12px] border border-error/30 bg-error-bg px-4 py-3 text-sm font-medium leading-6 text-error">
+        {{ msg }}
+      </div>
+      }
+            <div class="relative flex items-center">
+             <span class="absolute left-4 flex items-center pointer-events-none text-[#737D8C]">
+               <app-checkout-icons name="user" class="size-5 shrink-0"></app-checkout-icons> 
+</span> 
+<input type="text" formControlName="fullName" placeholder="Full Name e.g. Noha Abdelmeged" class="w-full h-14 pl-12 pr-12 bg-white border-2 rounded-xl text-base outline-none transition placeholder:text-[#D1D1D1]" [ngClass]="accountForm.get('fullName')?.valid && accountForm.get('fullName')?.dirty ? 'border-[#0BAC47]' : 'border-[#737D8C]'" /> @if (accountForm.get('fullName')?.valid && accountForm.get('fullName')?.dirty) { <span class="absolute right-4 flex items-center pointer-events-none">
+   <app-checkout-icons name="verify" class="size-5"></app-checkout-icons>
+   </span> }
+   </div> 
+   <div class="relative flex items-center">
+
+     <span class="absolute left-4 flex items-center pointer-events-none text-[#737D8C]"> 
+      <app-checkout-icons name="email" class="size-5 shrink-0"></app-checkout-icons>
+     </span> 
+     <input type="email" formControlName="email" placeholder="Email@Example.Com" class="w-full h-14 pl-12 pr-12 bg-white border-2 rounded-xl text-base outline-none transition placeholder:text-[#D1D1D1]" [ngClass]="accountForm.get('email')?.valid && accountForm.get('email')?.dirty ? 'border-[#0BAC47]' : 'border-[#737D8C]'" /> 
+     @if (accountForm.get('email')?.valid && accountForm.get('email')?.dirty) { 
+      <span class="absolute right-4 flex items-center pointer-events-none">
+         <app-checkout-icons name="verify" class="size-5"></app-checkout-icons> 
+        </span> } 
+      </div> 
+      <div class="relative flex items-center"> 
+        <span class="absolute left-4 flex items-center pointer-events-none text-[#737D8C]"> 
+          <app-checkout-icons name="key" class="size-5 shrink-0"></app-checkout-icons> 
+        </span>
+         <input [type]="passwordVisible() ? 'text' : 'password'"
+            formControlName="password"
+          
+   placeholder="Password" class="w-full h-14 pl-12 pr-12 bg-white border-2 rounded-xl text-base outline-none transition placeholder:text-[#D1D1D1] focus:border-[#0BAC47]" 
+         [ngClass]="accountForm.get('password')?.valid && accountForm.get('password')?.dirty ? 'border-[#0BAC47]' : 'border-[#737D8C]'" /> 
+         @if (accountForm.get('password')?.valid && accountForm.get('password')?.dirty)
+          { <span class="absolute right-4 flex items-center pointer-events-none"> 
+            <app-checkout-icons name="verify" class="size-5"></app-checkout-icons> 
+          </span> }
+         </div>
+          <button type="submit"
+           
+    [disabled]="accountForm.invalid || loading()" 
+     [ngClass]="accountForm.valid ? 'bg-[#0BAC47] cursor-pointer' : 'bg-[#83B995] cursor-not-allowed'" class="w-full h-12 mt-6 text-white rounded-xl font-semibold capitalize flex items-center justify-center gap-2 transition-all duration-300"> 
+          {{ loading() ? 'Creating...' : 'Continue' }} 
+        </button>
+       </form>
+        <div class="text-right mt-4">
+           <p class="text-xs font-semibold text-[#737D8C]"> Already Have A GRO Account? 
+            <a 
+    [routerLink]="['/auth/sign-in']"
+    [queryParams]="{ returnUrl: '/checkout' }"
+     class="text-[#0BAC47] hover:underline font-bold cursor-pointer">Sign In</a> 
+          </p> </div>
+           </section>

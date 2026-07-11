@@ -1,0 +1,89 @@
+.course-builder {
+  --sidebar-width: 256px;
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  gap: 40px;
+  transition: grid-template-columns 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: grid-template-columns;
+}
+
+.course-builder--sidebar-collapsed {
+  --sidebar-width: 88px;
+}
+
+.course-builder__content {
+  display: grid;
+  min-width: 0;
+  grid-template-rows: 117px 64px auto 56px;
+  gap: 40px;
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.course-builder__stepper ::ng-deep nav {
+  width: 100%;
+  padding: 0;
+}
+
+.course-builder__stepper ::ng-deep span.rounded-full {
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  color: #ffffff;
+  font: 700 32px/1 Inter, sans-serif;
+}
+
+.course-builder__stepper ::ng-deep .bg-success {
+  background: #48b753;
+}
+
+.course-builder__stepper ::ng-deep .bg-border {
+  background: #cfcfcf;
+}
+
+.course-builder__stepper ::ng-deep .h-0\.75 {
+  height: 3px;
+  background: #d4d4d4;
+}
+
+.course-builder__course-header svg,
+.course-builder__next svg,
+.course-builder__draft svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 900px) {
+  .course-builder {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 16px;
+  }
+
+  .course-builder__content {
+    grid-template-rows: auto;
+    gap: 32px;
+  }
+
+  .course-builder__course-header,
+  .course-builder__actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .course-builder__course-header button,
+  .course-builder__back,
+  .course-builder__next-group,
+  .course-builder__next {
+    width: 100%;
+  }
+
+  .course-builder__next-group {
+    justify-content: space-between;
+  }
+}

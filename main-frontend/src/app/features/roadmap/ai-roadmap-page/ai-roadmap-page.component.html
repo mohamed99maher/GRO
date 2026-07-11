@@ -1,0 +1,59 @@
+@if (loading()) {
+  <div class="flex w-full items-center justify-center py-20">
+    <p class="text-lg font-medium text-text-secondary">Loading your roadmap...</p>
+  </div>
+} @else if (error()) {
+  <div class="flex w-full items-center justify-center py-20">
+    <p class="text-lg font-medium text-red-500">{{ error() }}</p>
+  </div>
+} @else {
+  <div class="flex w-full flex-col items-start gap-6">
+    <app-roadmap-results-card
+      class="w-full shrink-0"
+      [title]="roadmapTitle()"
+      [currentLevel]="studentLevel()"
+      [coursesCount]="coursesCount()"
+      [score]="lastExamScore()"
+      (reviewClick)="onReviewTest()"
+    ></app-roadmap-results-card>
+
+    @if (roadmapId()) {
+      <div class="w-full flex justify-end px-16">
+        <button
+          (click)="onViewDetails()"
+          class="flex items-center gap-2 text-green hover:text-green-dark font-semibold text-base transition-colors duration-200 cursor-pointer"
+        >
+          Continue to Details
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+            <path d="M8.91 19.92L15.43 13.4C16.2 12.63 16.2 11.37 15.43 10.6L8.91 4.08" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    }
+
+    <div class="w-full shrink-0 bg-white">
+      <app-section-heading title="Roadmap"></app-section-heading>
+    </div>
+
+    <div class="flex w-full flex-col items-start gap-6 pl-0 md:pl-16">
+      @for (step of steps(); track step.stepNumber) {
+        <app-roadmap-step-card
+          [step]="step"
+          (change)="onChangeStep($event)"
+          (addToCart)="onAddToCart($event)"
+          (save)="onSaveCourse($event)"
+          class="w-full"
+        ></app-roadmap-step-card>
+      }
+    </div>
+
+    @if (showPricingFooter()) {
+      <app-pricing-footer
+        [summary]="pricingSummary()!"
+        (saveToLearning)="onSaveToLearning()"
+        (buyRoadmap)="onBuyRoadmap()"
+        class="w-full shrink-0"
+      ></app-pricing-footer>
+    }
+  </div>
+}

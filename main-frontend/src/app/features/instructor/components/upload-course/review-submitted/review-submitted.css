@@ -1,0 +1,139 @@
+.review-submitted {
+  --sidebar-width: 256px;
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  gap: 40px;
+  transition: grid-template-columns 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.review-submitted--sidebar-collapsed {
+  --sidebar-width: 88px;
+}
+
+.review-submitted__content {
+  display: grid;
+  grid-template-rows: 117px auto;
+  gap: 40px;
+  min-width: 0;
+}
+
+.review-submitted__illustration {
+  position: relative;
+  width: 538px;
+  height: 450px;
+  overflow: hidden;
+  background: linear-gradient(#ffffff, #ffffff);
+}
+
+.review-submitted__timer {
+  position: absolute;
+  top: 36px;
+  left: 300px;
+  display: grid;
+  place-items: center;
+  width: 124px;
+  height: 124px;
+  border: 2px dashed #9ca3af;
+  border-radius: 50%;
+  color: #111111;
+  font-size: 56px;
+}
+
+.review-submitted__timer::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 8px solid transparent;
+  border-left-color: #0abf53;
+  border-top-color: #0abf53;
+  border-radius: 50%;
+  transform: rotate(35deg);
+}
+
+.review-submitted__person {
+  position: absolute;
+  left: 124px;
+  bottom: 42px;
+  width: 140px;
+  height: 230px;
+  border-radius: 75px 75px 20px 20px;
+  background: #111111;
+}
+
+.review-submitted__person::before {
+  content: "";
+  position: absolute;
+  top: -78px;
+  left: 36px;
+  width: 72px;
+  height: 88px;
+  border: 3px solid #111111;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.review-submitted__laptop {
+  position: absolute;
+  right: 72px;
+  bottom: 78px;
+  width: 194px;
+  height: 96px;
+  border: 3px solid #111111;
+  border-radius: 10px;
+  transform: skewX(-8deg);
+}
+
+.review-submitted__doc,
+.review-submitted__shield {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 2px solid #111111;
+  background: #ffffff;
+  color: #0abf53;
+  font: 800 22px/1 Inter, sans-serif;
+}
+
+.review-submitted__doc {
+  top: 180px;
+  left: 276px;
+  border-radius: 8px;
+}
+
+.review-submitted__shield {
+  top: 178px;
+  right: 62px;
+  border-radius: 18px 18px 28px 28px;
+}
+
+.review-submitted__primary svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+@media (max-width: 1100px) {
+  .review-submitted__actions {
+    grid-template-columns: 1fr;
+    width: min(100%, 420px);
+  }
+}
+
+@media (max-width: 900px) {
+  .review-submitted {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .review-submitted__content {
+    grid-template-rows: auto;
+  }
+
+  .review-submitted__illustration {
+    width: min(100%, 538px);
+  }
+}

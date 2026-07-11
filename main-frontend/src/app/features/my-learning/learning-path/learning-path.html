@@ -1,0 +1,16 @@
+@if (loading()) {
+  <div class="flex justify-center py-20">
+    <div class="w-8 h-8 border-2 border-green border-t-transparent rounded-full animate-spin"></div>
+  </div>
+} @else if (learningPaths().length === 0) {
+  <div class="text-center py-20">
+    <p class="text-text-secondary text-lg">No learning paths yet.</p>
+    <p class="text-text-muted text-sm mt-2">Take an assessment to generate your personalized learning path!</p>
+  </div>
+} @else {
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    @for (path of learningPaths(); track path.id) {
+      <app-learning-path-card [learningPath]="path" />
+    }
+  </div>
+}

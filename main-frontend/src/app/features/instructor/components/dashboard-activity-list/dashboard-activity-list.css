@@ -1,0 +1,9 @@
+@media (max-width: 560px) {
+  .activity-panel li {
+    grid-template-columns: 12px minmax(0, 1fr);
+  }
+
+  .activity-panel time {
+    grid-column: 2;
+  }
+}

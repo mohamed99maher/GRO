@@ -1,0 +1,40 @@
+<main class="instructor-overview font-inter bg-white min-h-[900px] pt-10 pb-10 pr-20 pl-12"
+  [class.instructor-overview--sidebar-collapsed]="sidebarCollapsed()">
+  <app-instructor-sidebar [collapsed]="sidebarCollapsed()" [items]="navItems" (collapseToggle)="toggleSidebar()" />
+
+  <section class="instructor-overview__content flex flex-col gap-8">
+    <!-- Welcome Heading -->
+    <div class="flex items-start justify-between w-full" [style.background-image]="'url(/Bg.svg)'"
+      [style.background-size]="'cover'">
+      <div class="flex flex-col gap-2 items-start w-full">
+        <h1 class="m-0 text-[#071c0f] font-bold text-[32px] leading-normal">
+          Welcome back, <span class="text-green">{{ overviewData()?.firstName || 'Instructor' }}</span>
+        </h1>
+        <p class="m-0 text-slate font-medium text-base">
+          Everything you need to manage and grow your courses.
+        </p>
+      </div>
+    </div>
+
+    <!-- Overview Stats wrapped in light gray container -->
+    <div class="bg-[#f8f9fa] p-4 rounded-[12px] w-full">
+      <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" aria-label="Instructor overview statistics">
+        @for (stat of stats(); track stat.label) {
+        <app-overview-stat-card [stat]="stat" />
+        }
+      </section>
+    </div>
+
+    <!-- Leaderboard -->
+    <section class="flex flex-col gap-6">
+      <div class="flex flex-col items-start w-full">
+        <h2 class="m-0 text-[#071c0f] font-bold text-[32px] leading-normal">
+          Course Leaderboard
+        </h2>
+      </div>
+
+      <app-leaderboard-table [rows]="filteredLeaderboard()" [searchTerm]="searchTerm()"
+        (searchTermChange)="searchTerm.set($event)" />
+    </section>
+  </section>
+</main>

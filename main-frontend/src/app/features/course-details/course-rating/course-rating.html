@@ -1,0 +1,113 @@
+<div class="p-6">
+  @if (isLoading()) {
+    <div class="flex items-center justify-center py-8">
+      <div
+        class="w-8 h-8 border-2 border-green border-t-transparent rounded-full animate-spin"
+      ></div>
+    </div>
+  } @else {
+    <!-- Rating Distribution Bars -->
+    @if (distribution(); as dist) {
+      <div class="flex flex-col md:flex-row gap-8 md:gap-16 pb-6 border-b border-[#F0F0F0]">
+        <!-- Left: Rating Summary -->
+        <div class="flex flex-col items-center shrink-0">
+          <span class="text-[24px] font-bold text-[#FFC314] leading-none"
+            >{{ averageRating().toFixed(1) }}
+            <span class="text-text-muted text-sm font-semibold">({{ ratingCount() }})</span></span
+          >
+          <div class="flex items-center gap-1 mt-2">
+            @for (state of stars(); track $index) {
+              @if (state === 'full') {
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                >
+                  <path
+                    d="M5.72253 2.7267C6.73585 0.9089 7.24251 0 8 0C8.75749 0 9.26415 0.9089 10.2775 2.7267L10.5396 3.19699C10.8276 3.71355 10.9716 3.97183 11.196 4.14225C11.4205 4.31266 11.7001 4.37592 12.2593 4.50244L12.7684 4.61762C14.7361 5.06284 15.72 5.28546 15.9541 6.03819C16.1881 6.79092 15.5174 7.57526 14.1759 9.14394L13.8289 9.54978C13.4477 9.99555 13.2571 10.2184 13.1713 10.4942C13.0856 10.7699 13.1144 11.0673 13.172 11.662L13.2245 12.2035C13.4273 14.2965 13.5287 15.343 12.9159 15.8082C12.3031 16.2734 11.3819 15.8492 9.53946 15.0009L9.06281 14.7815C8.53926 14.5404 8.27748 14.4199 8 14.4199C7.72252 14.4199 7.46074 14.5404 6.93719 14.7815L6.46054 15.0009C4.61814 15.8492 3.69694 16.2734 3.08412 15.8082C2.4713 15.343 2.5727 14.2965 2.77552 12.2035L2.82799 11.662C2.88562 11.0673 2.91444 10.7699 2.82869 10.4942C2.74294 10.2184 2.55234 9.99555 2.17113 9.54978L1.82408 9.14394C0.482599 7.57526 -0.18814 6.79092 0.0459368 6.03819C0.280014 5.28546 1.26389 5.06284 3.23163 4.61762L3.74071 4.50244C4.29988 4.37592 4.57947 4.31266 4.80396 4.14225C5.02844 3.97183 5.17242 3.71355 5.46037 3.19699L5.72253 2.7267Z"
+                    fill="#FFC314"
+                  />
+                </svg>
+              } @else if (state === 'half') {
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                >
+                  <defs>
+                    <linearGradient [id]="'half-star-' + $index">
+                      <stop offset="50%" stop-color="#FFC314" />
+                      <stop offset="50%" stop-color="#D1D1D3" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M5.72253 2.7267C6.73585 0.9089 7.24251 0 8 0C8.75749 0 9.26415 0.9089 10.2775 2.7267L10.5396 3.19699C10.8276 3.71355 10.9716 3.97183 11.196 4.14225C11.4205 4.31266 11.7001 4.37592 12.2593 4.50244L12.7684 4.61762C14.7361 5.06284 15.72 5.28546 15.9541 6.03819C16.1881 6.79092 15.5174 7.57526 14.1759 9.14394L13.8289 9.54978C13.4477 9.99555 13.2571 10.2184 13.1713 10.4942C13.0856 10.7699 13.1144 11.0673 13.172 11.662L13.2245 12.2035C13.4273 14.2965 13.5287 15.343 12.9159 15.8082C12.3031 16.2734 11.3819 15.8492 9.53946 15.0009L9.06281 14.7815C8.53926 14.5404 8.27748 14.4199 8 14.4199C7.72252 14.4199 7.46074 14.5404 6.93719 14.7815L6.46054 15.0009C4.61814 15.8492 3.69694 16.2734 3.08412 15.8082C2.4713 15.343 2.5727 14.2965 2.77552 12.2035L2.82799 11.662C2.88562 11.0673 2.91444 10.7699 2.82869 10.4942C2.74294 10.2184 2.55234 9.99555 2.17113 9.54978L1.82408 9.14394C0.482599 7.57526 -0.18814 6.79092 0.0459368 6.03819C0.280014 5.28546 1.26389 5.06284 3.23163 4.61762L3.74071 4.50244C4.29988 4.37592 4.57947 4.31266 4.80396 4.14225C5.02844 3.97183 5.17242 3.71355 5.46037 3.19699L5.72253 2.7267Z"
+                    [attr.fill]="'url(#half-star-' + $index + ')'"
+                  />
+                </svg>
+              } @else {
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                >
+                  <path
+                    d="M5.72253 2.7267C6.73585 0.9089 7.24251 0 8 0C8.75749 0 9.26415 0.9089 10.2775 2.7267L10.5396 3.19699C10.8276 3.71355 10.9716 3.97183 11.196 4.14225C11.4205 4.31266 11.7001 4.37592 12.2593 4.50244L12.7684 4.61762C14.7361 5.06284 15.72 5.28546 15.9541 6.03819C16.1881 6.79092 15.5174 7.57526 14.1759 9.14394L13.8289 9.54978C13.4477 9.99555 13.2571 10.2184 13.1713 10.4942C13.0856 10.7699 13.1144 11.0673 13.172 11.662L13.2245 12.2035C13.4273 14.2965 13.5287 15.343 12.9159 15.8082C12.3031 16.2734 11.3819 15.8492 9.53946 15.0009L9.06281 14.7815C8.53926 14.5404 8.27748 14.4199 8 14.4199C7.72252 14.4199 7.46074 14.5404 6.93719 14.7815L6.46054 15.0009C4.61814 15.8492 3.69694 16.2734 3.08412 15.8082C2.4713 15.343 2.5727 14.2965 2.77552 12.2035L2.82799 11.662C2.88562 11.0673 2.91444 10.7699 2.82869 10.4942C2.74294 10.2184 2.55234 9.99555 2.17113 9.54978L1.82408 9.14394C0.482599 7.57526 -0.18814 6.79092 0.0459368 6.03819C0.280014 5.28546 1.26389 5.06284 3.23163 4.61762L3.74071 4.50244C4.29988 4.37592 4.57947 4.31266 4.80396 4.14225C5.02844 3.97183 5.17242 3.71355 5.46037 3.19699L5.72253 2.7267Z"
+                    fill="#D1D1D3"
+                  />
+                </svg>
+              }
+            }
+          </div>
+          <p class="text-text-secondary text-base font-medium mt-2">Course Rating</p>
+        </div>
+
+        <app-rate-bars [distribution]="dist" />
+      </div>
+    }
+
+    <!-- Student Reviews -->
+    <div class="mt-6">
+      <h3 class="text-xl font-bold text-dark mb-4">Student Reviews</h3>
+
+      @if (ratings().length === 0) {
+        <p class="text-text-muted text-sm py-4">No reviews yet.</p>
+      } @else {
+        <div class="divide-y divide-[#F0F0F0]">
+          @for (rating of ratings(); track rating.id) {
+            <app-rate-comment [rating]="rating" />
+          }
+        </div>
+
+        <!-- Pagination -->
+        @if (metadata(); as meta) {
+          <div class="flex items-center justify-center gap-4 mt-6">
+            <button
+              class="px-4 py-2 text-sm font-medium rounded-lg border border-[#D1D1D3] text-dark disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#F8F9FA] transition-colors"
+              [disabled]="!meta.hasPrevious"
+              (click)="changePage(meta.currentPage - 1)"
+            >
+              Previous
+            </button>
+            <span class="text-sm text-text-secondary">
+              Page {{ meta.currentPage }} of {{ meta.totalPages }}
+            </span>
+            <button
+              class="px-4 py-2 text-sm font-medium rounded-lg border border-[#D1D1D3] text-dark disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#F8F9FA] transition-colors"
+              [disabled]="!meta.hasNext"
+              (click)="changePage(meta.currentPage + 1)"
+            >
+              Next
+            </button>
+          </div>
+        }
+      }
+    </div>
+  }
+</div>

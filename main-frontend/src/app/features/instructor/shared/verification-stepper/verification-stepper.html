@@ -1,0 +1,28 @@
+<nav
+  class="verification-stepper px-4 sm:px-8 lg:px-16"
+  [class.verification-stepper--centered]="connectorMode() === 'centered'"
+  aria-label="Verification progress"
+>
+  <ol class="flex items-center">
+    @for (step of stepsArray(); track $index; let i = $index; let last = $last) {
+      <li class="flex items-center" [class.flex-1]="!last">
+        <span
+          class="p-5 flex shrink-0 items-center justify-center rounded-full font-bold leading-none tracking-normal text-center text-surface h-4 w-4 text-lg sm:h-6 sm:w-6 sm:text-base lg:h-12 lg:w-12 lg:text-2xl bg-success"
+          [class.bg-success]="isCompleted(i)"
+          [class.bg-border]="!isCompleted(i)"
+        >
+          {{ i + 1 }}
+        </span>
+
+        @if (!last) {
+          <span
+            class="h-0.75 flex-1"
+            [class.bg-success]="isConnectorCompleted(i)"
+            [class.bg-border]="!isConnectorCompleted(i)"
+            aria-hidden="true"
+          ></span>
+        }
+      </li>
+    }
+  </ol>
+</nav>

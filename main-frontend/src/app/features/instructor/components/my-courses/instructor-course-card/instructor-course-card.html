@@ -1,0 +1,140 @@
+<article
+  class="bg-white flex flex-col h-[500px] items-start overflow-hidden relative rounded-[12px] shadow-[4px_4px_4px_3px_rgba(219,219,219,0.25)] w-full"
+  [class.opacity-75]="course().status === 'archived'"
+>
+  <!-- Image cover container -->
+  <div class="h-[300px] relative w-full overflow-hidden shrink-0 bg-[#fafafa]">
+    @if (course().imageUrl) {
+      <img
+        [src]="course().imageUrl!"
+        [alt]="course().title"
+        class="absolute inset-0 h-full w-full object-cover pointer-events-none"
+      />
+    } @else {
+      <!-- Orbit Placeholder -->
+      <div
+        class="course-card__orbit w-full h-full flex items-center justify-center relative bg-gradient-to-br from-green-50 to-lime-50"
+      >
+        <span class="course-card__react text-4xl text-green">⚛</span>
+        <span
+          class="course-card__tool course-card__tool--one absolute text-xs font-bold bg-white shadow-sm border border-gray-100 px-2 py-1 rounded"
+          >IJ</span
+        >
+        <span
+          class="course-card__tool course-card__tool--two absolute text-xs font-bold bg-white shadow-sm border border-gray-100 px-2 py-1 rounded"
+          >VS</span
+        >
+        <span
+          class="course-card__tool course-card__tool--three absolute text-xs font-bold bg-white shadow-sm border border-gray-100 px-2 py-1 rounded"
+          >S</span
+        >
+      </div>
+    }
+
+    <span
+      class="absolute top-3 left-3 bg-[#fcfef9] text-[#071c0f] border border-white/20 shadow px-3 py-1 rounded-full text-xs font-bold capitalize"
+    >
+      {{ badgeLabel() }}
+    </span>
+  </div>
+
+  <!-- Text Details & Stats -->
+  <div class="bg-white flex flex-col gap-4 items-start p-4 w-full flex-1">
+    <div class="flex flex-col gap-1 items-start w-full">
+      <h2 class="m-0 text-[#071c0f] font-semibold text-lg leading-snug truncate w-full">
+        {{ course().title }}
+      </h2>
+      <p class="m-0 text-[#737d8c] font-medium text-sm">
+        {{ course().lessonsCount }} Lessons · {{ course().price }} L.E
+      </p>
+    </div>
+
+    @if (showMetrics()) {
+      <!-- Metrics Boxes -->
+      <div class="flex gap-2 w-full mt-auto">
+        <div
+          class="bg-[#f8f9fa] rounded-[4px] py-2 px-3 flex flex-col items-center justify-center flex-1"
+        >
+          <p class="m-0 font-semibold text-[#737d8c] text-lg leading-tight">
+            {{ course().studentsCount }}
+          </p>
+          <p class="m-0 text-xs text-[#737d8c] font-medium mt-1">Students</p>
+        </div>
+        <div
+          class="bg-[#f8f9fa] rounded-[4px] py-2 px-3 flex flex-col items-center justify-center flex-1"
+        >
+          <div class="flex items-center gap-1 font-semibold text-[#737d8c] text-lg leading-tight">
+            <span>{{ course().rating }}</span>
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              class="text-[#ffc107]"
+            >
+              <path
+                d="M7.99967 11.5L3.29967 14L4.19967 8.7L0.299672 5L5.59967 4.3L7.99967 0L10.3997 4.3L15.6997 5L11.7997 8.7L12.6997 14L7.99967 11.5Z"
+                fill="currentColor"
+              />
+            </svg>
+          </div>
+          <p class="m-0 text-xs text-[#737d8c] font-medium mt-1">Rating</p>
+        </div>
+        <div
+          class="bg-[#f8f9fa] rounded-[4px] py-2 px-3 flex flex-col items-center justify-center flex-1"
+        >
+          <p class="m-0 font-semibold text-green text-lg leading-tight">
+            {{ course().revenue }} L.E
+          </p>
+          <p class="m-0 text-xs text-[#737d8c] font-medium mt-1">Revenue</p>
+        </div>
+      </div>
+    } @else {
+      <!-- Status Row and actions -->
+      <div class="text-[#737d8c] text-sm font-medium mt-auto">
+        @if (course().status === 'under-review') {
+          <span>Review typically takes 1-3 business days.</span>
+        } @else {
+          <span>Continue editing your saved course draft.</span>
+        }
+      </div>
+    }
+
+    <!-- Actions Footer -->
+    <footer class="w-full mt-2">
+      @switch (course().status) {
+        @case ('draft') {
+          <button
+            type="button"
+            (click)="continueEditingClicked()"
+            class="w-full py-2 bg-green text-[#fcfef9] font-semibold rounded-lg hover:bg-green-dark transition-all cursor-pointer"
+          >
+            Continue Editing
+          </button>
+        }
+        @case ('under-review') {
+          <button
+            type="button"
+            (click)="cancelReviewClicked()"
+            class="w-full py-2 bg-red-500 text-white font-semibold rounded-lg hover:bg-red-600 transition-all cursor-pointer"
+          >
+            Cancel Review
+          </button>
+        }
+        @case ('published') {
+          <!-- <button type="button" (click)="editCourseClicked()" class="w-full py-2 bg-[#f8f9fa] text-[#071c0f] border border-gray-200 font-semibold rounded-lg hover:bg-gray-100 transition-all cursor-pointer">Edit Course</button> -->
+        }
+        @case ('archived') {
+          <button
+            type="button"
+            (click)="restoreCourseClicked()"
+            class="w-full py-2 bg-green text-[#fcfef9] font-semibold rounded-lg hover:bg-green-dark transition-all cursor-pointer"
+          >
+            Restore
+          </button>
+        }
+      }
+    </footer>
+  </div>
+</article>

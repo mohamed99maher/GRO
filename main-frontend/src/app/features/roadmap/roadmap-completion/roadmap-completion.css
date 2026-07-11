@@ -1,0 +1,192 @@
+﻿/* =============================================
+   Confetti animation
+   ============================================= */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  left: var(--x, 50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  animation: confetti-fall 3.5s ease-in var(--delay, 0s) both;
+}
+
+.confetti-piece:nth-child(3n)   { background: #0bac47; border-radius: 50%; }
+.confetti-piece:nth-child(3n+1) { background: #98d631; transform: rotate(45deg); }
+.confetti-piece:nth-child(3n+2) { background: #bbf7d0; width: 8px; height: 8px; }
+
+@keyframes confetti-fall {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* =============================================
+   Hero card — glassmorphism panel
+   ============================================= */
+.hero-card {
+  background: linear-gradient(135deg, rgba(11,172,71,0.07) 0%, rgba(152,214,49,0.06) 100%);
+  border: 1px solid rgba(11,172,71,0.18);
+  box-shadow: 0 8px 40px rgba(11,172,71,0.08), 0 2px 8px rgba(0,0,0,0.04);
+  animation: slide-up 0.6s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+/* =============================================
+   Trophy icon ring
+   ============================================= */
+.trophy-ring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(11,172,71,0.12), rgba(152,214,49,0.12));
+  border: 2px solid rgba(11,172,71,0.25);
+  animation: pulse-ring 2.5s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(11,172,71,0.3); }
+  50%       { box-shadow: 0 0 0 14px rgba(11,172,71,0); }
+}
+
+/* =============================================
+   Score pill
+   ============================================= */
+.score-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 28px;
+  border-radius: 999px;
+  font-weight: 700;
+  animation: pop-in 0.5s 0.35s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+.score-value {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.score-grade-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.score-excellent { background: rgba(11,172,71,0.12); color: #0bac47; border: 1.5px solid rgba(11,172,71,0.3); }
+.score-good      { background: rgba(152,214,49,0.12); color: #5a9a10; border: 1.5px solid rgba(152,214,49,0.3); }
+.score-pass      { background: rgba(11,172,71,0.08); color: #0bac47; border: 1.5px solid rgba(11,172,71,0.2); }
+.score-fail      { background: rgba(244,67,54,0.08); color: #f44336; border: 1.5px solid rgba(244,67,54,0.2); }
+
+/* =============================================
+   Action cards
+   ============================================= */
+.action-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(209,209,209,0.6);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  animation: slide-up 0.55s cubic-bezier(0.34,1.56,0.64,1) both;
+  min-height: 200px;
+}
+
+.action-card:nth-child(1) { animation-delay: 0.1s; }
+.action-card:nth-child(2) { animation-delay: 0.2s; }
+.action-card:nth-child(3) { animation-delay: 0.3s; }
+
+.action-card:hover:not(.action-card--disabled) {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(11,172,71,0.12);
+  border-color: rgba(11,172,71,0.25);
+}
+
+.action-card--disabled { opacity: 0.6; cursor: default; }
+
+.action-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+
+.action-icon--green { background: rgba(11,172,71,0.1); }
+.action-icon--lime  { background: rgba(152,214,49,0.1); }
+.action-icon--sage  { background: rgba(138,190,157,0.15); }
+
+.action-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary, #071c0f);
+  line-height: 1.2;
+}
+
+.action-desc {
+  font-size: 0.875rem;
+  color: var(--text-secondary, #737d8c);
+  line-height: 1.5;
+  flex: 1;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 20px;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.action-btn--primary {
+  background: linear-gradient(135deg, #0bac47, #98d631);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(11,172,71,0.3);
+}
+
+.action-btn--primary:hover { box-shadow: 0 6px 20px rgba(11,172,71,0.4); transform: scale(1.02); }
+
+.action-btn--outline {
+  background: transparent;
+  color: var(--text-primary, #071c0f);
+  border: 1.5px solid rgba(209,209,209,0.8);
+}
+
+.action-btn--outline:hover {
+  border-color: #0bac47;
+  color: #0bac47;
+}
+
+/* =============================================
+   Shared keyframes
+   ============================================= */
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.7); }
+  to   { opacity: 1; transform: scale(1); }
+}

@@ -1,0 +1,49 @@
+<div class="min-h-[calc(100vh-6rem)] bg-bg text-text-primary font-sans p-6 md:pt-10 md:px-20">
+  <div class="mt-4 grid grid-cols-1 gap-6 md:grid-cols-12">
+    <aside class="md:col-span-3">
+      @if (query(); as q) {
+        <p class="text-2xl font-bold mb-4">
+          {{ totalResults() }} Results For “<span class="text-2xl font-bold">{{ q }}</span
+          >”
+        </p>
+      } @else {
+        <p class="text-2xl font-bold mb-4">{{ totalResults() }} results</p>
+      }
+      <app-search-filters
+        [categories]="categories()"
+        [totalResults]="totalResults()"
+        [queryText]="query() ?? ''"
+        (filtersChange)="onFiltersChange($event)"
+      />
+    </aside>
+
+    <div class="flex flex-col gap-6 md:col-span-9">
+      @for (course of courses(); track course.id) {
+        <app-course-search-card
+          [Id]="course.id"
+          [imageSrc]="course.imageSrc"
+          [title]="course.title"
+          [instructor]="course.instructor"
+          [rating]="course.rating"
+          [ratingCount]="course.ratingCount"
+          [duration]="course.duration"
+          [level]="course.level"
+          [price]="course.price"
+        />
+      } @empty {
+        <h2 class="text-green text-[2.5rem] font-bold text-center mb-6">No results found</h2>
+        <p class="text-base text-gray-400 p-0 w-[50%] text-center mx-auto">
+          We couldn't find any courses matching your search.Try different keywords or browse our
+          recommendations.
+        </p>
+
+        <img src="emptySearch.svg" alt="" />
+        <button
+          class="px-6 py-3 bg-green text-white w-fit mx-auto font-semibold text-lg rounded-2xl"
+        >
+          Contact Support
+        </button>
+      }
+    </div>
+  </div>
+</div>

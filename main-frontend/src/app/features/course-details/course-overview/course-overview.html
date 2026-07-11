@@ -1,0 +1,303 @@
+<div class="space-y-8 mt-6">
+  <!-- 1. Instructor -->
+  <div class="flex items-center gap-4">
+    @if (course.instructorImageUrl) {
+      <img
+        [src]="course.instructorImageUrl"
+        class="w-14 h-14 rounded-full object-cover shrink-0"
+        alt=""
+      />
+    } @else {
+      <div
+        class="w-14 h-14 rounded-full bg-[#F0FDF4] border border-[#0BAC47] flex items-center justify-center shrink-0"
+      >
+        <span class="text-[#0BAC47] text-xl font-semibold">{{
+          course.instructorName.charAt(0)
+        }}</span>
+      </div>
+    }
+    <div>
+      <p class="text-xl font-semibold text-[#071C0F]">{{ course.instructorName }}</p>
+      @if (course.instructorTitle) {
+        <p class="text-base font-medium text-[#737D8C]">{{ course.instructorTitle }}</p>
+      }
+    </div>
+  </div>
+
+  <!-- 2. Stats Row -->
+  <div class="flex flex-wrap gap-6">
+    <div class="flex items-center gap-2">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="40"
+        height="40"
+        viewBox="0 0 40 40"
+        fill="none"
+      >
+        <path
+          d="M7.09961 18.3666V26.6499C7.09961 29.6832 7.09961 29.6832 9.96628 31.6166L17.8496 36.1666C19.0329 36.8499 20.9663 36.8499 22.1496 36.1666L30.0329 31.6166C32.8996 29.6832 32.8996 29.6832 32.8996 26.6499V18.3666C32.8996 15.3332 32.8996 15.3332 30.0329 13.3999L22.1496 8.8499C20.9663 8.16657 19.0329 8.16657 17.8496 8.8499L9.96628 13.3999C7.09961 15.3332 7.09961 15.3332 7.09961 18.3666Z"
+          stroke="#0BAC47"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M29.1663 12.7166V8.33325C29.1663 4.99992 27.4997 3.33325 24.1663 3.33325H15.833C12.4997 3.33325 10.833 4.99992 10.833 8.33325V12.5999"
+          stroke="#0BAC47"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M21.05 18.3166L22 19.7999C22.15 20.0333 22.4833 20.2666 22.7333 20.3333L24.4333 20.7666C25.4833 21.0333 25.7666 21.9333 25.0833 22.7666L23.9666 24.1166C23.8 24.3333 23.6666 24.7166 23.6833 24.9833L23.7833 26.7333C23.85 27.8166 23.0833 28.3666 22.0833 27.9666L20.45 27.3166C20.2 27.2166 19.7833 27.2166 19.5333 27.3166L17.9 27.9666C16.9 28.3666 16.1333 27.7999 16.2 26.7333L16.3 24.9833C16.3166 24.7166 16.1833 24.3166 16.0166 24.1166L14.9 22.7666C14.2166 21.9333 14.5 21.0333 15.55 20.7666L17.25 20.3333C17.5166 20.2666 17.85 20.0166 17.9833 19.7999L18.9333 18.3166C19.5333 17.4166 20.4666 17.4166 21.05 18.3166Z"
+          stroke="#0BAC47"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <span class="text-base font-medium text-text-muted">Certificate of Completion</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="40"
+        height="40"
+        viewBox="0 0 40 40"
+        fill="none"
+      >
+        <path
+          d="M13.3337 36.6667H26.667C33.367 36.6667 34.567 33.9833 34.917 30.7167L36.167 17.3833C36.617 13.3167 35.4504 10 28.3337 10H11.667C4.55036 10 3.3837 13.3167 3.8337 17.3833L5.0837 30.7167C5.4337 33.9833 6.6337 36.6667 13.3337 36.6667Z"
+          stroke="#0BAC47"
+          stroke-width="1.5"
+          stroke-miterlimit="10"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M13.333 9.99992V8.66658C13.333 5.71658 13.333 3.33325 18.6663 3.33325H21.333C26.6663 3.33325 26.6663 5.71658 26.6663 8.66658V9.99992"
+          stroke="#0BAC47"
+          stroke-width="1.5"
+          stroke-miterlimit="10"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M23.3337 21.6667V23.3333C23.3337 23.35 23.3337 23.35 23.3337 23.3667C23.3337 25.1833 23.317 26.6667 20.0003 26.6667C16.7003 26.6667 16.667 25.2 16.667 23.3833V21.6667C16.667 20 16.667 20 18.3337 20H21.667C23.3337 20 23.3337 20 23.3337 21.6667Z"
+          stroke="#0BAC47"
+          stroke-width="1.5"
+          stroke-miterlimit="10"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M36.083 18.3333C32.233 21.1333 27.833 22.7999 23.333 23.3666"
+          stroke="#0BAC47"
+          stroke-width="1.5"
+          stroke-miterlimit="10"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M4.36621 18.7834C8.11621 21.3501 12.3495 22.9001 16.6662 23.3834"
+          stroke="#0BAC47"
+          stroke-width="1.5"
+          stroke-miterlimit="10"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <span class="text-base font-medium text-text-muted">Suitable for {{ course.level }}</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="40"
+        height="40"
+        viewBox="0 0 40 40"
+        fill="none"
+      >
+        <path
+          d="M31.7671 31.1166L28.2005 24L24.6338 31.1166"
+          stroke="#0BAC47"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M25.2832 29.8499H31.1499"
+          stroke="#0BAC47"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M28.2001 36.6667C23.5334 36.6667 19.7334 32.8833 19.7334 28.2C19.7334 23.5333 23.5167 19.7334 28.2001 19.7334C32.8667 19.7334 36.6667 23.5167 36.6667 28.2C36.6667 32.8833 32.8834 36.6667 28.2001 36.6667Z"
+          stroke="#0BAC47"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M8.36635 3.33325H14.8997C18.3497 3.33325 20.0164 4.99995 19.933 8.36662V14.8999C20.0164 18.3499 18.3497 20.0166 14.8997 19.9333H8.36635C4.99968 20 3.33301 18.3332 3.33301 14.8832V8.34993C3.33301 4.99993 4.99968 3.33325 8.36635 3.33325Z"
+          stroke="#0BAC47"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M15.0167 9.75H8.25"
+          stroke="#0BAC47"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M11.6172 8.6167V9.75002"
+          stroke="#0BAC47"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M13.3167 9.7334C13.3167 12.6501 11.0334 15.0167 8.2334 15.0167"
+          stroke="#0BAC47"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M15.0169 15.0168C13.8002 15.0168 12.7003 14.3668 11.9336 13.3335"
+          stroke="#0BAC47"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M3.33301 25C3.33301 31.45 8.54967 36.6667 14.9997 36.6667L13.2497 33.75"
+          stroke="#0BAC47"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M36.6667 14.9999C36.6667 8.54992 31.45 3.33325 25 3.33325L26.75 6.24992"
+          stroke="#0BAC47"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <span class="text-base font-medium text-text-muted"
+        >{{ course.language }}, <span class="text-green">Languages</span></span
+      >
+    </div>
+  </div>
+
+  <!-- 3. About This Course -->
+  <div>
+    <h2 class="text-2xl font-semibold text-[#071C0F] mb-4">About This Course</h2>
+    <p class="text-base font-medium text-[#737D8C] leading-7">{{ course.description }}</p>
+  </div>
+
+  <!-- 4. What You Will Learn -->
+  @if (course.outcomes?.length) {
+    <div>
+      <h2 class="text-2xl font-semibold text-[#071C0F] mb-4">What You Will Learn</h2>
+      <ul class="space-y-3">
+        @for (outcome of course.outcomes; track $index) {
+          <li class="flex items-center gap-3">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="14"
+              height="14"
+              viewBox="0 0 14 14"
+              fill="none"
+            >
+              <g clip-path="url(#clip0_2198_7286)">
+                <path
+                  d="M12.7172 5.83345C12.9836 7.14088 12.7937 8.50011 12.1792 9.68453C11.5648 10.8688 10.5628 11.8068 9.34056 12.3419C8.11826 12.877 6.74947 12.9768 5.46245 12.6248C4.17542 12.2729 3.04796 11.4903 2.26809 10.4076C1.48823 9.32499 1.10309 8.00767 1.17691 6.67542C1.25072 5.34318 1.77903 4.07651 2.67373 3.08664C3.56843 2.09677 4.77544 1.44354 6.09347 1.23588C7.41151 1.02823 8.76087 1.2787 9.91657 1.94553"
+                  stroke="#0BAC47"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M5.25 6.41658L7 8.16658L12.8334 2.33325"
+                  stroke="#0BAC47"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </g>
+              <defs>
+                <clipPath id="clip0_2198_7286">
+                  <rect width="14" height="14" fill="white" />
+                </clipPath>
+              </defs>
+            </svg>
+            <span class="text-base font-medium text-text-muted">{{ outcome }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+
+  <!-- 5. Skills You Will Gain -->
+  @if (course.tags?.length) {
+    <div>
+      <h2 class="text-2xl font-semibold text-[#071C0F] mb-4">Skills You Will Gain</h2>
+      <div class="flex flex-wrap gap-3">
+        @for (tag of course.tags; track $index) {
+          <span
+            class="px-4 py-2 rounded-full bg-[#F0FDF4] border border-green text-sm font-medium text-green"
+            >{{ tag }}</span
+          >
+        }
+      </div>
+    </div>
+  }
+
+  <!-- 6. Requirements -->
+  @if (course.prerequisites?.length) {
+    <div>
+      <h2 class="text-2xl font-semibold text-[#071C0F] mb-4">Requirements</h2>
+      <ul class="space-y-3">
+        @for (prereq of course.prerequisites; track $index) {
+          <li class="flex items-center gap-3">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="14"
+              height="14"
+              viewBox="0 0 14 14"
+              fill="none"
+            >
+              <g clip-path="url(#clip0_2198_7286)">
+                <path
+                  d="M12.7172 5.83345C12.9836 7.14088 12.7937 8.50011 12.1792 9.68453C11.5648 10.8688 10.5628 11.8068 9.34056 12.3419C8.11826 12.877 6.74947 12.9768 5.46245 12.6248C4.17542 12.2729 3.04796 11.4903 2.26809 10.4076C1.48823 9.32499 1.10309 8.00767 1.17691 6.67542C1.25072 5.34318 1.77903 4.07651 2.67373 3.08664C3.56843 2.09677 4.77544 1.44354 6.09347 1.23588C7.41151 1.02823 8.76087 1.2787 9.91657 1.94553"
+                  stroke="#0BAC47"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M5.25 6.41658L7 8.16658L12.8334 2.33325"
+                  stroke="#0BAC47"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </g>
+              <defs>
+                <clipPath id="clip0_2198_7286">
+                  <rect width="14" height="14" fill="white" />
+                </clipPath>
+              </defs>
+            </svg>
+            <span class="text-base font-medium text-text-muted">{{ prereq }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+</div>

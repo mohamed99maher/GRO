@@ -1,0 +1,107 @@
+<div
+  class="flex w-full items-start gap-6 rounded-xl border-l-8 border-solid border-lime bg-bg p-6"
+>
+  @let stepData = step();
+  <!-- Step number -->
+  <p class="shrink-0 whitespace-nowrap text-center text-[32px] font-bold leading-normal text-lime">
+    {{ stepData.stepNumber }}
+  </p>
+
+  <div class="flex min-w-0 flex-1 flex-col items-start gap-6">
+    <!-- Title + subtitle -->
+    <div class="flex flex-col items-start gap-2">
+      <h3 class="whitespace-nowrap text-2xl font-semibold capitalize leading-normal text-dark">
+        {{ stepData.title }}
+      </h3>
+      <p class="text-lg font-semibold capitalize leading-8 text-text-secondary">
+        {{ stepData.subtitle }}
+      </p>
+    </div>
+
+    <!-- What you'll learn -->
+    <div class="flex w-full flex-col items-start gap-4">
+      <h4 class="whitespace-nowrap text-2xl font-semibold capitalize leading-normal text-dark">
+        What You'll Learn:
+      </h4>
+      <div class="flex w-full flex-wrap items-start gap-4">
+        @for (skill of stepData.skills; track $index) {
+          <div
+            class="flex shrink-0 items-center justify-center rounded-[20px] border-2 border-mint bg-success-bg px-4 py-2"
+          >
+            <span class="whitespace-nowrap text-sm font-medium capitalize leading-6 text-green">
+              {{ skill }}
+            </span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Divider -->
+    @if (stepData.courses.length > 0 || stepData.externalCourses.length > 0) {
+      <div class="w-full border-t border-solid border-border"></div>
+    }
+
+    <!-- Platform courses -->
+    @if (stepData.courses.length > 0) {
+      <div class="flex w-full flex-col items-start gap-4 pt-4">
+        @for (course of stepData.courses; track course.id) {
+          <div class="flex w-full items-center gap-4">
+            <div
+              class="min-w-0 flex-1"
+              [class.w-full]="!hasMultipleCourses()"
+            >
+              <app-course-recommendation-card
+                [course]="course"
+                (addToCart)="onAddToCart($event)"
+                (save)="onSave($event)"
+                class="min-w-0 flex-1"
+              ></app-course-recommendation-card>
+            </div>
+
+            @if (hasMultipleCourses()) {
+              <button
+                type="button"
+                (click)="onChange()"
+                class="flex h-14 shrink-0 items-center justify-center gap-2 rounded-xl border border-solid border-border-input p-6 cursor-pointer hover:opacity-90 active:scale-95 transition-all"
+              >
+                <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M17 2.1 21 6m0 0-4 3.9M21 6H7.5A5.5 5.5 0 0 0 2 11.5" class="stroke-green" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M7 21.9 3 18m0 0 4-3.9M3 18h13.5A5.5 5.5 0 0 0 22 12.5" class="stroke-green" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span class="whitespace-nowrap text-center text-sm font-medium capitalize leading-6 text-green">
+                  Change
+                </span>
+              </button>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    <!-- External courses as text + link -->
+    @if (stepData.externalCourses.length > 0) {
+      <div class="flex w-full flex-col items-start gap-3">
+        @for (ext of stepData.externalCourses; track $index) {
+          <p class="text-lg capitalize leading-8 text-text-secondary">
+            {{ ext.title }}
+            <a
+              [href]="ext.externalLink"
+              target="_blank"
+              class="font-semibold capitalize text-green underline [text-underline-position:from-font]"
+            >
+              Learn more
+            </a>
+          </p>
+        }
+      </div>
+    }
+  </div>
+</div>
+
+@if (showReplaceModal()) {
+  <app-replace-course-modal
+    [alternatives]="replaceAlternatives()"
+    (cancel)="onCancelReplace()"
+    (confirm)="onConfirmReplace($event)"
+  ></app-replace-course-modal>
+}

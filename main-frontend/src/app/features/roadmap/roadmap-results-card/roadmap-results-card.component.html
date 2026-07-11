@@ -1,0 +1,90 @@
+<!--
+  Roadmap Results Card
+  Source: Figma node 802:21166
+  Frosted glass card with section heading, description, stat rows
+  (Current Level chip, Estimated Time, Courses, Score), and a
+  "Test Review" call to action.
+-->
+<div
+  class="relative flex w-full flex-col items-start gap-6 overflow-hidden rounded-xl bg-white/20 p-4"
+  [style.background-image]="'url(/Bg.svg)'"
+>
+  <!-- Header: heading + description -->
+  <div class="relative flex w-full flex-col items-start gap-4">
+    <app-section-heading [title]="title()"></app-section-heading>
+
+    <div class="flex items-center justify-center px-16">
+      <p
+        class="whitespace-nowrap text-base font-medium capitalize leading-[30px] text-text-secondary"
+      >
+        {{ description() }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="flex w-full flex-col items-start gap-4 px-16">
+    <!-- Current Level -->
+    <div class="flex items-center justify-center gap-4">
+      <p
+        class="whitespace-nowrap text-center text-lg font-semibold capitalize leading-8 text-text-secondary"
+      >
+        Current Level:
+      </p>
+      <div
+        class="flex items-center justify-center rounded-[20px] border-2 border-mint bg-success-bg px-4 py-2"
+      >
+        <p
+          class="whitespace-nowrap text-sm font-medium capitalize leading-6 text-green"
+        >
+          {{ currentLevel() }}
+        </p>
+      </div>
+    </div>
+
+    <!-- Estimated Time to Next Level -->
+    <div class="flex items-center justify-center gap-4 whitespace-nowrap capitalize">
+      <p class="text-center text-lg font-semibold leading-8 text-text-secondary">
+        Estimated Time to Next Level
+      </p>
+      <p class="text-sm font-medium leading-6 text-green">
+        {{ estimatedTime() }}
+      </p>
+    </div>
+
+    <!-- Courses Lined Up -->
+    <div class="flex items-center justify-center gap-4 whitespace-nowrap capitalize">
+      <p class="text-center text-lg font-semibold leading-8 text-text-secondary">
+        Courses Lined Up
+      </p>
+      <p class="text-sm font-medium leading-6 text-green">
+        {{ coursesCount() }}
+      </p>
+    </div>
+
+    <!-- Score + Test Review CTA -->
+    <div class="flex w-full items-center justify-between">
+      <div class="flex items-center justify-center gap-4 whitespace-nowrap capitalize">
+        <p class="text-center text-lg font-semibold leading-8 text-text-secondary">
+          Score
+        </p>
+        <p class="text-sm font-medium leading-6 text-green">
+          {{ score() }}
+        </p>
+      </div>
+
+      <button
+        type="button"
+        (click)="reviewClick.emit()"
+        class="flex items-center justify-center gap-1 bg-transparent hover:opacity-90 active:scale-95 transition-all cursor-pointer"
+      >
+        <span class="whitespace-nowrap text-center text-lg font-semibold leading-normal text-green">
+          {{ reviewLabel() }}
+        </span>
+        <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8.91 19.92L15.43 13.4C16.2 12.63 16.2 11.37 15.43 10.6L8.91 4.08" class="stroke-green" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>

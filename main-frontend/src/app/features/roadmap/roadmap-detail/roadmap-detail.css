@@ -1,0 +1,33 @@
+:host {
+  display: block;
+}
+
+/* Final Exam CTA banner */
+.final-exam-cta {
+  background: linear-gradient(135deg, #0bac47 0%, #5cb85c 50%, #98d631 100%);
+  box-shadow: 0 8px 32px rgba(11, 172, 71, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.final-exam-cta::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 60%;
+  height: 200%;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.12),
+    transparent
+  );
+  transform: skewX(-20deg);
+  animation: cta-shimmer 3s ease-in-out infinite;
+}
+
+@keyframes cta-shimmer {
+  0%   { left: -60%; }
+  100% { left: 120%; }
+}

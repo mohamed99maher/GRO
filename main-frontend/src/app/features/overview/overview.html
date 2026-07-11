@@ -1,0 +1,131 @@
+<main class="min-h-screen bg-white font-sans text-[#071c0f]">
+  <section class="mx-auto flex w-full max-w-[1280px] gap-10 px-6 py-10 md:px-20">
+
+<app-dashboard-side-bar></app-dashboard-side-bar>
+    <section class="relative h-[1554px] w-[1016px] shrink-0 overflow-hidden">
+      <div class="rounded-xl p-4">
+        <header class="relative h-[152px] overflow-hidden rounded-lg bg-[#fcfef9] px-4 py-5">
+          <div class="absolute inset-0 opacity-[0.18] [background-image:radial-gradient(#98d631_1px,transparent_1px)] [background-size:12px_12px]"></div>
+          <div class="relative">
+            <h1 class="text-[32px] font-bold leading-[38px] text-[#071c0f]">React Fundamentals</h1>
+            <p class="mt-3 text-sm font-medium leading-6 text-[#737d8c]">
+              Manage Course Content, Track Student Progress, And Analyze Performance Metrics.
+            </p>
+            <div class="mt-3 flex items-center gap-2 text-sm font-medium leading-6 text-[#737d8c]">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none">
+                <path d="M12 8v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <span>Last Updated : Oct 12, 2023</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="mt-8 flex h-[58px] border-b border-[#d1d1d1]">
+          <button class="h-full bg-[#f0fdf4] px-8 text-sm font-semibold text-[#0bac47]" type="button">Overview</button>
+          <button class="h-full px-8 text-sm font-medium text-[#737d8c]" type="button">Content</button>
+          <button class="h-full px-8 text-sm font-medium text-[#737d8c]" type="button">Settings</button>
+        </div>
+
+        <section class="grid h-[112px] grid-cols-4 gap-2 pt-8">
+          @for (stat of stats; track stat.label) {
+            <article class="flex flex-col items-center justify-center gap-2 bg-[#f8f9fa]">
+              <p class="text-base font-medium leading-[30px]" [class.text-[#0bac47]]="stat.accent" [class.text-[#737d8c]]="!stat.accent">
+                {{ stat.value }}@if (stat.label === 'Rating') {
+                  <span class="pl-1 text-[#ffc314]">★</span>
+                }
+              </p>
+              <p class="text-sm font-medium leading-6 text-[#737d8c]">{{ stat.label }}</p>
+            </article>
+          }
+        </section>
+
+        <section class="mt-10">
+          <h2 class="text-[32px] font-bold leading-[38px] text-[#071c0f]">Student Reviews</h2>
+          <p class="mt-3 text-sm font-medium leading-6 text-[#737d8c]">
+            Monitor Feedback And Engage With Your Students To Improve Course Outcomes.
+          </p>
+
+          <div class="mt-8 flex h-[176px] items-center gap-10">
+            <article class="flex h-full w-[256px] shrink-0 flex-col items-center justify-center gap-2 rounded-lg bg-[#f8f9fa]">
+              <p class="text-sm font-medium uppercase leading-6 text-[#737d8c]">Average Rating</p>
+              <p class="text-[32px] font-bold leading-[38px] text-[#ffc314]">5.0</p>
+              <div class="flex gap-1 text-lg leading-none text-[#ffc314]" aria-label="5 stars">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+              <p class="text-sm font-medium leading-6 text-[#737d8c]">Based On 124 Reviews</p>
+            </article>
+
+            <div class="min-w-0 flex-1">
+              <p class="mb-4 text-sm font-medium leading-6 text-[#737d8c]">Rating Distribution</p>
+              <app-rate-bars [distribution]="distribution" />
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-10">
+          <h3 class="text-lg font-semibold leading-8 text-[#071c0f]">Recent Feedback</h3>
+
+          <div class="mt-4 overflow-hidden border border-[#d1d1d1] bg-white">
+            <label class="flex h-12 items-center gap-2 border-b border-[#d1d1d1] px-4">
+              <svg class="size-5 text-[#737d8c]" viewBox="0 0 24 24" fill="none">
+                <path d="m21 21-4.3-4.3M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <input class="h-full flex-1 text-sm font-medium text-[#737d8c] outline-none placeholder:text-[#d1d1d1]" placeholder="Search..." type="search" />
+            </label>
+
+            <div class="hidden lg:block">
+              <table class="w-full table-fixed border-collapse">
+                <thead class="h-[52px] bg-[#f8f9fa] text-left text-sm font-medium leading-6 text-[#737d8c]">
+                  <tr>
+                    <th class="w-14 px-6 font-medium"><input class="size-5 rounded border-[#737d8c]" type="checkbox" aria-label="Select all" /></th>
+                    <th class="w-[200px] font-medium">User</th>
+                    <th class="font-medium">Comment</th>
+                    <th class="w-[88px] font-medium">Date ⇅</th>
+                    <th class="w-[96px] font-medium">Rating ⇅</th>
+                    <th class="w-[100px] font-medium">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (review of reviewRows; track review.id) {
+                    <tr class="h-[120px] border-b border-[#d1d1d1] last:border-b-0">
+                      <td class="px-6"><input class="size-5 rounded border-[#737d8c]" type="checkbox" [attr.aria-label]="'Select ' + review.studentName" /></td>
+                      <td>
+                        <div class="flex items-center gap-4">
+                          <div class="review-avatar" aria-hidden="true"></div>
+                          <span class="text-sm font-medium leading-6 text-[#071c0f]">{{ review.studentName }}</span>
+                        </div>
+                      </td>
+                      <td class="pr-6 align-middle">
+                        <p class="line-clamp-3 text-base font-medium capitalize leading-[30px] text-[#071c0f]">{{ review.reviewComment }}</p>
+                      </td>
+                      <td class="text-base font-medium leading-[30px] text-[#6c757d]">{{ review.time }}</td>
+                      <td>
+                        <span class="inline-flex items-center gap-1 text-base font-medium leading-[30px] text-[#6c757d]">{{ review.stars }}.0 <span class="text-[#ffc314]">★</span></span>
+                      </td>
+                      <td>
+                        <button class="text-base font-medium leading-[30px] text-[#0bac47]" type="button">Reply</button>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+
+            <div class="block px-4 lg:hidden">
+              @for (review of latestReviews; track review.id) {
+                <app-rate-comment [rating]="review" />
+              }
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="absolute bottom-0 left-0 flex h-[72px] w-full items-center justify-between bg-[#fcfef9] p-2 shadow-[0_-4px_5px_rgba(0,0,0,0.1)]">
+        <p class="text-lg font-semibold capitalize leading-8 text-[#737d8c]">No Users Selected</p>
+        <button class="flex h-14 min-w-[200px] items-center justify-center rounded-lg bg-[#8abe9d] px-8 text-lg font-semibold capitalize leading-8 text-[#f8f9fa]" type="button">
+          Reply To Selected
+        </button>
+      </div>
+    </section>
+  </section>
+</main>

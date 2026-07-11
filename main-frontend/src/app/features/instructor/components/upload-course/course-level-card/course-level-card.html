@@ -1,0 +1,200 @@
+<article class="level-card overflow-hidden rounded-[8px] bg-[#f8f9fa] w-full">
+  <header class="level-card__header flex items-center justify-between gap-6 min-h-[40px] px-4 group cursor-pointer rounded-[16px]" (click)="toggleLevel.emit(level().id)">
+    <div class="level-card__title flex items-center gap-4">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" class="cursor-grab shrink-0" (click)="$event.stopPropagation()">
+        <path d="M17.5381 8.30965C18.8967 8.30965 19.9981 7.20827 19.9981 5.84965C19.9981 4.49103 18.8967 3.38965 17.5381 3.38965C16.1795 3.38965 15.0781 4.49103 15.0781 5.84965C15.0781 7.20827 16.1795 8.30965 17.5381 8.30965Z" stroke="#6C757D" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M6.46001 8.30965C7.81863 8.30965 8.92 7.20827 8.92 5.84965C8.92 4.49103 7.81863 3.38965 6.46001 3.38965C5.10139 3.38965 4 4.49103 4 5.84965C4 7.20827 5.10139 8.30965 6.46001 8.30965Z" stroke="#6C757D" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M17.5381 20.6095C18.8967 20.6095 19.9981 19.5081 19.9981 18.1495C19.9981 16.7908 18.8967 15.6895 17.5381 15.6895C16.1795 15.6895 15.0781 16.7908 15.0781 18.1495C15.0781 19.5081 16.1795 20.6095 17.5381 20.6095Z" stroke="#6C757D" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M6.46001 20.6095C7.81863 20.6095 8.92 19.5081 8.92 18.1495C8.92 16.7908 7.81863 15.6895 6.46001 15.6895C5.10139 15.6895 4 16.7908 4 18.1495C4 19.5081 5.10139 20.6095 6.46001 20.6095Z" stroke="#6C757D" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h2 class="m-0 text-[#737d8c] font-semibold text-[24px] leading-none">
+        {{ level().title }}:
+      </h2>
+      <button
+        type="button"
+        class="level-card__icon-button level-card__icon-button--danger grid place-items-center w-8 h-8 border-0 bg-transparent text-color-text-secondary cursor-pointer opacity-0 group-hover:opacity-100 hover:text-color-error transition-all duration-200"
+        aria-label="Delete level"
+        (click)="deleteLevel.emit(level().id); $event.stopPropagation()"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="w-5 h-5 stroke-current">
+          <path d="M4 7h16M10 11v6M14 11v6M6 7l1 14h10l1-14M9 7V4h6v3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="level-card__meta flex items-center gap-2">
+      <strong class="text-[#0bac47] font-semibold text-[18px] leading-[32px]"
+        >{{ level().lessons.length }} • Lessons</strong
+      >
+      <button
+        type="button"
+        class="level-card__chevron grid place-items-center w-8 h-8 border-0 bg-transparent text-color-text-secondary cursor-pointer hover:text-color-dark transition-colors"
+        aria-label="Toggle level"
+        [attr.aria-expanded]="level().expanded"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="w-6 h-6 stroke-current transition-transform duration-300" [class.rotate-180]="level().expanded">
+          <path d="m6 15 6-6 6 6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="level-card__body overflow-hidden transition-all duration-300" [class.max-h-0]="!level().expanded" [class.opacity-0]="!level().expanded">
+    <div class="level-card__body-inner flex flex-col gap-4 px-4 pb-0 pt-4">
+      @for (lesson of level().lessons; track lesson.id; let lessonIndex = $index) {
+        <section
+          class="level-card__lesson rounded-[8px] bg-white px-4 py-3 flex flex-col gap-4 group/lesson"
+        >
+          <div class="level-card__lesson-row min-h-[40px] flex items-center justify-between gap-6">
+          <div class="level-card__lesson-title flex items-center gap-4 min-w-0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" class="cursor-grab shrink-0">
+              <path d="M17.5381 8.30965C18.8967 8.30965 19.9981 7.20827 19.9981 5.84965C19.9981 4.49103 18.8967 3.38965 17.5381 3.38965C16.1795 3.38965 15.0781 4.49103 15.0781 5.84965C15.0781 7.20827 16.1795 8.30965 17.5381 8.30965Z" stroke="#6C757D" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6.46001 8.30965C7.81863 8.30965 8.92 7.20827 8.92 5.84965C8.92 4.49103 7.81863 3.38965 6.46001 3.38965C5.10139 3.38965 4 4.49103 4 5.84965C4 7.20827 5.10139 8.30965 6.46001 8.30965Z" stroke="#6C757D" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M17.5381 20.6095C18.8967 20.6095 19.9981 19.5081 19.9981 18.1495C19.9981 16.7908 18.8967 15.6895 17.5381 15.6895C16.1795 15.6895 15.0781 16.7908 15.0781 18.1495C15.0781 19.5081 16.1795 20.6095 17.5381 20.6095Z" stroke="#6C757D" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6.46001 20.6095C7.81863 20.6095 8.92 19.5081 8.92 18.1495C8.92 16.7908 7.81863 15.6895 6.46001 15.6895C5.10139 15.6895 4 16.7908 4 18.1495C4 19.5081 5.10139 20.6095 6.46001 20.6095Z" stroke="#6C757D" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            @if (!lesson.isEditing) {
+              <span class="font-semibold text-[24px] leading-[32px] text-[#071c0f] truncate">
+                {{ lessonTitle(lessonIndex, lesson) }}
+              </span>
+              <button
+                type="button"
+                class="level-card__icon-button grid place-items-center w-8 h-8 border-0 bg-transparent text-color-text-secondary cursor-pointer opacity-0 group-hover/lesson:opacity-100 hover:text-color-green transition-all duration-200"
+                aria-label="Edit lesson"
+                (click)="editLesson.emit({ levelId: level().id, lessonId: lesson.id })"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="w-5 h-5 fill-current">
+                  <path d="m4 20 4.8-1 10-10a2.1 2.1 0 0 0-3-3l-10 10z" />
+                  <path d="m14 6 4 4" stroke="currentColor" stroke-width="2" />
+                </svg>
+              </button>
+            }
+
+            @if (lesson.isEditing) {
+              <div class="flex items-center gap-4">
+                <input
+                  #lessonTitleInput
+                  autofocus
+                  class="w-[300px] h-12 rounded-[8px] border-2 border-color-green px-4 outline-none text-color-dark font-medium"
+                  [(ngModel)]="lesson.draftTitle"
+                  (keyup.enter)="saveLesson.emit({ levelId: level().id, lessonId: lesson.id })"
+                  (keyup.escape)="
+                    cancelEditLesson.emit({ levelId: level().id, lessonId: lesson.id })
+                  "
+                />
+                <button
+                  type="button"
+                  class="inline-flex items-center justify-center w-10 h-10 border-0 rounded-[8px] bg-color-green text-color-bg cursor-pointer hover:bg-color-green-dark transition-colors"
+                  aria-label="Save lesson"
+                  (click)="saveLesson.emit({ levelId: level().id, lessonId: lesson.id })"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" class="w-6 h-6 stroke-current">
+                    <path
+                      d="M20 6L9 17l-5-5"
+                      fill="none"
+                      stroke-width="2.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            }
+            <button
+              type="button"
+              class="level-card__icon-button level-card__icon-button--danger grid place-items-center w-8 h-8 border-0 bg-transparent text-color-text-secondary cursor-pointer opacity-0 group-hover/lesson:opacity-100 hover:text-color-error transition-all duration-200"
+              aria-label="Delete lesson"
+              (click)="deleteLesson.emit({ levelId: level().id, lessonId: lesson.id })"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="w-5 h-5 stroke-current">
+                <path d="M4 7h16M10 11v6M14 11v6M6 7l1 14h10l1-14M9 7V4h6v3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="level-card__lesson-meta flex items-center gap-2">
+            @if (!lesson.expanded) {
+              @if (lesson.videoUrl && lesson.uploadState === 'success') {
+                <span
+                  class="inline-flex items-center gap-2 text-[#0bac47] font-semibold text-[18px] leading-[32px]"
+                >
+                  <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current" aria-hidden="true">
+                    <path d="M9 16l-5-5 1.5-1.5L9 13 18.5 3.5 20 5z" />
+                  </svg>
+                  {{ lesson.durationInMinutes }} min{{
+                    lesson.fileSize ? ' • ' + lesson.fileSize : ''
+                  }}
+                </span>
+              } @else {
+                <button
+                  type="button"
+                  class="level-card__upload-action inline-flex items-center gap-2 border-0 bg-transparent text-[#0bac47] font-semibold text-[18px] leading-[32px] cursor-pointer hover:text-color-green-dark transition-colors"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" class="w-5 h-5 stroke-current">
+                    <path d="M12 16V4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="m7 9 5-5 5 5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M5 18v2h14v-2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  upload
+                </button>
+              }
+            }
+
+            <button
+              type="button"
+              class="level-card__chevron level-card__chevron--lesson grid place-items-center w-8 h-8 border-0 bg-transparent text-color-text-secondary cursor-pointer hover:text-color-dark transition-colors"
+              aria-label="Toggle lesson"
+              [attr.aria-expanded]="lesson.expanded"
+              (click)="toggleLesson.emit({ levelId: level().id, lessonId: lesson.id })"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="w-6 h-6 stroke-current transition-transform duration-300" [class.rotate-180]="lesson.expanded">
+                <path d="m6 15 6-6 6 6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+          </div>
+
+          <app-upload-dropzone
+            class="upload-dropzone-wrapper w-full"
+            [class.hidden]="!lesson.expanded"
+            label="Upload Lesson"
+            hint="Upload Your Lesson Video"
+            accept="video/*"
+            [icon]="uploadIcon"
+            (fileSelected)="
+              uploadLesson.emit({
+                levelId: level().id,
+                lessonId: lesson.id,
+                file: $event.file,
+                startUpload: $event.startUpload!,
+                completeUpload: $event.completeUpload!,
+                resetUpload: $event.resetUpload!,
+              })
+            "
+          />
+        </section>
+      }
+
+      @if (level().isAddingLesson) {
+        <app-lesson-editor
+          [level]="level()"
+          (cancelLesson)="cancelLesson.emit(level().id)"
+          (addLesson)="addLesson.emit(level().id)"
+        />
+      }
+
+      @if (!level().isAddingLesson) {
+        <button
+          type="button"
+          class="inline-flex items-center gap-2 justify-self-start min-h-[56px] border-0 bg-transparent text-[#0bac47] font-semibold text-[24px] cursor-pointer hover:opacity-95 transition-all mt-2"
+          (click)="showLessonEditor.emit(level().id)"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0 text-[#0bac47]">
+            <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Add Lesson
+        </button>
+      }
+    </div>
+  </div>
+</article>

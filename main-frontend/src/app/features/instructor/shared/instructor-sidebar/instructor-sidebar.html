@@ -1,0 +1,152 @@
+<aside
+  class="h-[350px] dashboard-sidebar relative flex w-full shrink-0 flex-col gap-3 overflow-hidden rounded-lg bg-white shadow-[0_0_2px_rgba(0,0,0,0.15)] lg:gap-8"
+  [class.dashboard-sidebar--collapsed]="collapsed()"
+>
+  <div class="dashboard-sidebar__brand flex min-h-[36px] items-center overflow-hidden">
+    <button
+      type="button"
+      class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#fcfef9] text-[#071c0f] cursor-pointer"
+      (click)="collapseToggle.emit()"
+      aria-label="Toggle instructor sidebar"
+      [attr.aria-expanded]="!collapsed()"
+    >
+      <svg
+        width="40"
+        height="40"
+        viewBox="0 0 40 40"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M0 8C0 3.58172 3.58172 0 8 0H32C36.4183 0 40 3.58172 40 8V32C40 36.4183 36.4183 40 32 40H8C3.58172 40 0 36.4183 0 32V8Z"
+          fill="#FCFEF9"
+        />
+        <path
+          d="M18 12.748H29"
+          stroke="#071C0F"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M18 19.748H29"
+          stroke="#071C0F"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M18 26.748H29"
+          stroke="#071C0F"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M11 17.748L14 14.748L11 11.748"
+          stroke="#071C0F"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M11 27.748L14 24.748L11 21.748"
+          stroke="#071C0F"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+  </div>
+
+  <nav class="dashboard-sidebar__nav flex flex-col gap-3" aria-label="Instructor navigation">
+    @for (item of items(); track item.label) {
+      <a
+        class="dashboard-sidebar__link flex h-[52px] shrink-0 items-center gap-3 rounded-[4px] px-6 py-3 text-[#737d8c] no-underline cursor-pointer lg:w-full font-extrabold"
+        [class.dashboard-sidebar__link--active]="item.active"
+        [routerLink]="item.route || null"
+      >
+        <span
+          class="dashboard-sidebar__icon flex w-6 shrink-0 items-center justify-center"
+          aria-hidden="true"
+        >
+          @switch (item.icon) {
+            @case ('dashboard') {
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M9 3H4C3.44772 3 3 3.44772 3 4V11C3 11.5523 3.44772 12 4 12H9C9.55229 12 10 11.5523 10 11V4C10 3.44772 9.55229 3 9 3Z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M20 3H15C14.4477 3 14 3.44772 14 4V7C14 7.55228 14.4477 8 15 8H20C20.5523 8 21 7.55228 21 7V4C21 3.44772 20.5523 3 20 3Z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M20 12H15C14.4477 12 14 12.4477 14 13V20C14 20.5523 14.4477 21 15 21H20C20.5523 21 21 20.5523 21 20V13C21 12.4477 20.5523 12 20 12Z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M9 16H4C3.44772 16 3 16.4477 3 17V20C3 20.5523 3.44772 21 4 21H9C9.55229 21 10 20.5523 10 20V17C10 16.4477 9.55229 16 9 16Z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            }
+            @case ('courses') {
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="m12 3 8 4-8 4-8-4 8-4Zm-8 9 8 4 8-4M4 17l8 4 8-4"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            }
+            @case ('earnings') {
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M5 8h14v10H5V8Zm3-3h8v3H8V5Zm4 6v4m-2-2h4"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            }
+            @case ('upload') {
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 5v14M5 12h14"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+            }
+          }
+        </span>
+        <span class="dashboard-sidebar__label whitespace-nowrap text-sm font-semibold lg:text-lg">{{
+          item.label
+        }}</span>
+      </a>
+    }
+  </nav>
+</aside>

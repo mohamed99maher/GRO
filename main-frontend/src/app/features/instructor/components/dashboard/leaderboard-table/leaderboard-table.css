@@ -1,0 +1,9 @@
+@media (max-width: 760px) {
+  .leaderboard {
+    overflow-x: auto;
+  }
+
+  .leaderboard table {
+    min-width: 720px;
+  }
+}
